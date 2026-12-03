@@ -3,7 +3,7 @@ import { unstable_cache, revalidatePath, revalidateTag } from "next/cache";
 import { adminDb, isFirebaseConfigured } from "./firebase-admin";
 import { ABOUT_DEFAULTS, BRANDING_DEFAULTS, CONTACT_DEFAULTS, HOME_DEFAULTS, LEGAL_DEFAULTS } from "./defaults";
 import type { AboutContent, Branding, Category, Post, ContactSettings, Faq, HomeContent, LegalContent, Project, Review } from "./types";
-import type { DivisionSlug } from "./divisions";
+import { isHiddenDivision, type DivisionSlug } from "./divisions";
 import { SAMPLE_TESTIMONIALS } from "./sample-testimonials";
 
 const toReview = (id: string, d: FirebaseFirestore.DocumentData): Review => ({
@@ -134,11 +134,11 @@ export async function adminListPosts(): Promise<Post[]> {
 
 /* ---------- public cached reads ---------- */
 export const getCategories = cached("categories", () =>
-  safe(async () => (await adminListCategories()).filter((c) => c.enabled), [] as Category[]),
+  safe(async () => (await adminListCategories()).filter((c) => c.enabled && !isHiddenDivision(c.division)), [] as Category[]),
 );
 
 export const getPublishedProjects = cached("published-projects", () =>
-  safe(async () => (await adminListProjects()).filter((p) => p.status === "published"), [] as Project[]),
+  safe(async () => (await adminListProjects()).filter((p) => p.status === "published" && !isHiddenDivision(p.division)), [] as Project[]),
 );
 
 export const getPublishedPosts = cached("published-posts", () =>

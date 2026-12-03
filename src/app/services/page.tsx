@@ -11,10 +11,10 @@ import { siteUrl } from "@/lib/utils";
 import { SERVICES, SERVICE_FOR_CATEGORY } from "@/lib/services";
 
 const TITLE = "Our Software Development & AI Services | NeoForge Technologies";
-const DESC = "Explore NeoForge Technologies services, including AI development, computer vision, CCTV analytics, ANPR software, 3D reconstruction, CAD/BIM and CRM/ERP solutions.";
+const DESC = "Explore NeoForge Technologies services, including AI development, computer vision, CCTV analytics, ANPR software, 3D reconstruction and CAD/BIM solutions.";
 export const metadata: Metadata = {
   title: { absolute: TITLE }, description: DESC,
-  keywords: ["Software Development Services", "AI Development Services", "Computer Vision Services", "Software Engineering Services", "CCTV Analytics Solutions", "ANPR Software Development", "3D Reconstruction Services", "CAD and BIM Development", "CRM and ERP Development"],
+  keywords: ["Software Development Services", "AI Development Services", "Computer Vision Services", "Software Engineering Services", "CCTV Analytics Solutions", "ANPR Software Development", "3D Reconstruction Services", "CAD and BIM Development"],
   alternates: { canonical: "/services" }, robots: { index: true, follow: true },
   openGraph: { type: "website", siteName: "NeoForge Technologies", title: TITLE, description: DESC, url: "/services", images: [DEFAULT_OG_IMAGE] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: [DEFAULT_OG_IMAGE.url] },
@@ -41,7 +41,7 @@ export default async function Services() {
           <nav aria-label="Breadcrumb" className="text-sm text-slate-400"><ol className="flex flex-wrap gap-x-2"><li><Link href="/" className="hover:text-blue-400">Home</Link> /</li><li aria-current="page" className="text-slate-200">Services</li></ol></nav>
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">Services</p>
           <h1 className="mt-3 max-w-4xl font-display text-4xl font-semibold leading-tight sm:text-5xl">Software Development Services for AI, Computer Vision, CAD/BIM and Business Systems</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-300">NeoForge Technologies is a software engineering company. We build AI and machine learning software, computer vision and video analytics, CAD and BIM tools, and CRM, ERP and automation systems, each scoped around a measurable problem and tested on your own data.</p>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-300">NeoForge Technologies is a software engineering company. We build AI and machine learning software, computer vision and video analytics, and CAD and BIM tools, each scoped around a measurable problem and tested on your own data.</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact" className="rounded-full bg-blue-500 px-7 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-400">Discuss Your Project</Link>
             <Link href="/portfolio" className="rounded-full border border-slate-600 px-7 py-3.5 text-sm font-semibold transition hover:border-blue-400 hover:text-blue-300">Explore Our Work</Link>

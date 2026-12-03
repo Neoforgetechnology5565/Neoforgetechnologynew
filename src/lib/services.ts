@@ -1,4 +1,4 @@
-import type { DivisionSlug } from "./divisions";
+import { isHiddenDivision, type DivisionSlug } from "./divisions";
 
 /** Search-focused landing pages, one per service buyers look for. Text is general and does not claim specific results or clients. */
 export interface ServicePage {
@@ -24,7 +24,7 @@ export const PROCESS: { title: string; text: string }[] = [
   { title: "Deliver and support", text: "Deployment, documentation, handover and a period of support, so your team can rely on it." },
 ];
 
-export const SERVICES: ServicePage[] = [
+const ALL_SERVICES: ServicePage[] = [
   {
     slug: "revit-plugin-development", division: "cad-bim", name: "Revit Plugin Development",
     h1: "Revit plugin development for BIM teams",
@@ -387,6 +387,8 @@ export const SERVICES: ServicePage[] = [
   },
 ];
 
+/** Services of hidden divisions (CRM / HRM / ERP) are not published on the website. */
+export const SERVICES: ServicePage[] = ALL_SERVICES.filter((s) => !isHiddenDivision(s.division));
 export const SERVICE_MAP = Object.fromEntries(SERVICES.map((s) => [s.slug, s])) as Record<string, ServicePage>;
 
 /** Which service landing page best explains each sub-category (by sub-category slug), so category pages can point to it. */

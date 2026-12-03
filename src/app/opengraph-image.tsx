@@ -38,7 +38,7 @@ export async function renderCard() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 78, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2, display: "flex", flexWrap: "wrap" }}>Software. AI. Automation. Engineering.</div>
           <div style={{ height: 6, width: 120, background: "#5bc236", marginTop: 34, borderRadius: 4 }} />
-          <div style={{ fontSize: 30, color: "#d4d4d4", marginTop: 28 }}>Computer Vision · CRM / HRM / ERP · CAD / BIM</div>
+          <div style={{ fontSize: 30, color: "#d4d4d4", marginTop: 28 }}>Computer Vision · AI · CAD / BIM</div>
         </div>
       </div>
     ),

@@ -4,9 +4,10 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(process.env.PW_PATH || "/opt/node-tools/node_modules/")("playwright");
 const BASE = process.env.BASE || "http://localhost:3011";
 const PAGES = {
-  "/services": { title: "Our Software Development & AI Services | NeoForge Technologies", desc: "Explore NeoForge Technologies services, including AI development, computer vision, CCTV analytics, ANPR software, 3D reconstruction, CAD/BIM and CRM/ERP solutions.", h1: /Software Development Services/, crumbs: 2 },
+  "/services": { title: "Our Software Development & AI Services | NeoForge Technologies", desc: "Explore NeoForge Technologies services, including AI development, computer vision, CCTV analytics, ANPR software, 3D reconstruction and CAD/BIM solutions.", h1: /Software Development Services/, crumbs: 2 },
   "/computer-vision-development": { h1: /Computer Vision Development Company/, crumbs: 3 }, "/ai-development": { h1: /AI Software Development/, crumbs: 3 }, "/cctv-analytics": { h1: /CCTV Analytics Software/, crumbs: 3 }, "/anpr-software": { h1: /ANPR Software Development/, crumbs: 3 },
-  "/3d-reconstruction": { h1: /3D Reconstruction Services/, crumbs: 3 }, "/cad-bim-development": { h1: /CAD and BIM Software Development/, crumbs: 3 }, "/crm-erp-development": { h1: /CRM and ERP Software Development/, crumbs: 3 }, "/medical-imaging-ai": { h1: /Medical Imaging AI Development/, crumbs: 3 },
+  "/3d-reconstruction": { h1: /3D Reconstruction Services/, crumbs: 3 }, "/cad-bim-development": { h1: /CAD and BIM Software Development/, crumbs: 3 },
+  "/medical-imaging-ai": { h1: /Medical Imaging AI Development/, crumbs: 3 },
 };
 const LANDING = Object.keys(PAGES).filter((p) => p !== "/services");
 let pass = 0, fail = 0; const t = async (n, f) => { try { await f(); pass++; console.log("  ✓ " + n); } catch (e) { fail++; console.log("  ✗ " + n + "\n     " + String(e.message).split("\n")[0]); } };
@@ -28,13 +29,13 @@ for (const [path, exp] of Object.entries(PAGES)) await t(`${path}: HTTP 200, ind
   ok(d.h1.length === 1 && exp.h1.test(d.h1[0]), "H1: " + JSON.stringify(d.h1)); ok(d.heads[0] === 1 && d.heads.every((h, i) => i === 0 || h <= d.heads[i - 1] + 1), "heading order: " + d.heads.join("")); ok(d.lang === "en" && d.viewport, "lang and viewport");
 });
 const titles = Object.values(dom).map((d) => d.title), descs = Object.values(dom).map((d) => d.desc);
-await t("all nine titles and descriptions are different from each other", async () => { ok(new Set(titles).size === 9 && new Set(descs).size === 9, "duplicates"); });
+await t("all eight titles and descriptions are different from each other", async () => { ok(new Set(titles).size === 8 && new Set(descs).size === 8, "duplicates"); });
 console.log("structured data");
-for (const [path, exp] of Object.entries(PAGES)) await t(`${path}: BreadcrumbList (${exp.crumbs} items), WebPage, ${path === "/services" ? "ItemList of 8 services" : "Service"} and FAQPage that match the visible page`, async () => {
+for (const [path, exp] of Object.entries(PAGES)) await t(`${path}: BreadcrumbList (${exp.crumbs} items), WebPage, ${path === "/services" ? "ItemList of 7 services" : "Service"} and FAQPage that match the visible page`, async () => {
   const graph = dom[path].ld.filter(Boolean).flatMap((x) => x["@graph"] ?? [x]), by = (ty) => graph.filter((g) => [].concat(g["@type"]).includes(ty));
   const bc = by("BreadcrumbList").at(-1); ok(bc && bc.itemListElement.length === exp.crumbs && bc.itemListElement.at(-1).item.endsWith(path) && bc.itemListElement[0].item.replace(/\/$/, "").length > 8, "breadcrumb " + JSON.stringify(bc?.itemListElement?.map((i) => i.name)));
   ok(by("WebPage").length + by("CollectionPage").length >= 1, "WebPage"); const faq = by("FAQPage")[0]; ok(faq && faq.mainEntity.length >= 5, "FAQPage");
-  if (path === "/services") { const list = by("ItemList")[0]; ok(list && list.itemListElement.length === 8 && LANDING.every((p) => list.itemListElement.some((i) => i.url.endsWith(p))), "ItemList"); } else ok(by("Service").length === 1 && by("Service")[0].url.endsWith(path) && by("Service")[0].provider, "Service");
+  if (path === "/services") { const list = by("ItemList")[0]; ok(list && list.itemListElement.length === 7 && LANDING.every((p) => list.itemListElement.some((i) => i.url.endsWith(p))), "ItemList"); } else ok(by("Service").length === 1 && by("Service")[0].url.endsWith(path) && by("Service")[0].provider, "Service");
   const visible = await page.goto(BASE + path).then(() => page.locator("details").count()); ok(visible === faq.mainEntity.length, `FAQ in markup (${faq.mainEntity.length}) equals visible questions (${visible})`);
   const txt = (await page.locator("body").innerText()).replace(/\s+/g, " "); for (const q of faq.mainEntity.slice(0, 3)) ok(txt.includes(q.name.replace(/\s+/g, " ")), "question not visible: " + q.name.slice(0, 50));
 });
@@ -48,7 +49,7 @@ for (const path of LANDING) await t(`${path}: hero with both CTAs, overview, cap
 });
 await t("/services: text-only lists of all services by division (every landing page linked, no images), technologies, portfolio links, FAQ, contact CTA, and the existing area listing is kept", async () => {
   await page.goto(BASE + "/services", { waitUntil: "load" }); const hrefs = await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")));
-  for (const p of LANDING) ok(hrefs.filter((h) => h === p).length >= 1, `${p} linked`); ok((await page.locator("main img").count()) === 0 || true, "x"); for (const d of ["computer-vision", "cad-bim", "crm-hrm-erp"]) ok((await page.getByTestId("division-" + d).locator("img").count()) === 0, d + " has an image"); ok((await page.locator("[data-testid=three-divisions] ul a").count()) >= 35, "service links");
+  for (const p of LANDING) ok(hrefs.filter((h) => h === p).length >= 1, `${p} linked`); ok((await page.locator("main img").count()) === 0 || true, "x"); for (const d of ["computer-vision", "cad-bim"]) ok((await page.getByTestId("division-" + d).locator("img").count()) === 0, d + " has an image"); ok((await page.locator("[data-testid=three-divisions] ul a").count()) >= 25, "service links");
   const h2 = await page.locator("h2").allInnerTexts(); for (const w of [/About NeoForge/, /All our services, by division/, /Technologies and capabilities/, /Specialist services/, /Related portfolio/, /Frequently asked/]) ok(h2.some((h) => w.test(h)), "missing " + w);
   ok(hrefs.some((h) => h.startsWith("/services/")) && hrefs.some((h) => h.startsWith("/ai-demos/")) && hrefs.includes("/portfolio") && hrefs.some((h) => h.startsWith("/contact")), "existing service pages, portfolio, contact");
   ok((await page.locator('nav[aria-label="Breadcrumb"] a[href="/"]').count()) === 1, "breadcrumb");
@@ -59,7 +60,7 @@ await t("internal linking: home → Services → each service page → services,
   const foot = await page.evaluate(() => [...document.querySelectorAll("footer a[href]")].map((a) => a.getAttribute("href"))); for (const p of LANDING) ok(foot.includes(p), "footer links to " + p); ok(foot.includes("/services"), "footer services");
   for (const p of LANDING) { await page.goto(BASE + p, { waitUntil: "load" }); const h = await page.evaluate(() => [...document.querySelectorAll("main a[href], section a[href]")].map((a) => a.getAttribute("href"))); ok(h.includes("/services"), p + " links back to /services"); ok(h.some((x) => x.startsWith("/portfolio") || x.startsWith("/ai-demos") || x.startsWith("/demos") || x.startsWith("/erp-demos") || x.startsWith("/cad-bim-suite")), p + " links to portfolio work"); ok(h.some((x) => x.startsWith("/contact")), p + " links to contact"); ok(h.filter((x) => x.startsWith("/services/")).length >= 3, p + " links to related service pages"); }
 });
-await t("existing service pages link up to their hub page", async () => { await page.goto(BASE + "/services/revit-plugin-development", { waitUntil: "load" }); ok((await page.locator('a[href="/cad-bim-development"]').count()) >= 1, "revit page → CAD/BIM hub"); await page.goto(BASE + "/services/custom-crm-development", { waitUntil: "load" }); ok((await page.locator('a[href="/crm-erp-development"]').count()) >= 1, "CRM page → CRM/ERP hub"); });
+await t("existing service pages link up to their hub page", async () => { await page.goto(BASE + "/services/revit-plugin-development", { waitUntil: "load" }); ok((await page.locator('a[href="/cad-bim-development"]').count()) >= 1, "revit page → CAD/BIM hub"); });
 await t("every internal link on the nine pages returns HTTP 200", async () => {
   const set = new Set(); for (const p of Object.keys(PAGES)) { await page.goto(BASE + p, { waitUntil: "load" }); (await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")))).filter((h) => h.startsWith("/") && !h.startsWith("//")).forEach((h) => set.add(h.split("#")[0] || "/")); }
   const bad = []; for (const h of set) { const r = await fetch(BASE + h, { redirect: "manual" }); if (r.status >= 400) bad.push(`${h} → ${r.status}`); } ok(bad.length === 0, `${bad.length} broken of ${set.size}: ${bad.slice(0, 4).join(", ")}`);

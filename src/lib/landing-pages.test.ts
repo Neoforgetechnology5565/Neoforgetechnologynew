@@ -2,14 +2,13 @@ import assert from "node:assert/strict";
 import { SUITE } from "./bim/suite";
 import { CV_DEMOS } from "./cv-demos";
 import { DEMOS } from "./demos";
-import { ERP_DEMOS } from "./erp-demos";
 import { LANDING_MAP, LANDING_PAGES } from "./landing-pages";
 import { SERVICE_MAP } from "./services";
 import { HUB_FAQS, HUB_FOR_SERVICE, HUB_ITEMS, HUB_SHORT } from "./services-hub";
 
-const REQUIRED: Record<string, string> = { "computer-vision-development": "Computer Vision Development Company", "ai-development": "AI Software Development", "cctv-analytics": "CCTV Analytics Software", "anpr-software": "ANPR Software Development", "3d-reconstruction": "3D Reconstruction Services", "cad-bim-development": "CAD and BIM Software Development", "crm-erp-development": "CRM and ERP Software Development", "medical-imaging-ai": "Medical Imaging AI Development" };
-assert.deepEqual(LANDING_PAGES.map((p) => p.slug).sort(), Object.keys(REQUIRED).sort(), "exactly the eight required slugs");
-const ROUTES = new Set([...DEMOS.map((d) => `/demos/${d.slug}`), ...ERP_DEMOS.map((d) => `/erp-demos/${d.slug}`), ...CV_DEMOS.map((d) => `/ai-demos/${d.slug}`), ...SUITE.map((d) => `/cad-bim-suite/${d.slug}`)]);
+const REQUIRED: Record<string, string> = { "computer-vision-development": "Computer Vision Development Company", "ai-development": "AI Software Development", "cctv-analytics": "CCTV Analytics Software", "anpr-software": "ANPR Software Development", "3d-reconstruction": "3D Reconstruction Services", "cad-bim-development": "CAD and BIM Software Development", "medical-imaging-ai": "Medical Imaging AI Development" };
+assert.deepEqual(LANDING_PAGES.map((p) => p.slug).sort(), Object.keys(REQUIRED).sort(), "exactly the seven required slugs");
+const ROUTES = new Set([...DEMOS.map((d) => `/demos/${d.slug}`), ...CV_DEMOS.map((d) => `/ai-demos/${d.slug}`), ...SUITE.map((d) => `/cad-bim-suite/${d.slug}`)]);
 const text = (p: (typeof LANDING_PAGES)[number]) => JSON.stringify(p).replace(/[{}\[\]"]/g, " ");
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 const seen = new Set<string>();
@@ -43,6 +42,6 @@ assert.ok(/image quality, camera placement/i.test(T("anpr-software")) && /lighti
 assert.ok(/cannot be run reliably entirely in a web browser/i.test(T("3d-reconstruction")) && /GPU/.test(T("3d-reconstruction")) && /COLMAP/.test(T("3d-reconstruction")) && /Open3D/.test(T("3d-reconstruction")) && /Three\.js/.test(T("3d-reconstruction")));
 for (const [slug, words] of Object.entries({ "computer-vision-development": ["Python", "OpenCV", "YOLO", "PyTorch", "TensorFlow", "ONNX"], "ai-development": ["Python", "PyTorch", "TensorFlow", "scikit-learn", "FastAPI"], "cad-bim-development": ["Revit API", "Autodesk Platform Services", "AutoCAD", "IFC", "Python", ".NET"] })) for (const w of words) assert.ok(T(slug).includes(w), `${slug} mentions ${w}`);
 // services hub: all eight, FAQs, and every existing service page maps to a real hub
-assert.equal(HUB_ITEMS.length, 8); assert.ok(HUB_FAQS.length >= 5);
+assert.equal(HUB_ITEMS.length, 7); assert.ok(HUB_FAQS.length >= 5);
 for (const [svc, hub] of Object.entries(HUB_FOR_SERVICE)) { assert.ok(SERVICE_MAP[svc], "service " + svc); assert.ok(LANDING_MAP[hub], "hub " + hub); }
 console.log(`landing pages: all tests passed (${LANDING_PAGES.length} pages, ${LANDING_PAGES.reduce((n, p) => n + words(text(p)), 0)} words)`);

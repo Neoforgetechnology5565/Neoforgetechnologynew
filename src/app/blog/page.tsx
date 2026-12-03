@@ -8,7 +8,7 @@ import { breadcrumbLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   title: "Blog: AI, Automation & BIM Insights",
-  description: "Practical articles from Neo Forge Technology on computer vision, machine learning, CRM/HRM/ERP automation, and Revit, AutoCAD and SketchUp plugin development.",
+  description: "Practical articles from Neo Forge Technology on computer vision, machine learning, and Revit, AutoCAD and SketchUp plugin development.",
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/feed.xml" } },
 };
 

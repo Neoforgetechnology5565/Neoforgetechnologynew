@@ -26,7 +26,8 @@ export interface Division {
   metaDescription: string;
 }
 
-export const DIVISIONS: Division[] = [
+/** Every division, including the ones hidden from the public site (used by the chat assistant's knowledge). */
+export const ALL_DIVISIONS: Division[] = [
   {
     slug: "computer-vision",
     short: "Computer Vision / AI",
@@ -171,8 +172,15 @@ export const DIVISIONS: Division[] = [
   },
 ];
 
-export const DIVISION_MAP: Record<string, Division> = Object.fromEntries(DIVISIONS.map((d) => [d.slug, d]));
-export const isDivisionSlug = (s: string): s is DivisionSlug => s in DIVISION_MAP;
+/** Divisions switched off on the website (no pages, navigation, pricing, demos or portfolio). They stay in ALL_DIVISIONS so the chat assistant can still talk about them. */
+export const HIDDEN_DIVISIONS: DivisionSlug[] = ["crm-hrm-erp"];
+export const isHiddenDivision = (s: string | undefined | null): boolean => !!s && (HIDDEN_DIVISIONS as string[]).includes(s);
+/** The divisions shown on the public website. */
+export const DIVISIONS: Division[] = ALL_DIVISIONS.filter((d) => !isHiddenDivision(d.slug));
+/** Lookup over ALL divisions, so existing data that still references a hidden division never breaks rendering. */
+export const DIVISION_MAP: Record<string, Division> = Object.fromEntries(ALL_DIVISIONS.map((d) => [d.slug, d]));
+/** True only for divisions that have public pages. */
+export const isDivisionSlug = (s: string): s is DivisionSlug => s in DIVISION_MAP && !isHiddenDivision(s);
 
 /** Technology groups for the /technology page. Presented as relevant technologies, not a claim every project uses all. */
 export const TECH_GROUPS: CapabilityGroup[] = [

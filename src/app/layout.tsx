@@ -23,7 +23,7 @@ const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: "Neo Forge Technology | Software, AI & CAD/BIM Engineering", template: "%s | Neo Forge Technology" },
   description:
-    "Custom software, computer vision and AI, CRM/HRM/ERP automation and CAD/BIM plugins for engineering and business teams. Tell us what you need.",
+    "Custom software, computer vision and AI and CAD/BIM plugins for engineering and business teams. Tell us what you need.",
   openGraph: { type: "website", siteName: "Neo Forge Technology", locale: "en_US" },
   // Search console ownership tags: only emitted when the owner sets the (public) verification tokens
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { verification: { ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}), ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}) } } : {}),

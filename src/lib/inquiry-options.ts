@@ -8,8 +8,6 @@ export const SERVICE_OPTIONS: { value: string; division: DivisionSlug | ""; proj
   { value: "ANPR / licence plate recognition", division: "computer-vision", projectType: "Computer Vision" },
   { value: "3D reconstruction, photogrammetry and point clouds", division: "cad-bim", projectType: "Custom Software" },
   { value: "CAD and BIM software development", division: "cad-bim", projectType: "BIM" },
-  { value: "CRM, ERP or HRM software", division: "crm-hrm-erp", projectType: "ERP" },
-  { value: "Business automation and workflow software", division: "crm-hrm-erp", projectType: "AI Automation" },
   { value: "Medical imaging software (research and workflow)", division: "computer-vision", projectType: "Deep Learning" },
   { value: "Other or not sure yet", division: "", projectType: "Other" },
 ];

@@ -29,7 +29,7 @@ for (const [p, r] of seen) {
 for (const [k, ps] of meta) if (ps.length > 1) problems.push(`duplicate ${k.split("|")[0]} on ${ps.join(", ")}`);
 for (const u of urls) if (seen.get(u)?.status !== 200) problems.push(`sitemap URL ${u} returned ${seen.get(u)?.status}`);
 const robots = await get(BASE + "/robots.txt"); if (!/Sitemap:/i.test(robots.body)) problems.push("robots.txt has no Sitemap line");
-for (const s of ["/services", "/computer-vision-development", "/ai-development", "/cctv-analytics", "/anpr-software", "/3d-reconstruction", "/cad-bim-development", "/crm-erp-development", "/medical-imaging-ai"]) { if (!urls.includes(s)) problems.push(`${s} missing from sitemap`); }
-const hub = seen.get("/services")?.body || ""; for (const s of ["/computer-vision-development", "/ai-development", "/cctv-analytics", "/anpr-software", "/3d-reconstruction", "/cad-bim-development", "/crm-erp-development", "/medical-imaging-ai"]) if (!hub.includes(`href="${s}"`)) problems.push(`/services does not link to ${s}`);
+for (const s of ["/services", "/computer-vision-development", "/ai-development", "/cctv-analytics", "/anpr-software", "/3d-reconstruction", "/cad-bim-development", "/medical-imaging-ai"]) { if (!urls.includes(s)) problems.push(`${s} missing from sitemap`); }
+const hub = seen.get("/services")?.body || ""; for (const s of ["/computer-vision-development", "/ai-development", "/cctv-analytics", "/anpr-software", "/3d-reconstruction", "/cad-bim-development", "/medical-imaging-ai"]) if (!hub.includes(`href="${s}"`)) problems.push(`/services does not link to ${s}`);
 console.log(`crawled ${seen.size} URLs (${pages} HTML pages), ${urls.length} in sitemap, ${redirects.length} redirects`); for (const [a, c, l] of redirects.slice(0, 15)) console.log(`  redirect ${a} -> ${c} ${l}`);
 console.log(problems.length ? problems.map((x) => "  ✗ " + x).join("\n") + `\n${problems.length} problem(s)` : "no problems found"); process.exit(problems.length ? 1 : 0);

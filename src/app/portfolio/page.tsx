@@ -6,7 +6,6 @@ import { getCategories, getPublishedProjects } from "@/lib/db";
 import { DIVISIONS } from "@/lib/divisions";
 import PortfolioGallery, { type GalleryItem } from "@/components/PortfolioGallery";
 import { previewFor } from "@/components/DemoPreview";
-import { ERP_COVERED as ERP_DEMOS } from "@/lib/erp-demos";
 import { CV_DEMOS } from "@/lib/cv-demos";
 import { DEMOS } from "@/lib/demos";
 import { SUITE } from "@/lib/bim/suite";
@@ -16,14 +15,13 @@ const SUITE_PREVIEW: Record<string, PreviewKind> = { plan3d: "model", "cad-analy
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Selected Neo Forge Technology projects across computer vision & AI, CRM/HRM/ERP automation and CAD/BIM engineering software.",
+  description: "Selected Neo Forge Technology projects across computer vision & AI and CAD/BIM engineering software.",
   alternates: { canonical: "/portfolio" },
 };
 
 export default async function Portfolio() {
   const [projects, cats] = await Promise.all([getPublishedProjects(), getCategories()]);
   const items: GalleryItem[] = [
-    ...ERP_DEMOS.map((d): GalleryItem => ({ id: `erp-${d.slug}`, group: "crm-hrm-erp", no: d.no, title: d.title, desc: d.problem, tags: d.tags, href: `/erp-demos/${d.slug}`, appHref: `/erp-demos/${d.slug}/app`, status: "live", layout: d.layout, preview: previewFor("crm-hrm-erp", d.slug) })),
     ...CV_DEMOS.map((d): GalleryItem => ({ id: `cv-${d.slug}`, group: "computer-vision", no: d.no, title: d.title, desc: d.problem, tags: d.tags, href: `/ai-demos/${d.slug}`, appHref: d.status === "live" ? `/ai-demos/${d.slug}/app` : undefined, status: d.status, layout: d.layout, preview: previewFor("computer-vision", d.slug) })),
     ...DEMOS.map((d): GalleryItem => ({ id: `cad-${d.slug}`, group: "cad-bim", no: d.no, title: d.title, desc: d.problem, tags: d.tags, href: `/demos/${d.slug}`, appHref: d.status === "live" ? `/demos/${d.slug}/app` : undefined, status: d.status, preview: previewFor("cad-bim", d.slug) })),
     ...SUITE.map((d): GalleryItem => ({ id: `suite-${d.slug}`, group: "cad-bim", no: d.no, title: d.title, desc: d.short, tags: d.formats.split(/,\s*/).slice(0, 4), href: `/cad-bim-suite/${d.slug}`, appHref: `/cad-bim-suite/${d.slug}/app`, status: "live", preview: SUITE_PREVIEW[d.key] ?? "model" })),
@@ -34,7 +32,7 @@ export default async function Portfolio() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">Portfolio</p>
           <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">Work, organised by technology area.</h1>
-          <p className="mt-4 max-w-2xl text-slate-300">A gallery of interactive demonstrations across three divisions, each with its own workspace layout. Search, filter, and open any demo. Items marked “In development” have no working app yet.</p>
+          <p className="mt-4 max-w-2xl text-slate-300">A gallery of interactive demonstrations across two divisions, each with its own workspace layout. Search, filter, and open any demo. Items marked “In development” have no working app yet.</p>
           <nav aria-label="Portfolio divisions" className="mt-8 flex flex-wrap gap-2">
             {DIVISIONS.map((d) => <a key={d.slug} href={`#${d.slug}`} className="rounded-full border border-slate-600 px-4 py-1.5 text-sm font-medium hover:border-blue-400 hover:text-blue-300">{d.short}</a>)}
           </nav>

@@ -28,6 +28,13 @@ const nextConfig = {
   // Short, memorable entry points for the ML demos (samples 12-21); the real routes follow the portfolio's /ai-demos/<slug>/app pattern.
   async redirects() {
     return [
+      // CRM / HRM / ERP is no longer published on the website
+      { source: "/crm-hrm-erp", destination: "/services", permanent: false },
+      { source: "/crm-erp-development", destination: "/services", permanent: false },
+      { source: "/erp-demos/:path*", destination: "/portfolio", permanent: false },
+      { source: "/portfolio/crm-hrm-erp", destination: "/portfolio", permanent: false },
+      { source: "/crm-hrm-erp/:path*", destination: "/services", permanent: false },
+      { source: "/services/:slug(custom-crm-development|erp-software-development|hrm-software-development|business-process-automation|ai-agent-development|ai-automation-for-business|business-intelligence-dashboards)", destination: "/services", permanent: false },
       { source: "/image-classification-demo", destination: "/ai-demos/ai-image-classification/app", permanent: false },
       { source: "/object-detection-demo", destination: "/ai-demos/ai-object-detection-video-analytics/app", permanent: false },
       { source: "/image-segmentation-demo", destination: "/ai-demos/ai-image-segmentation/app", permanent: false },

@@ -1,6 +1,6 @@
 import "server-only";
 import { aiConfigured, anthropicClient } from "./ai-article";
-import { DIVISIONS } from "./divisions";
+import { ALL_DIVISIONS } from "./divisions";
 
 /**
  * Automatic first replies for live chat and contact-form enquiries. The AI only answers and asks questions: it has no tools,
@@ -8,7 +8,7 @@ import { DIVISIONS } from "./divisions";
  */
 const MODEL = () => process.env.ANTHROPIC_CHAT_MODEL || "claude-sonnet-5-5";
 
-const COMPANY = `Neo Forge Technology is a software engineering company. It builds: ${DIVISIONS.map((d) => `${d.name} (${d.tagline})`).join("; ")}.
+const COMPANY = `Neo Forge Technology is a software engineering company. It builds: ${ALL_DIVISIONS.map((d) => `${d.name} (${d.tagline})`).join("; ")}.
 Examples of work: Revit/AutoCAD/SketchUp/BricsCAD plugins, IFC model checking, custom CRM/HRM/ERP, workflow and AI automation, AI agents, dashboards, computer vision (detection, tracking, OCR, quality inspection, edge AI), machine learning.`;
 
 const RULES = `You are the website assistant for Neo Forge Technology, replying to a potential client.

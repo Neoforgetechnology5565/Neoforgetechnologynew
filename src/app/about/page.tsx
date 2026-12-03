@@ -9,7 +9,7 @@ import { TEAM } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Neo Forge Technology is a software engineering company spanning AI, computer vision, enterprise software, business automation and CAD/BIM engineering technology.",
+  description: "Neo Forge Technology is a software engineering company spanning AI, computer vision and CAD/BIM engineering technology.",
   alternates: { canonical: "/about" },
 };
 
@@ -63,7 +63,7 @@ export default async function About() {
       </section>
       <section className="bg-stone-50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHead eyebrow="Three divisions" title="Focused depth in each area." />
+          <SectionHead eyebrow="Two divisions" title="Focused depth in each area." />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {DIVISIONS.map((d) => (<Link key={d.slug} href={`/${d.slug}`} className="rounded-2xl border border-stone-200 bg-white p-7 transition hover:border-blue-400 hover:shadow-lg"><p className="text-xs font-semibold text-blue-600">{d.code}</p><h3 className="mt-2 font-display text-xl font-semibold">{d.name}</h3><p className="mt-2 text-sm text-stone-500">{d.tagline}</p></Link>))}
           </div>

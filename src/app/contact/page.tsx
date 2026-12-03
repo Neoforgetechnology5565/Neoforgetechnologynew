@@ -5,7 +5,7 @@ import { isDivisionSlug } from "@/lib/divisions";
 
 export const metadata: Metadata = {
   title: "Contact — Start a Project",
-  description: "Tell Neo Forge Technology about your AI, computer vision, CRM/HRM/ERP automation or CAD/BIM software project.",
+  description: "Tell Neo Forge Technology about your AI, computer vision or CAD/BIM software project.",
   alternates: { canonical: "/contact" },
 };
 

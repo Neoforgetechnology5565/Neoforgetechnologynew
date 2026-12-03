@@ -53,7 +53,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Three divisions: alternating white / dark / white */}
+      {/* Divisions: alternating white / dark / white */}
       {DIVISIONS.map((d, i) => {
         const dark = i === 1;
         const list = subs(d.slug);
@@ -112,7 +112,7 @@ export default async function Home() {
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-700">About the company</p>
           <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">Neo Forge Technology</h2>
-          <p className="mt-6 text-lg leading-relaxed text-stone-600">A software engineering company working across artificial intelligence, enterprise software and engineering technology — building systems that run in production, not demonstrations.</p>
+          <p className="mt-6 text-lg leading-relaxed text-stone-600">A software engineering company working across artificial intelligence, computer vision and engineering technology — building systems that run in production, not demonstrations.</p>
           <Link href="/about" className="mt-6 inline-block text-sm font-semibold text-blue-700 hover:text-blue-800">Learn more about us →</Link>
         </div>
       </section>

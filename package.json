@@ -38,7 +38,6 @@
     "test:seo:ui": "node scripts/test-seo-pages.mjs",
     "test:reviews": "tsx src/lib/schemas.reviews.test.ts",
     "test:biz": "tsx src/lib/biz/biz.test.ts && tsx src/lib/biz/sync.test.ts",
-    "test:erp": "node scripts/test-erp-ui.mjs",
     "test:foot": "tsx src/lib/foot/foot.test.ts",
     "test:foot:api": "node scripts/test-foot-api.mjs",
     "test:foot:ui": "node scripts/test-foot-ui.mjs",

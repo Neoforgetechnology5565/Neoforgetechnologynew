@@ -5,14 +5,14 @@ import { PRICING, PRICING_DISCLAIMER, RANGES, type Tier } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: { absolute: "Software Development Pricing in USD | NeoForge Technologies" },
-  description: "Indicative USD budget ranges for computer vision and AI, CAD/BIM and CRM/HRM/ERP software projects, with what each range suits and how to request a quote.",
+  description: "Indicative USD budget ranges for computer vision and AI and CAD/BIM software projects, with what each range suits and how to request a quote.",
   alternates: { canonical: "/pricing" },
 };
 
 const FACTORS: [string, string][] = [
   ["Scope", "What the software has to do, how many workflows or screens it covers, and what is out of scope."],
   ["Data and models", "For AI and computer vision: how much labelled data exists, how accurate the result needs to be, and where it will run."],
-  ["Integrations", "The systems it must connect to, such as an existing ERP, CRM, camera network, Revit or AutoCAD."],
+  ["Integrations", "The systems it must connect to, such as an existing business system, camera network, Revit or AutoCAD."],
   ["Deployment and support", "Cloud, on-premise or edge hardware, and whether you want ongoing maintenance after delivery."],
 ];
 const STEPS: [string, string][] = [
@@ -47,7 +47,7 @@ export default function Pricing() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">Pricing</p>
           <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">Software development pricing in USD</h1>
-          <p className="mt-4 max-w-2xl text-slate-300">Indicative budget ranges for our three divisions. Every project is then scoped and quoted individually, in US dollars, after we understand what you need.</p>
+          <p className="mt-4 max-w-2xl text-slate-300">Indicative budget ranges for our two divisions. Every project is then scoped and quoted individually, in US dollars, after we understand what you need.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact?intent=quote#inquiry" className="rounded-full bg-blue-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-blue-400">Request a customised quotation</Link>
                       </div>
