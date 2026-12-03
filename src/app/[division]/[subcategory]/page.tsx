@@ -7,6 +7,7 @@ import { breadcrumbLd } from "@/lib/jsonld";
 import ProjectCard from "@/components/ProjectCard";
 import { getCategories, getPublishedProjects } from "@/lib/db";
 import { DIVISION_MAP, isDivisionSlug } from "@/lib/divisions";
+import { fitTitle } from "@/lib/seo-title";
 
 type Params = { params: Promise<{ division: string; subcategory: string }> };
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { division, subcategory } = await params;
   const r = await load(division, subcategory);
   if (!r) return {};
-  return { title: `${r.category.name} — ${DIVISION_MAP[division].short}`, description: r.category.description || DIVISION_MAP[division].metaDescription, alternates: { canonical: `/${division}/${subcategory}` } };
+  return { title: { absolute: fitTitle(`${r.category.name} (${DIVISION_MAP[division].short})`) }, description: r.category.description || DIVISION_MAP[division].metaDescription, alternates: { canonical: `/${division}/${subcategory}` } };
 }
 
 export default async function SubcategoryPage({ params }: Params) {

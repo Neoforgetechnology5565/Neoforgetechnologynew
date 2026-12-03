@@ -7,7 +7,7 @@ const PROCESS = (a: string, b: string, c: string, d: string, e: string, f: strin
 
 export const PAGES_B: LandingPage[] = [
   {
-    slug: "3d-reconstruction", name: "3D Reconstruction Services", division: "cad-bim", primary: "3D Reconstruction Services",
+    slug: "3d-reconstruction", name: "3D Reconstruction Services", division: "computer-vision", primary: "3D Reconstruction Services",
     keywords: ["3D Reconstruction Company", "Photogrammetry Software Development", "3D Scanning Solutions", "Point Cloud Processing", "Image-Based 3D Reconstruction", "LiDAR Processing", "3D Modeling Software", "Mesh Reconstruction", "Structure from Motion", "3D Measurement Applications"],
     metaTitle: "3D Reconstruction Services & Photogrammetry | NeoForge",
     metaDescription: "3D reconstruction services: photogrammetry, structure from motion, point cloud and LiDAR processing, meshing and 3D measurement software. Discuss your project.",
@@ -67,7 +67,7 @@ export const PAGES_B: LandingPage[] = [
       { q: "Can you deliver CAD or BIM output?", a: "Yes. We can export geometry to formats such as DXF, glTF, OBJ and IFC, and build tools that extract planes, walls and elements from point clouds for CAD and BIM." },
       { q: "What data do we need to start?", a: "A sample set of images or a scan from the kind of object or site you work with, plus what you need to measure. That is enough to judge feasibility." },
     ],
-    relatedServices: ["engineering-software-development", "cad-automation-software", "revit-plugin-development", "ifc-data-validation-tool"],
+    relatedServices: ["point-cloud-development", "3d-reconstruction-software-development", "engineering-software-development", "cad-automation-software", "revit-plugin-development", "ifc-data-validation-tool"],
     work: [
       { title: "Point Cloud and Scan-to-BIM Analysis", href: "/cad-bim-suite/point-cloud-scan-to-bim", note: "Plane fitting and room drafting from scans" },
       { title: "BIM Model Viewer", href: "/cad-bim-suite/bim-model-viewer", note: "Browser 3D viewing of IFC models" },

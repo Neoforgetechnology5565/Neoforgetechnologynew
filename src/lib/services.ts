@@ -430,6 +430,38 @@ const ALL_SERVICES: ServicePage[] = [
       { q: "Who can see what?", a: "We apply your access rules so each person only retrieves documents they are allowed to open." },
     ],
   },
+  {
+    slug: "point-cloud-development", division: "computer-vision", name: "Point Cloud Development",
+    h1: "Point cloud processing software for scans, LiDAR and photogrammetry",
+    metaTitle: "Point Cloud Development | Custom Point Cloud Software",
+    metaDescription: "Custom point cloud software: registration, cleaning, segmentation, classification, measurement and export for LiDAR, laser scans and photogrammetry data.",
+    intro: "Laser scanners, LiDAR sensors and photogrammetry produce millions of points that are difficult to use as they are. We develop software that turns raw point clouds into clean, measured and structured data your team can work with, in the formats your other tools expect.",
+    build: ["Registration and alignment of several scans into one coordinate system", "Noise, outlier and duplicate removal that preserves real geometry and dimensions", "Segmentation and classification of floors, walls, pipes, vegetation and other elements", "Measurement tools for distances, areas, volumes and deviation from a design", "Conversion of point cloud data to meshes, sections and CAD or BIM input", "Import and export of common formats, with large-file handling and level-of-detail viewing"],
+    fit: ["You receive scan data and spend hours cleaning and measuring it by hand", "You need a repeatable check of as-built conditions against a design model", "Off-the-shelf point cloud software does not fit your workflow or file formats"],
+    tech: ["Python / C++", "Open3D and PCL", "LAS, LAZ, E57, PLY and PCD formats", "Computer vision and machine learning models", "Revit and AutoCAD APIs", "Web and desktop viewers"],
+    faqs: [
+      { q: "Which point cloud formats do you work with?", a: "We work with the formats your scanners and tools produce, typically LAS, LAZ, E57, PLY, PCD and XYZ, and agree the exact list in the proposal." },
+      { q: "Will cleaning change my measurements?", a: "Cleaning is designed to remove noise, not geometry. We report how much was removed and measure the result against the input, so you can see that dimensions have been preserved." },
+      { q: "Can you handle very large scans?", a: "Yes. Large datasets are handled by processing in tiles or levels of detail, and we confirm limits for your data sizes during discovery." },
+      { q: "Can the output go into Revit or AutoCAD?", a: "Yes. Results such as sections, surfaces and extracted elements can be prepared for CAD and BIM tools; see our CAD and BIM services for modelling workflows." },
+    ],
+  },
+  {
+    slug: "3d-reconstruction-software-development", division: "computer-vision", name: "3D Reconstruction Software Development",
+    h1: "3D reconstruction and photogrammetry software development",
+    metaTitle: "3D Reconstruction Software Development | Photogrammetry",
+    metaDescription: "Custom 3D reconstruction and photogrammetry software: capture workflows, point clouds, meshing, texturing and measurement from photos, video or depth data.",
+    intro: "Photogrammetry and depth sensing can rebuild real objects and spaces as measured 3D models. We develop the software around that process: capture guidance, reconstruction pipelines, mesh cleaning, texturing, measurement and export, delivered as a desktop, web or server application.",
+    build: ["Capture workflows and guidance for photos, video or depth sensors", "Reconstruction pipelines that produce point clouds, meshes and textures", "Cleaning, hole handling and simplification of scanned meshes", "Scale, coordinate and accuracy checks against known dimensions", "Measurement and inspection tools for the finished model", "Export to common 3D, CAD and BIM formats, with batch and server processing"],
+    fit: ["You scan objects, buildings or sites and the results need heavy manual clean-up", "You want a branded tool for your clients or field teams to capture and measure", "You need reconstruction to run automatically on a server or a workstation"],
+    tech: ["Python / C++", "Structure-from-motion and multi-view stereo", "Open3D", "Mesh processing libraries", "OBJ, PLY, STL, GLB and USDZ formats", "Desktop, web and server deployment"],
+    faqs: [
+      { q: "How accurate is a photogrammetry result?", a: "Accuracy depends on capture quality, camera, scale references and the subject. We agree an accuracy target and a way to verify it against known dimensions before development." },
+      { q: "Can you work with scans from a phone?", a: "Yes. Phone captures can be processed, and we advise on what accuracy to expect from them for your use." },
+      { q: "Do you invent missing geometry?", a: "No. Reconstruction should not fabricate surfaces where there is no data. We keep gaps visible, and make any filling optional and controlled." },
+      { q: "Can the software run offline on our machines?", a: "Yes. We can build desktop or server applications that run on your own hardware, without sending data to a third party." },
+    ],
+  },
 ];
 
 /** Services of hidden divisions (CRM / HRM / ERP) are not published on the website. */
@@ -443,7 +475,7 @@ export const SERVICE_FOR_CATEGORY: Record<string, string> = {
   "cad-automation": "cad-automation-software", "engineering-software": "engineering-software-development",
   crm: "custom-crm-development", hrm: "hrm-software-development", erp: "erp-software-development",
   "ai-automation": "ai-automation-for-business", "workflow-automation": "business-process-automation", "ai-agents": "ai-agent-development",
-  "document-q-and-a": "document-qa-development", "generative-ai-and-llms": "generative-ai-development", "ai-chatbots": "ai-chatbot-development", "document-qa": "document-qa-development",
+  "point-cloud-development": "point-cloud-development", "3d-reconstruction-software-development": "3d-reconstruction-software-development", "document-q-and-a": "document-qa-development", "generative-ai-and-llms": "generative-ai-development", "ai-chatbots": "ai-chatbot-development", "document-qa": "document-qa-development",
   "business-intelligence": "business-intelligence-dashboards",
   "computer-vision": "computer-vision-development", "object-detection": "object-detection-development", tracking: "object-tracking-development",
   "video-analytics": "video-analytics-software", "machine-learning": "machine-learning-development", "deep-learning": "deep-learning-development",

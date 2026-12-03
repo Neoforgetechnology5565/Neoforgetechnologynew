@@ -144,4 +144,14 @@ export const EXTRAS: Record<string, ServiceExtra> = {
     useCases: ["Find a clause or requirement across hundreds of contracts or specifications", "Let site teams ask questions of technical manuals", "Give support staff answers with the page reference"],
     cta: "Tell us what documents you have and what people ask of them. We will outline an approach.",
   },
+  "point-cloud-development": {
+    process: ["We review your scan sources, file formats and what your team does with the data today.", "We agree the processing steps, accuracy targets and the formats the results must come out in.", "We build on your real scans, check dimensions against known references and tune the settings with you.", "We deliver the tool with documentation, batch options and a handover for your team."],
+    useCases: ["Clean and register site scans automatically before modelling starts", "Compare as-built scans with the design and report deviations", "Extract sections, surfaces or elements from a scan for CAD and BIM"],
+    cta: "Send us a sample scan and describe what you need from it. We will tell you what can be automated and how we would verify accuracy.",
+  },
+  "3d-reconstruction-software-development": {
+    process: ["We look at what you capture, with which devices, and what the finished model must be used for.", "We agree the capture method, accuracy target and output formats.", "We build the pipeline, test it on your own captures and check results against known dimensions.", "We deploy it as a desktop, web or server tool and document how to operate it."],
+    useCases: ["Turn phone or camera captures of an object into a clean, measured mesh", "Process site photos or drone images into models on a server", "Give field teams a simple tool to capture, review and send scans"],
+    cta: "Tell us what you want to reconstruct and how you capture it. We will outline a pipeline and the accuracy you can expect.",
+  },
 };

@@ -133,6 +133,22 @@ const migrations: Migration[] = [
       return `${moved} categories moved, ${created} created`;
     },
   },
+  {
+    version: 7,
+    name: "Computer Vision: add Point Cloud Development and 3D Reconstruction Software Development sub-categories",
+    async run() {
+      const db = adminDb();
+      let created = 0;
+      const defaults = DEFAULT_CATEGORIES["computer-vision"];
+      for (let i = 0; i < defaults.length; i++) {
+        const [name, description] = defaults[i];
+        if (!["Point Cloud Development", "3D Reconstruction Software Development"].includes(name)) continue;
+        try { await db.collection(C.categories).doc(`computer-vision--${slugify(name)}`).create({ name, slug: slugify(name), division: "computer-vision", description, capabilities: [], enabled: true, order: i }); created++; }
+        catch (e) { if ((e as { code?: number }).code !== 6) throw e; }
+      }
+      return `${created} categories created`;
+    },
+  },
 ];
 
 export const LATEST_SCHEMA = migrations[migrations.length - 1].version;

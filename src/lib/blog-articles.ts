@@ -2,7 +2,7 @@ import type { Post } from "./types";
 import type { DivisionSlug } from "./divisions";
 
 /**
- * Twenty starter articles, spread over the three divisions and linked to the matching service pages.
+ * Twenty-two starter articles, spread over the three divisions and linked to the matching service pages.
  * They are general, educational pieces: no client names, no invented results and no statistics.
  * Articles saved in the admin panel are shown together with these; an admin article with the same slug replaces the built-in one.
  */
@@ -59,6 +59,23 @@ const SRC: Src[] = [
       ["What changes on a small device", ["Models usually need to be made smaller and faster, for example by reducing numeric precision and choosing an efficient architecture. This can cost some accuracy, so you must test the optimised model on your data, on the target hardware, not only on a development computer."]],
       ["Plan updates and monitoring", ["A fleet of devices needs a way to deliver new model versions safely, report their health and roll back a bad update. Decide this early, because it is often the hardest part of an edge project."]]],
     closing: "Learn about our [edge AI development service](/services/edge-ai-development) or [tell us about the device and the task](/contact?division=computer-vision) to discuss the best place for the model to run." },
+
+  { slug: "point-clouds-from-scan-to-usable-data", service: "point-cloud-development", division: "computer-vision", title: "Point clouds: from raw scan to usable data", tags: ["point cloud", "lidar", "scanning"],
+    excerpt: "What happens between a laser scan and a model you can measure, and where automation helps.",
+    intro: "A point cloud is a very large list of measured points. It records geometry faithfully, but in raw form it is heavy, noisy and hard to interpret. Turning it into something your team can use takes a sequence of well-understood steps.",
+    sections: [["Registration and cleaning", ["Scans taken from several positions must be aligned into one coordinate system. Then noise, stray points and duplicates are removed. The aim is to remove errors without changing real surfaces, so cleaning should be measured against the input and reported."]],
+      ["Segmentation and classification", ["Grouping points into floors, walls, pipes, ground or vegetation makes the data far easier to work with. Rules, geometry and machine learning can all help, and each makes different kinds of mistakes, so results need checking on your own data."]],
+      ["Measurement and comparison", ["Once cleaned, a cloud supports distances, areas, volumes and sections. Comparing a scan with a design model shows deviations, which is useful for checking as-built conditions."]],
+      ["Getting the result into other tools", ["Most teams need the output in CAD, BIM or mesh formats. Plan the target format and level of detail early, because it decides how much processing is needed."]]],
+    closing: "Our [point cloud development service](/services/point-cloud-development) builds software for these steps. [Send us a sample scan](/contact?division=computer-vision) and describe what you need from it." },
+  { slug: "photogrammetry-software-capture-to-model", service: "3d-reconstruction-software-development", division: "computer-vision", title: "Photogrammetry software: from capture to a measured 3D model", tags: ["photogrammetry", "3d reconstruction", "meshing"],
+    excerpt: "The stages of a reconstruction pipeline and what decides the quality of the result.",
+    intro: "Photogrammetry rebuilds a 3D model from overlapping photographs. The software side is a pipeline with several stages, and the quality of the result depends on all of them, starting with how the images are captured.",
+    sections: [["Capture decides the ceiling", ["Sharp images with good overlap, even lighting and a textured surface give the best results. Shiny, transparent or featureless surfaces are difficult. Capture guidance in the software helps non-experts take usable photos."]],
+      ["Reconstruction and meshing", ["The pipeline estimates camera positions, builds a point cloud and turns it into a surface mesh. Each stage has settings that trade detail, noise and speed. Defaults rarely suit every subject."]],
+      ["Cleaning, scale and accuracy", ["Raw meshes contain holes and noise. Cleaning should not invent geometry where no data exists. Scale needs a reference, such as a known distance, and accuracy should be verified against measured dimensions."]],
+      ["Deployment", ["Reconstruction can run on a workstation, a server or in a desktop application. The right choice depends on data volume, privacy needs and who will operate it."]]],
+    closing: "Our [3D reconstruction software development service](/services/3d-reconstruction-software-development) covers the whole pipeline. [Tell us what you want to reconstruct](/contact?division=computer-vision) and how you capture it." },
 
   // ---------------------------------------------------------------- CAD / BIM (7)
   { slug: "when-a-revit-plugin-is-worth-building", service: "revit-plugin-development", division: "cad-bim", title: "When a custom Revit plugin is worth building", tags: ["revit", "bim", "automation"],

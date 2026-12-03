@@ -50,6 +50,10 @@ export const ALL_DIVISIONS: Division[] = [
         ],
       },
       {
+        title: "3D and Point Clouds",
+        items: ["Point Cloud Processing", "Registration and Alignment", "Segmentation and Classification", "Photogrammetry", "3D Reconstruction", "Meshing and Texturing", "3D Measurement"],
+      },
+      {
         title: "Edge deployment",
         items: ["On-device inference", "Real-time video pipelines", "GPU acceleration", "Model quantization", "Embedded deployment"],
       },
@@ -213,6 +217,8 @@ export const DEFAULT_CATEGORIES: Record<DivisionSlug, [string, string][]> = {
     ["OCR", "Reading text, numbers and documents from images, labels, plates and scans."],
     ["AI Inspection", "Automated visual quality inspection that finds defects faster and more consistently."],
     ["Edge AI", "Optimised models running on-device (Jetson and embedded hardware) with low latency."],
+    ["Point Cloud Development", "Software for registering, cleaning, segmenting, measuring and converting point clouds from LiDAR, laser scanners and photogrammetry."],
+    ["3D Reconstruction Software Development", "Photogrammetry and image-based 3D reconstruction software: from capture to a measured, textured model."],
   ],
   "crm-hrm-erp": [
     ["CRM", "Customer, lead and pipeline management with sales automation and analytics."],
