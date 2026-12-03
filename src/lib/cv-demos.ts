@@ -122,13 +122,18 @@ const CV_RAW: CvDemo[] = [
     honest: "Measured from a top-view photo using a sheet of paper as scale: length and width only. Girth, instep and arch height are not measured. A 25 mm silhouette-height assumption corrects parallax and its uncertainty is shown. The 3D view is inferred from the outline, not scanned. Sizes use general conversion rules (no official brand charts bundled). Validated on synthetic scenes with known dimensions, not against real-foot ground truth or clinical scanners. Sample data is labelled." },
   ...ML_DEMOS,
 ];
-export const CV_DEMOS: CvDemo[] = CV_RAW.map((d) => ({ ...d, cover: `/covers/cv-${d.no}.jpg` }));
+/** The AI Development portfolio is numbered 01 to 05 in this order (these demos were 10, 15, 17, 20 and 21 while they sat under Computer Vision; the cover files keep their old names). */
+const AI_NO: Record<string, string> = { "ai-document-intelligence-ocr": "01", "ai-ocr-document-extraction": "02", "ai-time-series-forecasting": "03", "ai-semantic-document-search": "04", "ai-product-recommendation": "05" };
+const withCover = CV_RAW.map((d) => ({ ...d, cover: `/covers/cv-${d.no}.jpg` }));
+/** Computer Vision demos are numbered 01.. in their original order, without the five that moved to AI Development. */
+const CV_NO = new Map(withCover.filter((d) => !(d.slug in AI_NO)).sort((a, b) => a.no.localeCompare(b.no)).map((d, i) => [d.slug, String(i + 1).padStart(2, "0")] as [string, string]));
+export const CV_DEMOS: CvDemo[] = withCover.map((d) => ({ ...d, no: AI_NO[d.slug] ?? CV_NO.get(d.slug) ?? d.no })).sort((a, b) => a.no.localeCompare(b.no));
 export const CV_MAP = Object.fromEntries(CV_DEMOS.map((d) => [d.slug, d]));
 
 /** Demos that belong to the AI Development portfolio (they live under /ai-demos like the others, but are listed and linked under AI Development). */
 export const AI_DEV_SLUGS = ["ai-document-intelligence-ocr", "ai-ocr-document-extraction", "ai-product-recommendation", "ai-semantic-document-search", "ai-time-series-forecasting"];
 export const isAiDevSlug = (slug: string): boolean => AI_DEV_SLUGS.includes(slug);
-export const AI_DEMOS: CvDemo[] = CV_DEMOS.filter((d) => isAiDevSlug(d.slug));
+export const AI_DEMOS: CvDemo[] = CV_DEMOS.filter((d) => isAiDevSlug(d.slug)).sort((a, b) => a.no.localeCompare(b.no));
 export const CV_ONLY_DEMOS: CvDemo[] = CV_DEMOS.filter((d) => !isAiDevSlug(d.slug));
 /** Portfolio page, label and contact link for a demo slug. */
 export const portfolioFor = (slug: string) => isAiDevSlug(slug)
