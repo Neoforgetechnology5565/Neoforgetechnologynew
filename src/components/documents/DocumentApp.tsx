@@ -66,8 +66,8 @@ export default function DocumentApp({ branding, serviceUrl }: { branding: Brandi
   const pageFields = res?.fields.filter((f) => f.page === pageNo) ?? [];
 
   return (
-    <DemoShell branding={branding} app="AI Document Intelligence & OCR" project={doc?.filename || "No document selected"} status={service === "online" ? "Service online" : service === "offline" ? "Service not connected" : "Checking service…"} badge="Computer Vision · prototype"
-      back={{ href: "/portfolio/computer-vision", label: "Computer Vision portfolio", all: "← All CV demos" }} contact="/contact?division=computer-vision"
+    <DemoShell branding={branding} app="AI Document Intelligence & OCR" project={doc?.filename || "No document selected"} status={service === "online" ? "Service online" : service === "offline" ? "Service not connected" : "Checking service…"} badge="AI Development · prototype"
+      back={{ href: "/portfolio/ai-development", label: "AI Development portfolio", all: "← All AI demos" }} contact="/contact?division=ai-development"
       footer="PDF text-layer text is exact; OCR text is a model's reading and can be wrong. Fields come from explicit rules and are unverified until a person reviews them. Sample documents are fictional, generated for this demonstration, except one Apache-2.0 test image from the Tesseract project.">
       <div className="mx-auto max-w-[1600px] space-y-4 p-3 sm:p-4">
         <div role="note" className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] leading-snug text-amber-100" data-testid="notice"><strong>Check before you rely on it.</strong> {NOTICE}</div>

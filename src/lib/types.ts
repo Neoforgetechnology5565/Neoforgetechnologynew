@@ -74,6 +74,8 @@ export interface Post {
   seoTitle: string;
   seoDescription: string;
   status: "draft" | "published";
+  /** Optional service page slug this article belongs to (built-in articles) */
+  service?: string;
   publishedAt: number;
   createdAt: number;
   updatedAt: number;

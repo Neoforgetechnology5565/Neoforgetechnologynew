@@ -33,7 +33,7 @@ export default async function ServicePage({ params }: Params) {
   if (!s) notFound();
   const d = DIVISION_MAP[s.division];
   const posts = await getPublishedPosts();
-  const articles = posts.filter((p) => p.division === s.division).slice(0, 3);
+  const articles = [...posts.filter((p) => p.service === s.slug), ...posts.filter((p) => p.service !== s.slug && p.division === s.division)].slice(0, 3);
   const others = SERVICES.filter((x) => x.slug !== s.slug && x.division === s.division);
   const x = EXTRAS[s.slug];
   const hub = LANDING_MAP[HUB_FOR_SERVICE[s.slug]];

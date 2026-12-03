@@ -1,4 +1,6 @@
 "use client";
+import { usePathname } from "next/navigation";
+import { portfolioFor } from "@/lib/cv-demos";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import DemoShell from "@/components/demos/DemoShell";
 import type { Branding } from "@/lib/types";
@@ -46,9 +48,10 @@ export function useMl(serviceUrl: string | null, kind?: string) {
 }
 
 export function MlShell({ branding, title, project, service, notice, children, footer }: { branding: Branding; title: string; project: string; service: "unknown" | "online" | "offline"; notice: string; children: ReactNode; footer: string }) {
+  const pf = portfolioFor(usePathname().split("/")[2] ?? "");
   return (
-    <DemoShell branding={branding} app={title} project={project} status={service === "online" ? "Engine ready" : service === "offline" ? "Engine unavailable" : "Checking engine…"} badge="Computer Vision · prototype"
-      back={{ href: "/portfolio/computer-vision", label: "Computer Vision portfolio", all: "← All CV demos" }} contact="/contact?division=computer-vision" footer={footer}>
+    <DemoShell branding={branding} app={title} project={project} status={service === "online" ? "Engine ready" : service === "offline" ? "Engine unavailable" : "Checking engine…"} badge={pf.badge}
+      back={{ href: pf.href, label: pf.label, all: pf.all }} contact={pf.contact} footer={footer}>
       <div className="mx-auto max-w-[1500px] space-y-4 p-3 sm:p-4">
         <div role="note" className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] leading-snug text-amber-100" data-testid="notice">{notice}</div>
         {service === "offline" && <div className="rounded-lg border border-slate-700 bg-slate-900 p-4 text-sm text-slate-300" role="alert" data-testid="offline">The ML service is not connected, so nothing can be processed. Start <code>services/ml-lab</code> and set <code>ML_API_URL</code>. No results are shown without it.</div>}

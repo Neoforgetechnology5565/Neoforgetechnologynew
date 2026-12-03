@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/Blocks";
-import { CV_DEMOS, CV_DISCLAIMER, CV_MAP } from "@/lib/cv-demos";
+import { CV_DEMOS, CV_DISCLAIMER, CV_MAP, isAiDevSlug, portfolioFor } from "@/lib/cv-demos";
 
 type Params = { params: Promise<{ slug: string }> };
 export const generateStaticParams = () => CV_DEMOS.map((d) => ({ slug: d.slug }));
@@ -20,13 +20,13 @@ export default async function CvDemoPage({ params }: Params) {
     <>
       <section className="bg-slate-950 py-16 text-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm text-slate-400"><Link href="/portfolio/computer-vision" className="hover:text-blue-400">Computer Vision demos</Link> / {d.no}</p>
+          <p className="text-sm text-slate-400"><Link href={portfolioFor(d.slug).href} className="hover:text-blue-400">{portfolioFor(d.slug).label.replace(" portfolio", "")} demos</Link> / {d.no}</p>
           <h1 className="mt-4 font-display text-4xl font-semibold sm:text-5xl">{d.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-slate-300">{d.problem}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {d.status === "live" ? <Link href={`/ai-demos/${d.slug}/app`} className="rounded-full bg-blue-500 px-7 py-3.5 text-sm font-semibold text-slate-950 hover:bg-blue-400">Launch Interactive Demo</Link>
               : <span className="rounded-full border border-slate-600 px-7 py-3.5 text-sm font-semibold text-slate-400">Demo in development</span>}
-            <Link href="/contact?division=computer-vision" className="rounded-full border border-slate-600 px-7 py-3.5 text-sm font-semibold hover:border-blue-400">Request Similar Software</Link>
+            <Link href={portfolioFor(d.slug).contact} className="rounded-full border border-slate-600 px-7 py-3.5 text-sm font-semibold hover:border-blue-400">Request Similar Software</Link>
           </div>
         </div>
       </section>
@@ -41,7 +41,7 @@ export default async function CvDemoPage({ params }: Params) {
         <p className="mt-3 text-stone-700">{d.honest}</p>
         <p className="mt-10 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">{CV_DISCLAIMER}</p>
       </section>
-      <CtaBand division="computer-vision" />
+      <CtaBand division={isAiDevSlug(d.slug) ? "ai-development" : "computer-vision"} />
     </>
   );
 }

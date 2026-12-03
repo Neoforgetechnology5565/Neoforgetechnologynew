@@ -124,3 +124,13 @@ const CV_RAW: CvDemo[] = [
 ];
 export const CV_DEMOS: CvDemo[] = CV_RAW.map((d) => ({ ...d, cover: `/covers/cv-${d.no}.jpg` }));
 export const CV_MAP = Object.fromEntries(CV_DEMOS.map((d) => [d.slug, d]));
+
+/** Demos that belong to the AI Development portfolio (they live under /ai-demos like the others, but are listed and linked under AI Development). */
+export const AI_DEV_SLUGS = ["ai-document-intelligence-ocr", "ai-ocr-document-extraction", "ai-product-recommendation", "ai-semantic-document-search", "ai-time-series-forecasting"];
+export const isAiDevSlug = (slug: string): boolean => AI_DEV_SLUGS.includes(slug);
+export const AI_DEMOS: CvDemo[] = CV_DEMOS.filter((d) => isAiDevSlug(d.slug));
+export const CV_ONLY_DEMOS: CvDemo[] = CV_DEMOS.filter((d) => !isAiDevSlug(d.slug));
+/** Portfolio page, label and contact link for a demo slug. */
+export const portfolioFor = (slug: string) => isAiDevSlug(slug)
+  ? { href: "/portfolio/ai-development", label: "AI Development portfolio", all: "← All AI demos", contact: "/contact?division=ai-development", badge: "AI Development · prototype" }
+  : { href: "/portfolio/computer-vision", label: "Computer Vision portfolio", all: "← All CV demos", contact: "/contact?division=computer-vision", badge: "Computer Vision · prototype" };

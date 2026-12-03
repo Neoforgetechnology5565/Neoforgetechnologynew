@@ -443,7 +443,7 @@ export const SERVICE_FOR_CATEGORY: Record<string, string> = {
   "cad-automation": "cad-automation-software", "engineering-software": "engineering-software-development",
   crm: "custom-crm-development", hrm: "hrm-software-development", erp: "erp-software-development",
   "ai-automation": "ai-automation-for-business", "workflow-automation": "business-process-automation", "ai-agents": "ai-agent-development",
-  "generative-ai-and-llms": "generative-ai-development", "ai-chatbots": "ai-chatbot-development", "document-qa": "document-qa-development",
+  "document-q-and-a": "document-qa-development", "generative-ai-and-llms": "generative-ai-development", "ai-chatbots": "ai-chatbot-development", "document-qa": "document-qa-development",
   "business-intelligence": "business-intelligence-dashboards",
   "computer-vision": "computer-vision-development", "object-detection": "object-detection-development", tracking: "object-tracking-development",
   "video-analytics": "video-analytics-software", "machine-learning": "machine-learning-development", "deep-learning": "deep-learning-development",

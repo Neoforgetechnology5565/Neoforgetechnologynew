@@ -3,7 +3,9 @@ import { unstable_cache, revalidatePath, revalidateTag } from "next/cache";
 import { adminDb, isFirebaseConfigured } from "./firebase-admin";
 import { ABOUT_DEFAULTS, BRANDING_DEFAULTS, CONTACT_DEFAULTS, HOME_DEFAULTS, LEGAL_DEFAULTS } from "./defaults";
 import type { AboutContent, Branding, Category, Post, ContactSettings, Faq, HomeContent, LegalContent, Project, Review } from "./types";
-import { isHiddenDivision, type DivisionSlug } from "./divisions";
+import { DEFAULT_CATEGORIES, DIVISIONS, isHiddenDivision, type DivisionSlug } from "./divisions";
+import { slugify } from "./utils";
+import { BLOG_ARTICLES } from "./blog-articles";
 import { SAMPLE_TESTIMONIALS } from "./sample-testimonials";
 
 const toReview = (id: string, d: FirebaseFirestore.DocumentData): Review => ({
@@ -133,17 +135,28 @@ export async function adminListPosts(): Promise<Post[]> {
 }
 
 /* ---------- public cached reads ---------- */
-export const getCategories = cached("categories", () =>
-  safe(async () => (await adminListCategories()).filter((c) => c.enabled && !isHiddenDivision(c.division)), [] as Category[]),
+/** Sub-categories of a public division that has none saved yet come from the built-in defaults, so new divisions show their services before the database is updated. */
+function withDefaults(list: Category[]): Category[] {
+  const out = [...list];
+  for (const d of DIVISIONS) {
+    if (out.some((c) => c.division === d.slug)) continue;
+    (DEFAULT_CATEGORIES[d.slug] ?? []).forEach(([name, description], i) => out.push({ id: `default-${d.slug}-${slugify(name)}`, name, slug: slugify(name), division: d.slug, description, capabilities: [], enabled: true, order: i }));
+  }
+  return out;
+}
+export const getCategories = cached("categories", async () =>
+  withDefaults(await safe(async () => (await adminListCategories()).filter((c) => c.enabled && !isHiddenDivision(c.division)), [] as Category[])),
 );
 
 export const getPublishedProjects = cached("published-projects", () =>
   safe(async () => (await adminListProjects()).filter((p) => p.status === "published" && !isHiddenDivision(p.division)), [] as Project[]),
 );
 
-export const getPublishedPosts = cached("published-posts", () =>
-  safe(async () => (await adminListPosts()).filter((p) => p.status === "published"), [] as Post[]),
-);
+export const getPublishedPosts = cached("published-posts", async () => {
+  const saved = await safe(async () => (await adminListPosts()).filter((p) => p.status === "published"), [] as Post[]);
+  const slugs = new Set(saved.map((p) => p.slug));  // an article saved in the admin with the same slug replaces the built-in one
+  return [...saved, ...BLOG_ARTICLES.filter((b) => !slugs.has(b.slug))].sort((a, b) => (b.publishedAt || b.createdAt) - (a.publishedAt || a.createdAt));
+});
 export async function getPost(slug: string): Promise<Post | null> {
   return (await getPublishedPosts()).find((p) => p.slug === slug) ?? null;
 }

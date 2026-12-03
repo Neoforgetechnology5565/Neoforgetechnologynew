@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import DemoPreview, { type PreviewKind } from "./DemoPreview";
 
-export interface GalleryItem { id: string; group: "computer-vision" | "cad-bim"; no: string; title: string; desc: string; tags: string[]; href: string; appHref?: string; status: "live" | "soon"; layout?: string; cover?: string; preview: PreviewKind }
-const GROUPS = [{ id: "", label: "Everything" }, { id: "computer-vision", label: "Computer Vision" }, { id: "cad-bim", label: "CAD / BIM" }];
+export interface GalleryItem { id: string; group: "computer-vision" | "cad-bim" | "ai-development"; no: string; title: string; desc: string; tags: string[]; href: string; appHref?: string; status: "live" | "soon"; layout?: string; cover?: string; preview: PreviewKind }
+const GROUPS = [{ id: "", label: "Everything" }, { id: "computer-vision", label: "Computer Vision" }, { id: "cad-bim", label: "CAD / BIM" }, { id: "ai-development", label: "AI Development" }];
 
 /** Curated demo gallery: search, filter by division, and open any interactive demo. Items without a working app say so. */
 export default function PortfolioGallery({ items }: { items: GalleryItem[] }) {

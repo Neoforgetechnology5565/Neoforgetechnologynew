@@ -108,6 +108,31 @@ const migrations: Migration[] = [
       return `${n} descriptions filled`;
     },
   },
+  {
+    version: 6,
+    name: "AI Development division: move ML/DL categories and seed the new sub-categories",
+    async run() {
+      const db = adminDb();
+      let moved = 0, created = 0;
+      for (const slug of ["machine-learning", "deep-learning"]) {  // these used to sit under Computer Vision
+        const ref = db.collection(C.categories).doc(`computer-vision--${slug}`);
+        const snap = await ref.get();
+        if (!snap.exists) continue;
+        await ref.update({ division: "ai-development" }); moved++;
+        const projects = await db.collection(C.projects).where("categoryId", "==", ref.id).get();
+        for (const p of projects.docs) await p.ref.update({ division: "ai-development" });
+      }
+      const existing = new Set((await db.collection(C.categories).where("division", "==", "ai-development").get()).docs.map((d) => d.data().slug as string));
+      const defaults = DEFAULT_CATEGORIES["ai-development"];
+      for (let i = 0; i < defaults.length; i++) {
+        const [name, description] = defaults[i];
+        if (existing.has(slugify(name))) continue;
+        try { await db.collection(C.categories).doc(`ai-development--${slugify(name)}`).create({ name, slug: slugify(name), division: "ai-development", description, capabilities: [], enabled: true, order: i }); created++; }
+        catch (e) { if ((e as { code?: number }).code !== 6) throw e; }
+      }
+      return `${moved} categories moved, ${created} created`;
+    },
+  },
 ];
 
 export const LATEST_SCHEMA = migrations[migrations.length - 1].version;
