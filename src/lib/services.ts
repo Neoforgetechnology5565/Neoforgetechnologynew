@@ -266,7 +266,7 @@ const ALL_SERVICES: ServicePage[] = [
     ],
   },
   {
-    slug: "machine-learning-development", division: "computer-vision", name: "Machine Learning Development",
+    slug: "machine-learning-development", division: "ai-development", name: "Machine Learning Development",
     h1: "Machine learning models built on your data",
     metaTitle: "Machine Learning Development | Predictive Models",
     metaDescription: "Custom machine learning: forecasting, classification, anomaly detection and scoring models built on your own data and deployed into your systems.",
@@ -281,7 +281,7 @@ const ALL_SERVICES: ServicePage[] = [
     ],
   },
   {
-    slug: "deep-learning-development", division: "computer-vision", name: "Deep Learning Development",
+    slug: "deep-learning-development", division: "ai-development", name: "Deep Learning Development",
     h1: "Custom deep learning and neural network development",
     metaTitle: "Deep Learning Development | Custom Neural Networks",
     metaDescription: "Custom neural networks for images, text and signal data: design, training, optimisation and production deployment.",
@@ -311,12 +311,12 @@ const ALL_SERVICES: ServicePage[] = [
     ],
   },
   {
-    slug: "ai-agent-development", division: "crm-hrm-erp", name: "AI Agent Development",
+    slug: "ai-agent-development", division: "ai-development", name: "AI Agent Development",
     h1: "AI agents connected to your systems and data",
     metaTitle: "AI Agent Development | Custom Business AI Assistants",
     metaDescription: "Task-focused AI agents for support, sales and operations, connected to your data and tools with safeguards and human review.",
     intro: "An AI agent does a defined job: answers customer questions from your documentation, qualifies leads, prepares a report, or handles a routine request across your tools. We build agents with clear limits so they help your team without acting beyond what you allow.",
-    build: ["Support and internal-question assistants grounded in your documents", "Sales and lead-qualification assistants connected to your CRM", "Agents that read email or tickets and prepare drafts or actions", "Tool connections through your existing APIs", "Approval steps for sensitive actions, with logs of what the agent did", "Testing on real examples before launch and monitoring after"],
+    build: ["Support and internal-question assistants grounded in your documents", "Sales and lead-qualification assistants connected to your sales tools", "Agents that read email or tickets and prepare drafts or actions", "Tool connections through your existing APIs", "Approval steps for sensitive actions, with logs of what the agent did", "Testing on real examples before launch and monitoring after"],
     fit: ["Your team answers the same questions repeatedly", "A routine process spans several tools", "You want AI to prepare work for people to approve, not replace them"],
     tech: ["LLM APIs", "Retrieval over your documents", "Python / Node.js", "REST APIs", "Vector search", "Monitoring and logs"],
     faqs: [
@@ -326,7 +326,7 @@ const ALL_SERVICES: ServicePage[] = [
     ],
   },
   {
-    slug: "ai-automation-for-business", division: "crm-hrm-erp", name: "AI Automation",
+    slug: "ai-automation-for-business", division: "ai-development", name: "AI Automation",
     h1: "AI automation for documents, data and routine decisions",
     metaTitle: "AI Automation for Business | Document & Data Processing",
     metaDescription: "Use AI to read documents, extract data, classify emails and requests, and draft routine responses, with checks so people stay in control.",
@@ -385,6 +385,51 @@ const ALL_SERVICES: ServicePage[] = [
       { q: "Can it connect to CAD?", a: "Often yes, through the CAD or BIM platform's API, to read inputs or create output." },
     ],
   },
+  {
+    slug: "generative-ai-development", division: "ai-development", name: "Generative AI and LLM Applications",
+    h1: "Generative AI and language-model applications",
+    metaTitle: "Generative AI Development | LLM Applications",
+    metaDescription: "Custom generative AI and LLM applications: drafting, summarising, extraction and content tools built on your data, with evaluation and safeguards.",
+    intro: "Language models can draft, summarise, rewrite and explain, but they also make things up. We build applications around them with clear instructions, your own source material, tests on real examples and a person approving anything that matters.",
+    build: ["Drafting and summarising tools for reports, emails and technical text", "Prompt and workflow design tested on your real examples", "Structured output that feeds your existing software", "Evaluation sets so quality is measured, not guessed", "Safeguards: source checks, refusal rules and human approval", "Cost and speed tuning, and provider choice that fits your data rules"],
+    fit: ["Staff spend hours writing or summarising similar text", "You want to try a language model on one process before a larger commitment", "Quality and data privacy matter, so you need more than a chat window"],
+    tech: ["LLM APIs", "Python / Node.js", "Prompt and evaluation tooling", "Vector search", "REST APIs", "Monitoring and logs"],
+    faqs: [
+      { q: "Will it invent facts?", a: "Language models can. We reduce this by grounding answers in your documents, testing on real examples, and sending uncertain or high-risk cases to a person." },
+      { q: "Is our data used to train public models?", a: "We choose providers and settings that fit your data requirements and agree this in writing before building." },
+      { q: "Which model do you use?", a: "We choose by quality, cost, speed and data rules for your case, and keep the design flexible so the model can be changed later." },
+    ],
+  },
+  {
+    slug: "ai-chatbot-development", division: "ai-development", name: "AI Chatbots and Virtual Assistants",
+    h1: "AI chatbots and virtual assistants for your website and team",
+    metaTitle: "AI Chatbot Development | Custom Virtual Assistants",
+    metaDescription: "Custom AI chatbots for websites, support and internal teams: answers from your own content, clear limits and handover to a person.",
+    intro: "A useful chatbot answers the questions people really ask, from your own content, and knows when to hand over to a person. We build chatbots for websites, support desks and internal teams, and test them on real questions before launch.",
+    build: ["Website and support chatbots that answer from your approved content", "Internal assistants for policies, procedures and technical questions", "Clear handover to a person, with the conversation attached", "Lead and enquiry capture in your existing forms or email", "Answers in the languages your customers use", "Conversation review tools so you can see what people ask and improve answers"],
+    fit: ["Your team answers the same questions every day", "Visitors leave your site because nobody replies out of hours", "You want a chatbot that stays within what you approve"],
+    tech: ["LLM APIs", "Retrieval over your content", "Next.js / Node.js", "REST APIs", "Email and messaging integrations", "Conversation logs"],
+    faqs: [
+      { q: "Can the chatbot say things we have not approved?", a: "We limit it to your content and rules, show sources where useful, and send out-of-scope questions to a person." },
+      { q: "Can it work in several languages?", a: "Yes. We test each language you need, because quality differs between languages." },
+      { q: "How do we update its knowledge?", a: "By updating the source content. We set up a simple process so changes reach the chatbot without developer help." },
+    ],
+  },
+  {
+    slug: "document-qa-development", division: "ai-development", name: "Document Q&A and Knowledge Search",
+    h1: "Document question answering and knowledge search",
+    metaTitle: "Document Q&A Development | AI Knowledge Search",
+    metaDescription: "Ask questions of your own documents and get answers with sources: AI search over manuals, contracts, reports and technical files.",
+    intro: "Important answers sit in manuals, contracts, reports and shared drives. We build search and question answering over your own documents that shows where each answer came from, so people can check it.",
+    build: ["Ingestion of PDFs, Word files, spreadsheets and web pages", "Answers with quotes and links to the source passage", "Search that understands meaning, not only exact words", "Access rules so people see only the documents they may see", "Update routines when documents change", "Evaluation on questions your team actually asks"],
+    fit: ["People waste time searching folders and old emails", "New staff need quick answers from technical documents", "Answers must be traceable to a source"],
+    tech: ["LLM APIs", "Embeddings and vector search", "OCR", "Python / Node.js", "REST APIs", "Access control"],
+    faqs: [
+      { q: "What if the answer is not in the documents?", a: "The system is built to say so instead of guessing, and we test this on questions that have no answer." },
+      { q: "Can it read scanned documents?", a: "Yes, through OCR. Accuracy depends on scan quality, which we check on your samples first." },
+      { q: "Who can see what?", a: "We apply your access rules so each person only retrieves documents they are allowed to open." },
+    ],
+  },
 ];
 
 /** Services of hidden divisions (CRM / HRM / ERP) are not published on the website. */
@@ -398,6 +443,7 @@ export const SERVICE_FOR_CATEGORY: Record<string, string> = {
   "cad-automation": "cad-automation-software", "engineering-software": "engineering-software-development",
   crm: "custom-crm-development", hrm: "hrm-software-development", erp: "erp-software-development",
   "ai-automation": "ai-automation-for-business", "workflow-automation": "business-process-automation", "ai-agents": "ai-agent-development",
+  "generative-ai-and-llms": "generative-ai-development", "ai-chatbots": "ai-chatbot-development", "document-qa": "document-qa-development",
   "business-intelligence": "business-intelligence-dashboards",
   "computer-vision": "computer-vision-development", "object-detection": "object-detection-development", tracking: "object-tracking-development",
   "video-analytics": "video-analytics-software", "machine-learning": "machine-learning-development", "deep-learning": "deep-learning-development",

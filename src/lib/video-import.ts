@@ -79,6 +79,7 @@ const TECH = [...new Set(TECH_GROUPS.flatMap((g) => g.items))];
 const DIV_WORDS: Record<string, string[]> = {
   "computer-vision": ["computer vision", "detection", "yolo", "opencv", "tracking", "ocr", "neural", "deep learning", "machine learning", "camera", "inspection"],
   "crm-hrm-erp": ["crm", "erp", "hrm", "payroll", "inventory", "dashboard", "workflow", "automation", "invoice", "ai agent"],
+  "ai-development": ["chatbot", "llm", "gpt", "language model", "generative", "rag", "ai agent", "machine learning", "prediction", "forecast", "nlp"],
   "cad-bim": ["revit", "autocad", "bim", "ifc", "sketchup", "bricscad", "cad", "plugin", "dynamo", "drawing"],
 };
 

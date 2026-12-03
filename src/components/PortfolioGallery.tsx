@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import DemoPreview, { type PreviewKind } from "./DemoPreview";
 
 export interface GalleryItem { id: string; group: "computer-vision" | "cad-bim"; no: string; title: string; desc: string; tags: string[]; href: string; appHref?: string; status: "live" | "soon"; layout?: string; cover?: string; preview: PreviewKind }
-const GROUPS = [{ id: "", label: "Everything" }, { id: "computer-vision", label: "Computer Vision & AI" }, { id: "cad-bim", label: "CAD / BIM" }];
+const GROUPS = [{ id: "", label: "Everything" }, { id: "computer-vision", label: "Computer Vision" }, { id: "cad-bim", label: "CAD / BIM" }];
 
 /** Curated demo gallery: search, filter by division, and open any interactive demo. Items without a working app say so. */
 export default function PortfolioGallery({ items }: { items: GalleryItem[] }) {

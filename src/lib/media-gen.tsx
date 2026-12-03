@@ -6,8 +6,8 @@ import { HttpError } from "./auth";
 import { cloudinaryConfigProblem } from "./cloudinary-config";
 import type { MediaRef } from "./types";
 
-const ACCENT: Record<string, string> = { "computer-vision": "#34821d", "crm-hrm-erp": "#2a6a18", "cad-bim": "#46a329", "": "#34821d" };
-const LABEL: Record<string, string> = { "computer-vision": "AI · COMPUTER VISION", "crm-hrm-erp": "CRM · HRM · ERP", "cad-bim": "CAD · BIM · AUTOMATION", "": "NEO FORGE TECHNOLOGY" };
+const ACCENT: Record<string, string> = { "computer-vision": "#34821d", "crm-hrm-erp": "#2a6a18", "ai-development": "#2f7a1e", "cad-bim": "#46a329", "": "#34821d" };
+const LABEL: Record<string, string> = { "computer-vision": "COMPUTER VISION", "ai-development": "AI DEVELOPMENT", "crm-hrm-erp": "CRM · HRM · ERP", "cad-bim": "CAD · BIM · AUTOMATION", "": "NEO FORGE TECHNOLOGY" };
 
 /** Uploads a generated image straight to our Cloudinary (server-side, signed). */
 export async function uploadPng(buf: Buffer | Uint8Array, folder: string, name: string, format: "png" | "jpg" = "png"): Promise<MediaRef> {

@@ -129,4 +129,19 @@ export const EXTRAS: Record<string, ServiceExtra> = {
     useCases: ["Inspect products on a line with no internet connection", "Detect events on a remote site and send only the results", "Run a camera model on a small device instead of a server"],
     cta: "Tell us where the cameras are and what the device must do. We will suggest suitable hardware and an approach.",
   },
+  "generative-ai-development": {
+    process: ["We look at the text work your team does and pick one process where a draft would save time.", "We agree what good output looks like and how it will be tested.", "We build the workflow, test it on real examples and tune prompts, sources and safeguards.", "We deploy it, document how it works and set up monitoring so quality stays visible."],
+    useCases: ["Draft first versions of technical reports for engineers to edit", "Summarise long documents or meeting notes with the key points listed", "Turn free text into structured fields for your systems"],
+    cta: "Tell us which writing or summarising task eats the most time. We will say whether a language model fits and what to test first.",
+  },
+  "ai-chatbot-development": {
+    process: ["We read your current questions, emails and support tickets to see what people really ask.", "We agree the chatbot's scope, tone, languages and when it hands over to a person.", "We build it on your approved content and test it with real questions before launch.", "We launch, review the conversations with you and improve the answers."],
+    useCases: ["Answer product and service questions on your website out of hours", "Give new employees quick answers about procedures", "Collect enquiry details and pass them to the right person"],
+    cta: "Send us the ten questions you answer most often. We will show how a chatbot would handle them.",
+  },
+  "document-qa-development": {
+    process: ["We review the documents, formats and who needs answers from them.", "We agree the question types, access rules and how sources are shown.", "We build the search, test it on real questions and check what happens when there is no answer.", "We connect it to your document sources and set up updates when files change."],
+    useCases: ["Find a clause or requirement across hundreds of contracts or specifications", "Let site teams ask questions of technical manuals", "Give support staff answers with the page reference"],
+    cta: "Tell us what documents you have and what people ask of them. We will outline an approach.",
+  },
 };

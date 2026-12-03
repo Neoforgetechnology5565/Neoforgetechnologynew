@@ -53,6 +53,7 @@ export function DivisionGlyph({ slug }: { slug: DivisionSlug }) {
     <svg viewBox="0 0 120 80" className="h-16 w-24" aria-hidden>
       {slug === "computer-vision" && (<g {...p}><rect x="10" y="12" width="100" height="56" rx="6" /><rect x="34" y="26" width="42" height="30" rx="3" strokeDasharray="4 3" /><circle cx="86" cy="28" r="7" /><path d="M10 52l24-14 20 12 26-18 30 20" /></g>)}
       {slug === "crm-hrm-erp" && (<g {...p}><rect x="8" y="30" width="26" height="20" rx="4" /><rect x="47" y="12" width="26" height="20" rx="4" /><rect x="47" y="48" width="26" height="20" rx="4" /><rect x="86" y="30" width="26" height="20" rx="4" /><path d="M34 40h6l7-18M34 40h6l7 18M73 22l13 18M73 58l13-18" /></g>)}
+      {slug === "ai-development" && (<g {...p}><circle cx="60" cy="40" r="10" /><circle cx="22" cy="20" r="6" /><circle cx="22" cy="60" r="6" /><circle cx="98" cy="20" r="6" /><circle cx="98" cy="60" r="6" /><path d="M28 22l24 14M28 58l24-14M92 22L68 36M92 58L68 44" /></g>)}
       {slug === "cad-bim" && (<g {...p}><path d="M60 10l44 20v32L60 72 16 62V30z" /><path d="M16 30l44 20 44-20M60 50v22" /><path d="M60 10v40" strokeDasharray="3 3" /></g>)}
     </svg>
   );

@@ -15,7 +15,7 @@ const SUITE_PREVIEW: Record<string, PreviewKind> = { plan3d: "model", "cad-analy
 
 export const metadata: Metadata = {
   title: "Portfolio",
-  description: "Selected Neo Forge Technology projects across computer vision & AI and CAD/BIM engineering software.",
+  description: "Selected Neo Forge Technology projects across computer vision, CAD/BIM engineering software and AI development.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -32,7 +32,7 @@ export default async function Portfolio() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">Portfolio</p>
           <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">Work, organised by technology area.</h1>
-          <p className="mt-4 max-w-2xl text-slate-300">A gallery of interactive demonstrations across two divisions, each with its own workspace layout. Search, filter, and open any demo. Items marked “In development” have no working app yet.</p>
+          <p className="mt-4 max-w-2xl text-slate-300">A gallery of interactive demonstrations across three divisions, each with its own workspace layout. Search, filter, and open any demo. Items marked “In development” have no working app yet.</p>
           <nav aria-label="Portfolio divisions" className="mt-8 flex flex-wrap gap-2">
             {DIVISIONS.map((d) => <a key={d.slug} href={`#${d.slug}`} className="rounded-full border border-slate-600 px-4 py-1.5 text-sm font-medium hover:border-blue-400 hover:text-blue-300">{d.short}</a>)}
           </nav>

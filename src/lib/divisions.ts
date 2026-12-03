@@ -2,7 +2,7 @@
  * The three technology pillars. These are structural (they drive routes and navigation)
  * so they live in code; everything beneath them (sub-categories, projects, copy) is CMS data.
  */
-export type DivisionSlug = "computer-vision" | "crm-hrm-erp" | "cad-bim";
+export type DivisionSlug = "computer-vision" | "crm-hrm-erp" | "cad-bim" | "ai-development";
 
 export interface CapabilityGroup {
   title: string;
@@ -30,16 +30,16 @@ export interface Division {
 export const ALL_DIVISIONS: Division[] = [
   {
     slug: "computer-vision",
-    short: "Computer Vision / AI",
-    name: "Computer Vision / ML / DL",
-    navLabel: "Computer Vision / AI",
+    short: "Computer Vision",
+    name: "Computer Vision",
+    navLabel: "Computer Vision",
     code: "01",
-    tagline: "Systems that understand images, video and complex data.",
+    tagline: "Systems that understand images and video.",
     intro:
       "Neo Forge Technology develops intelligent systems capable of understanding images, video and complex data — from the first labelled dataset to a model running reliably on a production camera or edge device.",
     pipeline: ["Video", "AI Model", "Detection", "Analytics"],
     metaDescription:
-      "Custom computer vision, machine learning, deep learning and edge AI development: object detection, tracking, OCR, video analytics and visual inspection.",
+      "Custom computer vision development: object detection, tracking, OCR, video analytics, visual inspection and edge deployment.",
     groups: [
       {
         title: "Computer Vision",
@@ -50,19 +50,7 @@ export const ALL_DIVISIONS: Division[] = [
         ],
       },
       {
-        title: "Machine Learning",
-        items: ["Classification", "Regression", "Predictive Models", "Anomaly Detection", "Recommendation Systems", "Custom ML Pipelines"],
-      },
-      {
-        title: "Deep Learning",
-        items: ["Neural Networks", "CNNs", "Transformers", "Vision Models", "Custom Model Training", "Model Optimization", "Model Deployment"],
-      },
-      {
-        title: "AI",
-        items: ["AI Applications", "AI APIs", "AI Agents", "Intelligent Automation", "Generative AI Integrations", "AI-powered Analytics"],
-      },
-      {
-        title: "Edge AI",
+        title: "Edge deployment",
         items: ["On-device inference", "Real-time video pipelines", "GPU acceleration", "Model quantization", "Embedded deployment"],
       },
     ],
@@ -121,7 +109,7 @@ export const ALL_DIVISIONS: Division[] = [
     short: "CAD / BIM",
     name: "CAD / BIM & Engineering Software",
     navLabel: "CAD / BIM",
-    code: "03",
+    code: "02",
     tagline: "Plugins, automation and engineering tools inside the CAD software your team already uses.",
     intro:
       "Our focus is software development and automation for CAD and BIM platforms — not design services. We build plugins, extensions and engineering applications that remove repetitive modelling and documentation work.",
@@ -170,6 +158,27 @@ export const ALL_DIVISIONS: Division[] = [
       },
     ],
   },
+  {
+    slug: "ai-development",
+    short: "AI Development",
+    name: "AI Development",
+    navLabel: "AI Development",
+    code: "03",
+    tagline: "Machine learning, language models and agents built into your software.",
+    intro:
+      "Neo Forge Technology builds AI software that works on your own data and inside your own systems: machine learning and deep learning models, language-model applications, chatbots, document question answering, agents and automation, with human review wherever mistakes are costly.",
+    pipeline: ["Data", "Model", "Integration", "Monitoring"],
+    metaDescription:
+      "Custom AI development: machine learning, deep learning, generative AI and LLM applications, chatbots, document Q&A, AI agents and AI automation.",
+    groups: [
+      { title: "Machine Learning", items: ["Classification", "Regression and forecasting", "Predictive models", "Anomaly detection", "Recommendation systems", "Custom ML pipelines"] },
+      { title: "Deep Learning", items: ["Neural networks", "Transformers", "Custom model training", "Model optimization", "Model deployment"] },
+      { title: "Generative AI and LLMs", items: ["LLM applications", "Prompt and workflow design", "Content and report generation", "Evaluation and guardrails"] },
+      { title: "Chatbots and assistants", items: ["Website and support chatbots", "Internal assistants", "Handover to a person", "Multi-language replies"] },
+      { title: "Knowledge and documents", items: ["Retrieval over your documents", "Document question answering", "Summaries with sources", "Search across files"] },
+      { title: "Agents and automation", items: ["AI agents", "Document and data extraction", "Classification and routing", "Approval steps and logs"] },
+    ],
+  },
 ];
 
 /** Divisions switched off on the website (no pages, navigation, pricing, demos or portfolio). They stay in ALL_DIVISIONS so the chat assistant can still talk about them. */
@@ -204,8 +213,6 @@ export const DEFAULT_CATEGORIES: Record<DivisionSlug, [string, string][]> = {
     ["OCR", "Reading text, numbers and documents from images, labels, plates and scans."],
     ["AI Inspection", "Automated visual quality inspection that finds defects faster and more consistently."],
     ["Edge AI", "Optimised models running on-device (Jetson and embedded hardware) with low latency."],
-    ["Machine Learning", "Predictive models, anomaly detection and custom ML pipelines built on your data."],
-    ["Deep Learning", "Custom neural networks: training, optimisation and production deployment."],
   ],
   "crm-hrm-erp": [
     ["CRM", "Customer, lead and pipeline management with sales automation and analytics."],
@@ -215,6 +222,15 @@ export const DEFAULT_CATEGORIES: Record<DivisionSlug, [string, string][]> = {
     ["Workflow Automation", "Business process automation that connects your tools and removes hand-offs."],
     ["AI Agents", "Task-focused AI agents for support, sales and operations, wired into your systems."],
     ["Business Intelligence", "Dashboards and AI-assisted reporting that turn operational data into decisions."],
+  ],
+  "ai-development": [
+    ["Machine Learning", "Predictive models, forecasting, anomaly detection and custom ML pipelines built on your data."],
+    ["Deep Learning", "Custom neural networks: training, optimisation and production deployment."],
+    ["Generative AI and LLMs", "Language-model applications with prompts, evaluation and safeguards."],
+    ["AI Chatbots", "Chatbots and virtual assistants for websites, support and internal teams."],
+    ["Document Q&A", "Question answering over your documents, with sources shown."],
+    ["AI Agents", "Task-focused AI agents wired into your tools, with approval steps."],
+    ["AI Automation", "AI that reads documents and routes work, with human review."],
   ],
   "cad-bim": [
     ["Revit", "Revit plugins and automation using the Revit API: families, parameters and model data."],

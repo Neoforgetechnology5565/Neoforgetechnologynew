@@ -47,7 +47,7 @@ export default function Pricing() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">Pricing</p>
           <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">Software development pricing in USD</h1>
-          <p className="mt-4 max-w-2xl text-slate-300">Indicative budget ranges for our two divisions. Every project is then scoped and quoted individually, in US dollars, after we understand what you need.</p>
+          <p className="mt-4 max-w-2xl text-slate-300">Indicative budget ranges for our three divisions. Every project is then scoped and quoted individually, in US dollars, after we understand what you need.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact?intent=quote#inquiry" className="rounded-full bg-blue-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-blue-400">Request a customised quotation</Link>
                       </div>

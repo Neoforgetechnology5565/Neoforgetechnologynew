@@ -41,6 +41,7 @@ const TAG_VOCAB = [
 
 const DIVISION_KEYWORDS: Record<string, string[]> = {
   "computer-vision": ["computer vision", "machine learning", "neural", "detection", "ocr", "model", "ai "],
+  "ai-development": ["chatbot", "llm", "language model", "generative", "ai agent", "machine learning", "forecast"],
   "crm-hrm-erp": ["erp", "crm", "hrm", "payroll", "inventory", "dashboard", "invoice"],
   "cad-bim": ["revit", "autocad", "bim", "cad", "plugin", "dynamo", "drawing", "model"],
 };

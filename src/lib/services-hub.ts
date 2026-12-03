@@ -27,7 +27,7 @@ export const HUB_FAQS: { q: string; a: string }[] = [
 const HUB_FOR_SERVICE_ALL: Record<string, string> = {
   "computer-vision-development": "computer-vision-development", "object-detection-development": "computer-vision-development", "object-tracking-development": "computer-vision-development", "ai-quality-inspection": "computer-vision-development", "ocr-document-processing": "computer-vision-development", "edge-ai-development": "computer-vision-development",
   "video-analytics-software": "cctv-analytics",
-  "machine-learning-development": "ai-development", "deep-learning-development": "ai-development", "ai-automation-for-business": "ai-development", "ai-agent-development": "ai-development",
+  "machine-learning-development": "ai-development", "deep-learning-development": "ai-development", "ai-automation-for-business": "ai-development", "generative-ai-development": "ai-development", "ai-chatbot-development": "ai-development", "document-qa-development": "ai-development", "ai-agent-development": "ai-development",
   "revit-plugin-development": "cad-bim-development", "autocad-plugin-development": "cad-bim-development", "sketchup-extension-development": "cad-bim-development", "sketchup-dynamic-components-development": "cad-bim-development", "bricscad-plugin-development": "cad-bim-development", "cad-automation-software": "cad-bim-development", "engineering-software-development": "cad-bim-development", "ifc-data-validation-tool": "cad-bim-development",
   "custom-crm-development": "crm-erp-development", "erp-software-development": "crm-erp-development", "hrm-software-development": "crm-erp-development", "business-process-automation": "crm-erp-development", "business-intelligence-dashboards": "crm-erp-development",
 };

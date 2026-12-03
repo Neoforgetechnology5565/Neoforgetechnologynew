@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...SUITE.map((d) => ({ url: `${base}/cad-bim-suite/${d.slug}` })),
     ...CV_DEMOS.filter((d) => d.status === "live").map((d) => ({ url: `${base}/ai-demos/${d.slug}` })),
     ...SERVICES.map((s) => ({ url: `${base}/services/${s.slug}` })),
-    ...DIVISIONS.flatMap((d) => [{ url: `${base}/${d.slug}` }, { url: `${base}/portfolio/${d.slug}` }]),
+    ...DIVISIONS.flatMap((d) => [...(LANDING_PAGES.some((p) => p.slug === d.slug) ? [] : [{ url: `${base}/${d.slug}` }]), { url: `${base}/portfolio/${d.slug}` }]),
     ...posts.map((p) => ({ url: `${base}/blog/${p.slug}`, lastModified: new Date(p.updatedAt || p.publishedAt) })),
     ...cats.map((c) => ({ url: `${base}/${c.division}/${c.slug}` })),
     ...projects.map((p) => ({ url: `${base}${projectHref(p)}`, lastModified: new Date(p.updatedAt) })),

@@ -3,7 +3,7 @@ import type { DivisionSlug } from "./divisions";
 /** Options of the project inquiry form. Services map onto the existing project types and divisions so older inquiries, filters and emails keep working. */
 export const SERVICE_OPTIONS: { value: string; division: DivisionSlug | ""; projectType: string }[] = [
   { value: "Computer vision development", division: "computer-vision", projectType: "Computer Vision" },
-  { value: "AI and machine learning software", division: "computer-vision", projectType: "AI" },
+  { value: "AI and machine learning software", division: "ai-development", projectType: "AI" },
   { value: "CCTV analytics and video intelligence", division: "computer-vision", projectType: "Computer Vision" },
   { value: "ANPR / licence plate recognition", division: "computer-vision", projectType: "Computer Vision" },
   { value: "3D reconstruction, photogrammetry and point clouds", division: "cad-bim", projectType: "Custom Software" },

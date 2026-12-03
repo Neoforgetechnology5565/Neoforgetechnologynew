@@ -8,7 +8,7 @@ export default function CvDemoCenter({ children }: { children?: React.ReactNode 
     <>
       <section className="bg-slate-950 py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">Computer Vision & AI · Sample works</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">Computer Vision · Sample works</p>
           <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">Computer vision you can try.</h1>
           <p className="mt-4 max-w-2xl text-slate-300">Working demonstrations of the vision systems we build. Each one says plainly what it runs: real model inference on your own clip, reference annotations on a synthetic sample, or a planned feature. Nothing is passed off as something it is not.</p>
           <p className="mt-4 max-w-2xl rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-amber-200">{CV_DISCLAIMER}</p>

@@ -75,7 +75,7 @@ export const PAGES_A: LandingPage[] = [
     ],
   },
   {
-    slug: "ai-development", name: "AI Software Development", division: "computer-vision", primary: "AI Software Development",
+    slug: "ai-development", name: "AI Software Development", division: "ai-development", primary: "AI Software Development",
     keywords: ["AI Development Company", "Custom AI Software Development", "Machine Learning Development", "Deep Learning Solutions", "AI Application Development", "AI Automation Solutions", "Predictive Analytics", "AI Model Development", "Intelligent Software Systems", "Custom AI Integration"],
     metaTitle: "AI Software Development Company | NeoForge Technologies",
     metaDescription: "Custom AI software development: machine learning, deep learning, predictive analytics and automation using Python, PyTorch and FastAPI. Discuss your project.",
@@ -134,7 +134,7 @@ export const PAGES_A: LandingPage[] = [
       { q: "Where does our data go?", a: "That is your decision. We can build for your own servers or private cloud so sensitive data stays inside your environment, and we will explain the options and their trade-offs." },
       { q: "Can you maintain the model after launch?", a: "Yes. Models drift as the world changes, so we offer monitoring and retraining as part of ongoing support." },
     ],
-    relatedServices: ["machine-learning-development", "deep-learning-development", "ai-automation-for-business", "ai-agent-development", "ocr-document-processing", "business-intelligence-dashboards"],
+    relatedServices: ["machine-learning-development", "deep-learning-development", "generative-ai-development", "ai-chatbot-development", "document-qa-development", "ai-agent-development", "ai-automation-for-business"],
     work: [
       { title: "Time-Series Forecasting and Predictive Analytics", href: "/ai-demos/ai-time-series-forecasting", note: "Forecasts with hold-out validation" },
       { title: "Predictive Maintenance and Sensor Anomaly Detection", href: "/ai-demos/ai-predictive-maintenance", note: "Finding unusual sensor behaviour" },

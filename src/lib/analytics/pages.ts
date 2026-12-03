@@ -8,7 +8,7 @@ export function classifyPath(path: string): PageInfo {
   if (DEMO_ROOTS.includes(seg[0]) && seg[1]) return { kind: "demo", key: `${seg[0]}/${seg[1]}` };
   if (seg[0] === "blog" && seg[1]) return { kind: "blog", key: seg[1] };
   if (seg[0] === "portfolio" && seg.length === 3) return { kind: "project", key: `${seg[1]}/${seg[2]}` };
-  if (["computer-vision", "crm-hrm-erp", "cad-bim"].includes(seg[0]) && seg.length === 3) return { kind: "project", key: `${seg[0]}/${seg[2]}` };
+  if (["computer-vision", "crm-hrm-erp", "cad-bim", "ai-development"].includes(seg[0]) && seg.length === 3) return { kind: "project", key: `${seg[0]}/${seg[2]}` };
   return { kind: "page", key: p };
 }
 /** Map keys must be safe Firestore field names; this keeps letters, digits, _ ~ and -. */

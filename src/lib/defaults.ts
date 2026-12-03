@@ -48,7 +48,7 @@ export const CONTACT_DEFAULTS: ContactSettings = {
 };
 
 export const DEFAULT_FAQS = [
-  { question: "What kinds of projects do you take on?", answer: "Custom software across two areas: computer vision / AI / machine learning, and CAD/BIM plugins and engineering software." },
+  { question: "What kinds of projects do you take on?", answer: "Custom software across three areas: computer vision, CAD/BIM plugins and engineering software, and AI development (machine learning, language-model applications, chatbots, document Q&A, agents and automation)." },
   { question: "How does a project start?", answer: "Send us a short description through the contact form. We review the workflow, ask clarifying questions and propose scope, approach and timeline before any commitment." },
   { question: "Can you extend or integrate with our existing systems?", answer: "Yes. Most work involves integrating with existing databases, APIs, CAD platforms or business tools rather than replacing them." },
   { question: "Do you build for production or only prototypes?", answer: "Production. We focus on deployable, maintainable software, including deployment, monitoring and handover." },

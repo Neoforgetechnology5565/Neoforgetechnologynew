@@ -44,7 +44,7 @@ export default function Tracker() {
   useEffect(() => {
     if (!ok || path.startsWith("/admin") || navigator.doNotTrack === "1") return;
     const { id: sid, fresh } = visitSession();
-    const m = path.match(/^\/portfolio\/([^/]+)\/([^/]+)$/) || path.match(/^\/(computer-vision|crm-hrm-erp|cad-bim)\/[^/]+\/([^/]+)$/);
+    const m = path.match(/^\/portfolio\/([^/]+)\/([^/]+)$/) || path.match(/^\/(computer-vision|crm-hrm-erp|cad-bim|ai-development)\/[^/]+\/([^/]+)$/);
     const body: Record<string, unknown> = { path, vid: visitorId(), sid, project: m ? `${m[1]}/${m[2]}` : undefined, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lang: navigator.language };
     if (fresh) { body.ref = referrerOrigin(document.referrer, location.href); body.utm = utmFrom(location.search); }
     send(body);
