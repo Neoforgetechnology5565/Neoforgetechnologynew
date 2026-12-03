@@ -21,7 +21,7 @@ export default async function Blog() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-sm text-slate-400"><Link href="/" className="hover:text-blue-400">Home</Link><span>/</span><span className="text-slate-200">Blog</span></div>
           <h1 className="mt-4 font-display text-4xl font-semibold sm:text-5xl">Insights from the engineering team</h1>
-          <p className="mt-4 max-w-2xl text-slate-300">Practical notes on computer vision, AI automation, business software and CAD/BIM plugin development.</p>
+          <p className="mt-4 max-w-2xl text-slate-300">Practical notes on computer vision, AI development and CAD/BIM plugin development.</p>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
