@@ -40,13 +40,13 @@ export function Chips({ items, dark }: { items: string[]; dark?: boolean }) {
   );
 }
 
-export function CtaBand({ title = "Have a similar project? Let's talk.", sub = "Tell us about the workflow, the data and the systems involved. We'll respond with an honest view of scope and approach.", division }: { title?: string; sub?: string; division?: string }) {
+export function CtaBand({ title = "Have a similar project? Let's talk.", sub = "Tell us about the workflow, the data and the systems involved. We'll respond with an honest view of scope and approach.", division, service }: { title?: string; sub?: string; division?: string; service?: string }) {
   return (
     <section className="bg-slate-950 py-24 text-white">
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl font-semibold sm:text-4xl">{title}</h2>
         <p className="mt-4 text-slate-300">{sub}</p>
-        <Link href={`/contact${division ? `?division=${division}` : ""}`} className="mt-8 inline-block rounded-full bg-blue-500 px-8 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-400">Start a Project</Link>
+        <Link href={`/contact${division ? `?division=${division}${service ? `&service=${service}` : ""}${service ? "#inquiry" : ""}` : ""}`} className="mt-8 inline-block rounded-full bg-blue-500 px-8 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-400">Start a Project</Link>
       </div>
     </section>
   );

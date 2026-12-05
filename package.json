@@ -36,6 +36,8 @@
     "test:studio:ui": "node scripts/test-studio-ui.mjs",
     "test:aiapps": "tsx src/lib/aiapps/aiapps.test.ts",
     "test:aiapps:ui": "node scripts/test-aiapps-ui.mjs",
+    "test:cadmcp": "tsx src/lib/cadmcp/cadmcp.test.ts",
+    "test:cadmcp:ui": "node scripts/test-cadmcp-ui.mjs",
     "test:seo": "tsx src/lib/landing-pages.test.ts",
     "test:seo:ui": "node scripts/test-seo-pages.mjs",
     "test:reviews": "tsx src/lib/schemas.reviews.test.ts",

@@ -4,6 +4,7 @@ import { readingMinutes } from "@/lib/markdown";
 import type { Post } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { CldImg } from "./Media";
+import Art from "./cadmcp/Art";
 
 export default function PostCard({ p, priority }: { p: Post; priority?: boolean }) {
   const d = p.division ? DIVISION_MAP[p.division] : null;
@@ -11,6 +12,7 @@ export default function PostCard({ p, priority }: { p: Post; priority?: boolean 
     <Link href={`/blog/${p.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:-translate-y-1 hover:shadow-xl">
       <div className="relative aspect-[16/9] overflow-hidden bg-stone-100">
         {p.cover ? <CldImg media={p.cover} alt={p.coverAlt || p.title} priority={priority} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" widths={[400, 640, 900]} className="transition duration-500 group-hover:scale-105" />
+          : p.art ? <Art kind={p.art} caption={false} className="h-full rounded-none border-0 [&>svg]:h-full [&>svg]:object-cover" />
           : <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-900 to-blue-900 p-6 text-center font-display text-lg text-white/80">{p.title}</div>}
       </div>
       <div className="flex flex-1 flex-col p-5">

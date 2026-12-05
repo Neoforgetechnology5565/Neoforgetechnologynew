@@ -9,6 +9,8 @@ import PostCard from "@/components/PostCard";
 import VideoLinks from "@/components/VideoLinks";
 import { img } from "@/lib/cloudinary";
 import { getPost, getRelatedPosts } from "@/lib/db";
+import Art from "@/components/cadmcp/Art";
+import { SERVICE_MAP } from "@/lib/services";
 import { DIVISION_MAP } from "@/lib/divisions";
 import { articleLd, breadcrumbLd } from "@/lib/jsonld";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
@@ -56,6 +58,7 @@ export default async function Article({ params }: Params) {
           </div>
         </header>
         {p.cover && <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-6 lg:px-8"><div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-100"><CldImg media={p.cover} alt={p.coverAlt || p.title} priority sizes="(min-width:1024px) 1000px, 100vw" widths={[640, 1000, 1400]} ratio={16 / 9} /></div></div>}
+        {!p.cover && p.art && <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 lg:px-8"><Art kind={p.art} /></div>}
 
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
           {toc.length >= 3 && (
@@ -70,6 +73,10 @@ export default async function Article({ params }: Params) {
           {p.tags.length > 0 && <ul className="mt-10 flex flex-wrap gap-2">{p.tags.map((t) => <li key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-600">#{t}</li>)}</ul>}
 
           <BlogContactCard />
+
+          {p.service && SERVICE_MAP[p.service] && (
+            <aside className="mt-10 rounded-2xl border border-stone-200 bg-stone-50 p-6" data-testid="service-link"><p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-600">Related service</p><h2 className="mt-2 font-display text-xl font-semibold text-stone-900">{SERVICE_MAP[p.service].name}</h2><p className="mt-1 text-sm text-stone-600">{SERVICE_MAP[p.service].metaDescription}</p><p className="mt-4 text-sm font-medium"><Link href={`/services/${p.service}`} className="text-blue-700 hover:underline">Read about this service →</Link></p></aside>
+          )}
 
           {d && (
             <aside className="mt-10 rounded-2xl border border-blue-200 bg-blue-50/50 p-6">

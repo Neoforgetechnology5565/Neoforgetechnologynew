@@ -1,4 +1,5 @@
 import { isHiddenDivision, type DivisionSlug } from "./divisions";
+import { RICH_SERVICES } from "./cadmcp/services";
 
 /** Search-focused landing pages, one per service buyers look for. Text is general and does not claim specific results or clients. */
 export interface ServicePage {
@@ -465,7 +466,8 @@ const ALL_SERVICES: ServicePage[] = [
 ];
 
 /** Services of hidden divisions (CRM / HRM / ERP) are not published on the website. */
-export const SERVICES: ServicePage[] = ALL_SERVICES.filter((s) => !isHiddenDivision(s.division));
+const RICH_AS_SERVICES: ServicePage[] = RICH_SERVICES.map((r) => ({ slug: r.slug, division: "cad-bim" as const, name: r.name, h1: r.h1, metaTitle: r.metaTitle, metaDescription: r.metaDescription, intro: r.hero.sub, build: r.hero.points, fit: r.audience, tech: ["Revit API", "AutoCAD and Civil 3D .NET APIs", "Model Context Protocol", "C# / .NET", "Python"], faqs: r.faqs }));
+export const SERVICES: ServicePage[] = [...ALL_SERVICES, ...RICH_AS_SERVICES].filter((s) => !isHiddenDivision(s.division));
 export const SERVICE_MAP = Object.fromEntries(SERVICES.map((s) => [s.slug, s])) as Record<string, ServicePage>;
 
 /** Which service landing page best explains each sub-category (by sub-category slug), so category pages can point to it. */
@@ -475,7 +477,7 @@ export const SERVICE_FOR_CATEGORY: Record<string, string> = {
   "cad-automation": "cad-automation-software", "engineering-software": "engineering-software-development",
   crm: "custom-crm-development", hrm: "hrm-software-development", erp: "erp-software-development",
   "ai-automation": "ai-automation-for-business", "workflow-automation": "business-process-automation", "ai-agents": "ai-agent-development",
-  "point-cloud-development": "point-cloud-development", "3d-reconstruction-software-development": "3d-reconstruction-software-development", "document-q-and-a": "document-qa-development", "generative-ai-and-llms": "generative-ai-development", "ai-chatbots": "ai-chatbot-development", "document-qa": "document-qa-development",
+  "revit-mcp-integration": "revit-mcp-integration", "autocad-and-civil-3d-mcp-integration": "autocad-civil3d-mcp-integration", "ai-powered-bim-automation": "ai-powered-bim-automation", "point-cloud-development": "point-cloud-development", "3d-reconstruction-software-development": "3d-reconstruction-software-development", "document-q-and-a": "document-qa-development", "generative-ai-and-llms": "generative-ai-development", "ai-chatbots": "ai-chatbot-development", "document-qa": "document-qa-development",
   "business-intelligence": "business-intelligence-dashboards",
   "computer-vision": "computer-vision-development", "object-detection": "object-detection-development", tracking: "object-tracking-development",
   "video-analytics": "video-analytics-software", "machine-learning": "machine-learning-development", "deep-learning": "deep-learning-development",

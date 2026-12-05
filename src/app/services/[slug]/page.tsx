@@ -11,6 +11,8 @@ import { breadcrumbLd, faqLd, serviceLandingLd } from "@/lib/jsonld";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { SERVICE_MAP, SERVICES } from "@/lib/services";
 import { EXTRAS, PROCESS_TITLES } from "@/lib/services-extra";
+import RichServicePage from "@/components/cadmcp/RichServicePage";
+import { RICH_MAP } from "@/lib/cadmcp/services";
 import { LANDING_MAP } from "@/lib/landing-pages";
 import { HUB_FOR_SERVICE } from "@/lib/services-hub";
 
@@ -33,6 +35,7 @@ export default async function ServicePage({ params }: Params) {
   if (!s) notFound();
   const d = DIVISION_MAP[s.division];
   const posts = await getPublishedPosts();
+  if (RICH_MAP[s.slug]) return <RichServicePage s={RICH_MAP[s.slug]} posts={posts} />;
   const articles = [...posts.filter((p) => p.service === s.slug), ...posts.filter((p) => p.service !== s.slug && p.division === s.division)].slice(0, 3);
   const others = SERVICES.filter((x) => x.slug !== s.slug && x.division === s.division);
   const x = EXTRAS[s.slug];

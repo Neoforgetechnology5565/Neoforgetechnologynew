@@ -76,6 +76,8 @@ export interface Post {
   status: "draft" | "published";
   /** Optional service page slug this article belongs to (built-in articles) */
   service?: string;
+  /** Conceptual illustration shown instead of a photo cover (built-in CAD/BIM articles) */
+  art?: "mcp" | "bim" | "cad" | "civil" | "sketchup" | "audit";
   publishedAt: number;
   createdAt: number;
   updatedAt: number;

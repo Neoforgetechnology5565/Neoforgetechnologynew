@@ -149,6 +149,20 @@ const migrations: Migration[] = [
       return `${created} categories created`;
     },
   },
+  {
+    version: 8,
+    name: "CAD/BIM: add Revit MCP, AutoCAD and Civil 3D MCP and AI-powered BIM automation sub-categories",
+    async run() {
+      const db = adminDb(); let created = 0;
+      const wanted = ["Revit MCP Integration", "AutoCAD and Civil 3D MCP Integration", "AI-Powered BIM Automation"], defaults = DEFAULT_CATEGORIES["cad-bim"];
+      for (let i = 0; i < defaults.length; i++) {
+        const [name, description] = defaults[i]; if (!wanted.includes(name)) continue;
+        try { await db.collection(C.categories).doc(`cad-bim--${slugify(name)}`).create({ name, slug: slugify(name), division: "cad-bim", description, capabilities: [], enabled: true, order: i }); created++; }
+        catch (e) { if ((e as { code?: number }).code !== 6) throw e; }
+      }
+      return `${created} categories created`;
+    },
+  },
 ];
 
 export const LATEST_SCHEMA = migrations[migrations.length - 1].version;

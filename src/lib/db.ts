@@ -6,6 +6,7 @@ import type { AboutContent, Branding, Category, Post, ContactSettings, Faq, Home
 import { DEFAULT_CATEGORIES, DIVISIONS, isHiddenDivision, type DivisionSlug } from "./divisions";
 import { slugify } from "./utils";
 import { BLOG_ARTICLES } from "./blog-articles";
+import { cadmcpPosts } from "./cadmcp";
 import { SAMPLE_TESTIMONIALS } from "./sample-testimonials";
 
 const toReview = (id: string, d: FirebaseFirestore.DocumentData): Review => ({
@@ -155,7 +156,7 @@ export const getPublishedProjects = cached("published-projects", () =>
 export const getPublishedPosts = cached("published-posts", async () => {
   const saved = await safe(async () => (await adminListPosts()).filter((p) => p.status === "published"), [] as Post[]);
   const slugs = new Set(saved.map((p) => p.slug));  // an article saved in the admin with the same slug replaces the built-in one
-  return [...saved, ...BLOG_ARTICLES.filter((b) => !slugs.has(b.slug))].sort((a, b) => (b.publishedAt || b.createdAt) - (a.publishedAt || a.createdAt));
+  return [...saved, ...[...BLOG_ARTICLES, ...cadmcpPosts()].filter((b) => !slugs.has(b.slug))].sort((a, b) => (b.publishedAt || b.createdAt) - (a.publishedAt || a.createdAt));
 });
 export async function getPost(slug: string): Promise<Post | null> {
   return (await getPublishedPosts()).find((p) => p.slug === slug) ?? null;

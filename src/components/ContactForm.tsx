@@ -19,12 +19,12 @@ function visitorLink(): { vid?: string } {
   try { const v = analyticsAllowed() && navigator.doNotTrack !== "1" ? localStorage.getItem("nf_vid") : null; return v ? { vid: v } : {}; } catch { return {}; }
 }
 
-export default function ContactForm({ initialDivision = "", defaultMessage = "", initialIntent = "project" }: { initialDivision?: string; defaultMessage?: string; initialIntent?: "project" | "quote" }) {
+export default function ContactForm({ initialDivision = "", defaultMessage = "", initialIntent = "project", initialService: serviceParam }: { initialDivision?: string; defaultMessage?: string; initialIntent?: "project" | "quote"; initialService?: string }) {
   const [country, setCountry] = useState("");
   const [phoneCountry, setPhoneCountry] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [startedAt] = useState(() => Date.now());
-  const initialService = SERVICE_OPTIONS.find((o) => o.division && o.division === initialDivision)?.value ?? "";
+  const initialService = (serviceParam && SERVICE_OPTIONS.some((o) => o.value === serviceParam) ? serviceParam : "") || (SERVICE_OPTIONS.find((o) => o.division && o.division === initialDivision)?.value ?? "");
   const [files, setFiles] = useState<MediaRef[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");

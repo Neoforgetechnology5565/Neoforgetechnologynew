@@ -247,6 +247,9 @@ export const DEFAULT_CATEGORIES: Record<DivisionSlug, [string, string][]> = {
     ["BIM", "BIM data processing, IFC handling, model coordination and workflow automation."],
     ["CAD Automation", "Automating repetitive CAD work across platforms: drawings, data extraction and output."],
     ["Engineering Software", "Calculators, configurators and parametric design tools for engineering teams."],
+    ["Revit MCP Integration", "Custom Revit MCP servers and plugins so compatible AI assistants can query, and where you allow it, automate Revit models."],
+    ["AutoCAD and Civil 3D MCP Integration", "Custom MCP servers and plugins for AI-assisted drawing queries, data extraction and engineering workflow automation."],
+    ["AI-Powered BIM Automation", "Model audits, parameter checks, sheet creation, quantity extraction and reporting through Revit API plugins and AI-assisted tools."],
   ],
 };
 

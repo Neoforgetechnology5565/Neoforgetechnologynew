@@ -136,7 +136,7 @@ export const PAGES_B: LandingPage[] = [
       { q: "Can you connect BIM data to other systems?", a: "Yes. We use IFC, Autodesk Platform Services and other APIs to move model data into databases, ERP and web applications." },
       { q: "Do we own the software?", a: "Ownership and licensing are agreed in writing before work starts. Many clients want full ownership of tools built for them, and we can agree that." },
     ],
-    relatedServices: ["revit-plugin-development", "autocad-plugin-development", "cad-automation-software", "engineering-software-development", "ifc-data-validation-tool", "sketchup-extension-development"],
+    relatedServices: ["revit-mcp-integration", "autocad-civil3d-mcp-integration", "ai-powered-bim-automation", "revit-plugin-development", "autocad-plugin-development", "cad-automation-software", "engineering-software-development", "ifc-data-validation-tool", "sketchup-extension-development"],
     work: [
       { title: "Revit BIM Automation Dashboard", href: "/demos/revit-bim-automation-dashboard", note: "Simulated Revit automation workspace" },
       { title: "AutoCAD Drawing Automation Studio", href: "/demos/autocad-drawing-automation-studio", note: "Layer, dimension and title-block automation" },
