@@ -1,5 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { portfolioFor } from "@/lib/cv-demos";
 import DemoShell from "@/components/demos/DemoShell";
 import type { Branding } from "@/lib/types";
 
@@ -12,9 +14,10 @@ export const TAB = (on: boolean) => `rounded-md border px-3 py-1.5 text-xs font-
 
 /** Shared frame for the point-cloud demos 26-28: Neo Forge header, honesty notice, footer. */
 export default function PcShell({ branding, title, project, status, notice, footer, children, actions }: { branding: Branding; title: string; project: string; status: string; notice: string; footer: string; children: ReactNode; actions?: ReactNode }) {
+  const pf = portfolioFor(usePathname().split("/")[2] ?? "");
   return (
-    <DemoShell branding={branding} app={title} project={project} status={status} badge="Computer Vision · prototype" actions={actions}
-      back={{ href: "/portfolio/computer-vision", label: "Computer Vision portfolio", all: "← All CV demos" }} contact="/contact?division=computer-vision" footer={footer}>
+    <DemoShell branding={branding} app={title} project={project} status={status} badge={pf.badge} actions={actions}
+      back={{ href: pf.href, label: pf.label, all: pf.all }} contact={pf.contact} footer={footer}>
       <div className="mx-auto max-w-[1600px] space-y-3 p-3 sm:p-4">
         <div role="note" className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] leading-snug text-amber-100" data-testid="notice">{notice}</div>
         {children}
