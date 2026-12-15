@@ -138,6 +138,10 @@ export interface AboutContent {
 
 export interface ContactSettings {
   email: string;
+  /** Optional second email shown on the website for people who want to write to a specific person. It is NEVER used for notifications: those go to NOTIFY_TO or the main email above. */
+  extraEmail?: string;
+  /** Optional label shown next to the second email, for example "Sales, Joseph" */
+  extraEmailLabel?: string;
   phone: string;
   whatsapp: string;
   location: string;

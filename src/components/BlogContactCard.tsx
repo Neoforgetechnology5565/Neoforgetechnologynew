@@ -17,6 +17,7 @@ export default async function BlogContactCard() {
         <Link href="/contact" className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700">Contact us →</Link>
         {c.phone && <a href={telHref(c.phone)} className="rounded-lg border border-blue-300 bg-white px-5 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">Call {c.phone}</a>}
         {c.email && <a href={`mailto:${c.email}`} className="rounded-lg border border-blue-300 bg-white px-5 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">{c.email}</a>}
+        {c.extraEmail && <a href={`mailto:${c.extraEmail}`} className="rounded-lg border border-blue-300 bg-white px-5 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">{c.extraEmailLabel ? `${c.extraEmailLabel}: ` : ""}{c.extraEmail}</a>}
         {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-blue-300 bg-white px-5 py-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">WhatsApp</a>}
       </div>
     </aside>

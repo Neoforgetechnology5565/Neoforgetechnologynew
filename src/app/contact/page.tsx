@@ -26,12 +26,13 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
         <div><dl className="space-y-6 text-sm">
           {c.email && <div><dt className={dt}>Email</dt><dd className="mt-1"><a className="text-stone-900 hover:text-blue-600" href={`mailto:${c.email}`}>{c.email}</a></dd></div>}
+          {c.extraEmail && <div><dt className={dt}>{c.extraEmailLabel ? `Email (${c.extraEmailLabel})` : "Second email"}</dt><dd className="mt-1"><a className="text-stone-900 hover:text-blue-600" href={`mailto:${c.extraEmail}`} data-testid="extra-email-link">{c.extraEmail}</a></dd></div>}
           {c.phone && <div><dt className={dt}>Phone</dt><dd className="mt-1 text-stone-900">{c.phone}</dd></div>}
           {c.whatsapp && <div><dt className={dt}>WhatsApp</dt><dd className="mt-1"><a className="text-stone-900 hover:text-blue-600" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${c.whatsapp}`}>Message us on WhatsApp</a></dd></div>}
           {c.location && <div><dt className={dt}>Location</dt><dd className="mt-1 text-stone-900">{c.location}</dd></div>}
           {links.length > 0 && <div><dt className={dt}>Elsewhere</dt><dd className="mt-1 flex flex-wrap gap-x-4">{links.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noopener noreferrer" className="text-stone-900 hover:text-blue-600">{n}</a>)}</dd></div>}
         </dl>
-        {!c.email && !c.phone && !c.whatsapp && <p className="text-sm text-stone-500">Use the form and we&apos;ll reply by email.</p>}</div>
+        {!c.email && !c.extraEmail && !c.phone && !c.whatsapp && <p className="text-sm text-stone-500">Use the form and we&apos;ll reply by email.</p>}</div>
         <div id="inquiry" className="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"><ContactForm initialService={service ? SERVICE_PARAM[service] : undefined} initialDivision={division && isDivisionSlug(division) ? division : ""} initialIntent={intent === "quote" ? "quote" : "project"} /></div>
       </div>
     </>

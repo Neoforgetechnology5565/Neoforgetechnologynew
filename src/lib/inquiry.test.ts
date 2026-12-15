@@ -31,6 +31,13 @@ async function main() {
   const okp = prof(["https://www.fiverr.com/neoforge", "", "https://www.fiverr.com/neoforge", "https://clutch.co/profile/x"]);
   assert.ok(okp.success && JSON.stringify(okp.data.otherProfiles) === JSON.stringify(["https://www.fiverr.com/neoforge", "https://clutch.co/profile/x"]));
   assert.ok(!prof(["http://insecure.example"]).success && !prof(["javascript:alert(1)"]).success && !prof(["not a url"]).success && !prof(Array(21).fill("https://a.example")).success);
+  // optional second email: display only, validated, may be blank, tags stripped from the label
+  const ex = (v: string, l = "") => contactSettingsSchema.safeParse({ ...CONTACT_DEFAULTS, extraEmail: v, extraEmailLabel: l });
+  assert.ok(ex("").success && ex("sales@example.com", "Sales, Joseph").success && !ex("not-an-email").success && !ex("a@b").success);
+  assert.equal((ex("  sales@example.com ", "<b>Sales</b>") as { data: { extraEmail: string; extraEmailLabel: string } }).data.extraEmail, "sales@example.com");
+  assert.equal((ex("sales@example.com", "<b>Sales</b>") as { data: { extraEmailLabel: string } }).data.extraEmailLabel, "Sales");
+  const old = { ...CONTACT_DEFAULTS } as Record<string, unknown>; delete old.extraEmail; delete old.extraEmailLabel;
+  assert.ok(contactSettingsSchema.safeParse(old).success, "settings saved before this field existed still validate");
   console.log("inquiry schema tests passed");
 }
 main().catch((e) => { console.error(e); process.exit(1); });

@@ -20,6 +20,7 @@ export default function Footer({ contact, categories, branding }: { contact: Con
             <p className="mt-3 text-sm leading-relaxed">Software engineering, AI, automation and CAD/BIM engineering technology.</p>
             <ul className="mt-4 space-y-1 text-sm">
               {contact.email && <li><a className="hover:text-blue-400" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+              {contact.extraEmail && <li><a className="hover:text-blue-400" href={`mailto:${contact.extraEmail}`} data-testid="footer-extra-email">{contact.extraEmail}</a>{contact.extraEmailLabel ? <span className="text-slate-500"> ({contact.extraEmailLabel})</span> : null}</li>}
               {contact.phone && <li>{contact.phone}</li>}
               {contact.location && <li>{contact.location}</li>}
             </ul>

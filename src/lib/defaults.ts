@@ -34,6 +34,8 @@ export const ABOUT_DEFAULTS: AboutContent = {
 
 export const CONTACT_DEFAULTS: ContactSettings = {
   email: "",
+  extraEmail: "",
+  extraEmailLabel: "",
   phone: "",
   whatsapp: "",
   location: "",

@@ -13,6 +13,7 @@ export const mailConfigured = () => Boolean(process.env.SMTP_HOST && process.env
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const clip = (s: string, n = 4000) => (s.length > n ? s.slice(0, n) + "…" : s);
 
+/** Who receives notifications. Deliberately does NOT use the optional "extra email" shown on the website: that address is for display only. */
 export async function recipient(): Promise<string> {
   return process.env.NOTIFY_TO || (await getContactSettings()).email || process.env.SMTP_USER || "";
 }
