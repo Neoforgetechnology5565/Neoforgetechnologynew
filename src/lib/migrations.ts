@@ -163,6 +163,18 @@ const migrations: Migration[] = [
       return `${created} categories created`;
     },
   },
+  {
+    version: 9,
+    name: "Add the extra starter FAQs (up to 10 in total)",
+    async run() {
+      const col = adminDb().collection(C.faqs); let created = 0;
+      for (let i = 4; i < DEFAULT_FAQS.length; i++) { // the first four were seeded by version 2; existing or edited FAQs are never touched
+        try { await col.doc(`default-${i + 1}`).create({ ...DEFAULT_FAQS[i], order: i, enabled: true }); created++; }
+        catch (e) { if ((e as { code?: number }).code !== 6) throw e; }
+      }
+      return `${created} FAQs created`;
+    },
+  },
 ];
 
 export const LATEST_SCHEMA = migrations[migrations.length - 1].version;

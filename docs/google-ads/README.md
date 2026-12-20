@@ -12,7 +12,7 @@ The requested split is $150 + $90 + $60 = $300 per month, about $5, $3 and $2 pe
 **Recommended staging (keeps your campaign structure, changes only the order):**
 1. **Stage 1 (months 1–2): run Campaign 1 only**, with the full $300 (about $10 a day), targeting the United States and United Kingdom together (compare countries in the location report, do not split them yet). Use exact and phrase match only. Review the search-terms report weekly.
 2. **Stage 2:** once Campaign 1 shows a sensible cost per click and at least some inquiries, move $90 from it to Campaign 2 (CAD/BIM) and keep Campaign 1 at $210.
-3. **Stage 3:** add Campaign 3 (CRM/ERP, $60) only if Stage 2 is healthy, or keep two campaigns permanently if the data says CRM/ERP clicks are too expensive.
+3. **Stage 3:** add Campaign 3 (AI Development, $60) only if Stage 2 is healthy, or keep two campaigns permanently if the data says AI Development clicks are too expensive.
 4. Choose the first campaign by evidence: estimated CPCs from Keyword Planner and the division you most want, and are best able, to deliver.
 
 If you prefer to launch all three at once, the plan below supports it, but expect thin data.
@@ -133,40 +133,40 @@ Exact match: [Revit plugin development], [custom CAD software], [BIM software de
 ### Structured snippet
 Header: Services. Values: Revit Plugins, AutoCAD Plugins, BIM Software, CAD Automation, Scan-to-BIM, 3D Reconstruction
 
-## NeoForge | Search | CRM ERP
-**Monthly budget:** $60 · **Average daily budget:** about $2 · **Landing page:** `/crm-erp-development`
+## NeoForge | Search | AI Development
+**Monthly budget:** $60 · **Average daily budget:** about $2 · **Landing page:** `/ai-development`
 
-### Ad group: CRM ERP HRM development
-Phrase match: "custom CRM software development", "ERP software development company", "custom ERP development", "HRM software development", "business management software development", "enterprise software development"
+### Ad group: AI development
+Phrase match: "custom AI development company", "AI software development services", "AI chatbot development", "document question answering software", "AI workflow automation", "machine learning development services"
 
-Exact match: [custom CRM development], [custom ERP software], [HRM software development]
+Exact match: [custom AI development], [AI chatbot development], [AI workflow automation]
 
 ### 15 responsive search ad headlines (max 30 characters)
-1. Custom CRM Development (22)
-2. ERP Software Development (24)
-3. HRM Software Development (24)
-4. Business Management Software (28)
-5. Enterprise Software Builds (26)
-6. Workflow Automation Software (28)
-7. Custom Dashboards and BI (24)
-8. Inventory Management Systems (28)
-9. Third-Party Integrations (24)
+1. Custom AI Development (21)
+2. AI Chatbot Development (22)
+3. Document Q&A Software (21)
+4. AI Workflow Automation (22)
+5. Machine Learning Services (25)
+6. AI Agents for Business (22)
+7. Predictive Model Development (28)
+8. Language Model Applications (27)
+9. Third-Party AI Integration (26)
 10. Request a Quote in USD (22)
 11. Budgets From $1,000 to $30,000 (30)
-12. Try Interactive ERP Demos (25)
+12. Try Interactive AI Demos (24)
 13. Remote Software Engineering (27)
 14. Tell Us About Your Project (26)
 15. Milestone-Based Delivery (24)
 
 ### 4 descriptions (max 90 characters)
-1. Custom CRM, HRM and ERP software built around your workflow. Request a quote in USD. (84)
-2. Try interactive CRM and ERP demos on sample data, then scope your project with us. (82)
-3. Inventory, workflow automation, dashboards and integrations for your business. (78)
+1. Custom AI chatbots, document Q&A, triage agents and workflow automation. Quote in USD. (86)
+2. Try interactive AI demos on sample data, then scope your project with our engineers. (84)
+3. Machine learning and language-model applications integrated with your existing tools. (85)
 4. Scoped in writing and delivered in milestones. Request your indicative quote today. (83)
 
 ### Sitelinks (text up to 25, descriptions up to 35)
-- **CRM and ERP Development**: CRM, HRM and ERP software / See what we build → `/crm-erp-development`
-- **Interactive ERP Demos**: Try working demonstrations / Sample data only → `/demos`
+- **AI Development**: Chatbots, agents, ML models / See what we build → `/ai-development`
+- **Interactive AI Demos**: Try working demonstrations / Sample data only → `/demos`
 - **Pricing in USD**: Indicative budget ranges / Request a detailed quote → `/pricing`
 - **How We Work**: Process, milestones, support / Remote delivery → `/how-we-work`
 
@@ -178,7 +178,7 @@ Exact match: [custom CRM development], [custom ERP software], [HRM software deve
 - Written Project Scope
 
 ### Structured snippet
-Header: Services. Values: Custom CRM, HRM Software, ERP Software, Inventory Management, Workflow Automation, Business Intelligence
+Header: Services. Values: AI Chatbots, Document Q&A, Triage Agents, Workflow Automation, Machine Learning, AI Integration
 
 ## Negative keywords
 Add as a shared list. **Before adding any exclusion beyond these, read the search-terms report**: words such as "free", "open source" or "template" can occasionally come from a real buyer, and "course" or "training" can appear in a company that wants AI training software. The test confirms none of these blocks a keyword in this plan.

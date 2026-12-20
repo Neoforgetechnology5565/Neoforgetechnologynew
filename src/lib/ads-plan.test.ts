@@ -18,7 +18,7 @@ async function main() {
   }
   // the dollar range in ads matches the pricing page's exact ranges
   assert.ok(CAMPAIGNS.every((c) => c.headlines.includes("Budgets From $1,000 to $30,000")));
-  assert.deepEqual(CAMPAIGNS.map((c) => c.landing), ["/computer-vision-development", "/cad-bim-development", "/crm-erp-development"]);
+  assert.deepEqual(CAMPAIGNS.map((c) => c.landing), ["/computer-vision-development", "/cad-bim-development", "/ai-development"]);
   console.log("google ads plan tests passed");
 }
 main().catch((e) => { console.error(e); process.exit(1); });

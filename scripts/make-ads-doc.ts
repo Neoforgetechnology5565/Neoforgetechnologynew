@@ -17,7 +17,7 @@ The requested split is $150 + $90 + $60 = $300 per month, about $5, $3 and $2 pe
 **Recommended staging (keeps your campaign structure, changes only the order):**
 1. **Stage 1 (months 1–2): run Campaign 1 only**, with the full $300 (about $10 a day), targeting the United States and United Kingdom together (compare countries in the location report, do not split them yet). Use exact and phrase match only. Review the search-terms report weekly.
 2. **Stage 2:** once Campaign 1 shows a sensible cost per click and at least some inquiries, move $90 from it to Campaign 2 (CAD/BIM) and keep Campaign 1 at $210.
-3. **Stage 3:** add Campaign 3 (CRM/ERP, $60) only if Stage 2 is healthy, or keep two campaigns permanently if the data says CRM/ERP clicks are too expensive.
+3. **Stage 3:** add Campaign 3 (AI Development, $60) only if Stage 2 is healthy, or keep two campaigns permanently if the data says AI Development clicks are too expensive.
 4. Choose the first campaign by evidence: estimated CPCs from Keyword Planner and the division you most want, and are best able, to deliver.
 
 If you prefer to launch all three at once, the plan below supports it, but expect thin data.
