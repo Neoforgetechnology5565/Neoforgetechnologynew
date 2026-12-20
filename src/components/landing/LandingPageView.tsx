@@ -22,10 +22,15 @@ export default function LandingPageView({ page: p }: { page: LandingPage }) {
             <nav aria-label="Breadcrumb" className="text-sm text-slate-400"><ol className="flex flex-wrap gap-x-2"><li><Link href="/" className="hover:text-blue-400">Home</Link> /</li><li><Link href="/services" className="hover:text-blue-400">Services</Link> /</li><li aria-current="page" className="text-slate-200">{p.name}</li></ol></nav>
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">{p.eyebrow}</p>
             <h1 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.6rem]">{p.h1}</h1>
+            <div className="mt-5 sm:hidden flex flex-wrap gap-3">
+              <Link href={`/contact?division=${p.division}`} className="rounded-full bg-blue-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-blue-400">Discuss Your Project</Link>
+              <Link href="/free-sample" className="rounded-full border border-blue-400 px-6 py-3 text-sm font-semibold text-blue-300 transition hover:bg-blue-500/10">Get a Free Sample Review</Link>
+            </div>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">{p.lead}</p>
             <ul className="mt-6 space-y-2 text-slate-200">{p.value.map((v) => <li key={v} className="flex gap-3"><span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-400" />{v}</li>)}</ul>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 hidden flex-wrap gap-4 sm:flex">
               <Link href={`/contact?division=${p.division}`} className="rounded-full bg-blue-500 px-7 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-400">Discuss Your Project</Link>
+              <Link href="/free-sample" className="rounded-full border border-blue-400 px-7 py-3.5 text-sm font-semibold text-blue-300 transition hover:bg-blue-500/10">Get a Free Sample Review</Link>
               <Link href={`/portfolio/${p.division}`} className="rounded-full border border-slate-600 px-7 py-3.5 text-sm font-semibold transition hover:border-blue-400 hover:text-blue-300">Explore Our Work</Link>
             </div>
           </div>
