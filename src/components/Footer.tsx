@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { DIVISIONS } from "@/lib/divisions";
 import type { Branding, Category, ContactSettings } from "@/lib/types";
 import Logo from "./Logo";
+import NewsletterForm from "./NewsletterForm";
 
 /** Hidden inside /admin. Contains no link to the admin area. */
 export default function Footer({ contact, categories, branding }: { contact: ContactSettings; categories: Category[]; branding: Branding }) {
@@ -36,6 +37,7 @@ export default function Footer({ contact, categories, branding }: { contact: Con
             </div>
           ))}
         </div>
+        <div className="mt-10 border-t border-slate-800 pt-6"><NewsletterForm /></div>
         <nav aria-label="Popular services" className="mt-10 border-t border-slate-800 pt-6"><p className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-400">Services</p><ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-slate-400">{LANDING_PAGES.map((p) => <li key={p.slug}><Link href={`/${p.slug}`} className="hover:text-blue-400">{p.name}</Link></li>)}<li><Link href="/services" className="font-medium text-blue-400 hover:underline">All services</Link></li></ul></nav>
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row">
           <p>© {new Date().getFullYear()} Neo Forge Technology. All rights reserved.</p>
@@ -45,6 +47,8 @@ export default function Footer({ contact, categories, branding }: { contact: Con
             <Link href="/pricing" className="hover:text-blue-400">Pricing</Link>
             <Link href="/how-we-work" className="hover:text-blue-400">How we work</Link>
                         <Link href="/blog" className="hover:text-blue-400">Blog</Link>
+            <Link href="/free-sample" className="hover:text-blue-400">Free sample</Link>
+            <Link href="/capabilities" className="hover:text-blue-400">Capabilities</Link>
             <Link href="/technology" className="hover:text-blue-400">Technology</Link>
             <Link href="/live-chat" className="hover:text-blue-400">Live Chat</Link>
             <Link href="/about" className="hover:text-blue-400">About</Link>

@@ -1,0 +1,17 @@
+// Free-sample page, capabilities sheet and newsletter signup. Usage: BASE=http://localhost:3011 node scripts/test-growth-ui.mjs
+import { createRequire } from "node:module";
+import { existsSync, statSync } from "node:fs";
+const { chromium } = createRequire(process.env.PW_PATH || "/opt/node-tools/node_modules/")("playwright");
+const BASE = process.env.BASE || "http://localhost:3011";
+let pass = 0, fail = 0; const t = async (n, f) => { try { await f(); pass++; console.log("  ✓ " + n); } catch (e) { fail++; console.log("  ✗ " + n + "\n     " + String(e.message).split("\n")[0]); } };
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const b = await chromium.launch(); const page = await (await b.newContext({ viewport: { width: 390, height: 800 } })).newPage(); const errors = []; page.on("pageerror", (e) => errors.push(e.message));
+await t("/free-sample: sample intent preselected, form present, canonical set", async () => { await page.goto(BASE + "/free-sample"); ok(await page.locator('input[name="intent"][value="sample"]').isChecked(), "intent"); ok(await page.locator("#name").isVisible(), "form"); ok((await page.locator('link[rel="canonical"]').getAttribute("href")).endsWith("/free-sample"), "canonical"); ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "overflow"); });
+await t("/capabilities: lists the three divisions and links the PDF", async () => { await page.goto(BASE + "/capabilities"); const x = await page.locator("main, body").first().innerText(); for (const s of ["Computer Vision", "CAD", "AI Development", "Download PDF"]) ok(x.includes(s), s); ok((await page.locator('a[href="/neoforge-capabilities.pdf"]').count()) === 1, "pdf link"); });
+await t("capabilities PDF file exists and is a PDF", async () => { ok(existsSync("public/neoforge-capabilities.pdf") && statSync("public/neoforge-capabilities.pdf").size > 5000, "missing"); const r = await page.request.get(BASE + "/neoforge-capabilities.pdf"); ok(r.ok() && (r.headers()["content-type"] || "").includes("pdf"), "serve"); });
+await t("footer newsletter form: consent required, honeypot hidden", async () => { await page.goto(BASE + "/"); const f = page.getByTestId("newsletter"); ok(await f.count() === 1, "form"); ok(await f.locator('input[name="consent"]').evaluate((i) => i.required), "consent"); ok(!(await f.locator('input[name="website"]').isVisible()), "honeypot"); });
+await t("/api/subscribe rejects foreign origin and missing consent", async () => { const r1 = await page.request.post(BASE + "/api/subscribe", { headers: { origin: "https://evil.example" }, data: { email: "a@b.co", consent: true } }); ok(r1.status() === 403, "origin " + r1.status()); const r2 = await page.request.post(BASE + "/api/subscribe", { headers: { origin: BASE }, data: { email: "a@b.co", consent: false } }); ok(r2.status() === 400, "consent " + r2.status()); });
+await t("/unsubscribe rejects a malformed link", async () => { const r = await page.request.get(BASE + "/unsubscribe?i=x&t=y"); ok((await r.text()).includes("not valid"), "msg"); });
+await t("admin subscribers API needs a login", async () => { const r = await page.request.get(BASE + "/api/admin/subscribers"); ok([401, 403].includes(r.status()), "status " + r.status()); });
+await t("no page errors", async () => ok(errors.length === 0, errors.join("|")));
+await b.close(); console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

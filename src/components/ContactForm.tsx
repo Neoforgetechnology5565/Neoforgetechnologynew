@@ -19,7 +19,7 @@ function visitorLink(): { vid?: string } {
   try { const v = analyticsAllowed() && navigator.doNotTrack !== "1" ? localStorage.getItem("nf_vid") : null; return v ? { vid: v } : {}; } catch { return {}; }
 }
 
-export default function ContactForm({ initialDivision = "", defaultMessage = "", initialIntent = "project", initialService: serviceParam }: { initialDivision?: string; defaultMessage?: string; initialIntent?: "project" | "quote"; initialService?: string }) {
+export default function ContactForm({ initialDivision = "", defaultMessage = "", initialIntent = "project", initialService: serviceParam }: { initialDivision?: string; defaultMessage?: string; initialIntent?: "project" | "quote" | "sample"; initialService?: string }) {
   const [country, setCountry] = useState("");
   const [phoneCountry, setPhoneCountry] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -79,6 +79,7 @@ export default function ContactForm({ initialDivision = "", defaultMessage = "",
       <div className="sm:col-span-2 flex flex-wrap gap-4 text-sm text-stone-700" role="radiogroup" aria-label="What would you like?">
         <label className="flex items-center gap-2"><input type="radio" name="intent" value="project" defaultChecked={initialIntent === "project"} /> Discuss a project</label>
         <label className="flex items-center gap-2"><input type="radio" name="intent" value="quote" defaultChecked={initialIntent === "quote"} /> Request a customised quotation (USD by default)</label>
+        <label className="flex items-center gap-2"><input type="radio" name="intent" value="sample" defaultChecked={initialIntent === "sample"} /> Free sample / feasibility note</label>
       </div>
       <div><label className={L} htmlFor="name">Full name *</label><input id="name" name="name" required maxLength={120} className={F} autoComplete="name" />{fieldErrors.name && <p className="mt-1 text-xs text-red-600" role="alert">{fieldErrors.name}</p>}</div>
       <div><label className={L} htmlFor="email">Business email *</label><input id="email" name="email" type="email" required className={F} autoComplete="email" />{fieldErrors.email && <p className="mt-1 text-xs text-red-600" role="alert">{fieldErrors.email}</p>}</div>

@@ -24,6 +24,7 @@ export const C = {
   posts: "posts",
   content: "content",
   inquiries: "inquiries",
+  subscribers: "subscribers",
   chats: "chats",
   presence: "presence",
   meta: "meta",

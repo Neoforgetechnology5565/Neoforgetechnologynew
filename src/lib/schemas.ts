@@ -211,7 +211,7 @@ export const inquirySchema = z.object({
   timeline: text(80).default(""),
   preferredContact: z.enum(["email", "phone", "whatsapp", "video"]).default("email"),
   /** quote = the visitor asked for a customised quotation */
-  intent: z.enum(["project", "quote"]).default("project"),
+  intent: z.enum(["project", "quote", "sample"]).default("project"),
   tz: z.string().max(60).regex(/^[A-Za-z]+(\/[A-Za-z_+-]+)*$/).optional(),
   message: z.string().min(10).max(5000).transform(stripTags),
   files: z.array(mediaSchema).max(3).default([]),
