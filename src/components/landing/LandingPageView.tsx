@@ -112,7 +112,7 @@ export default function LandingPageView({ page: p }: { page: LandingPage }) {
       <section className="border-t border-stone-200 bg-stone-50 py-14"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h2 className="font-display text-xl font-semibold text-stone-900">More from NeoForge Technologies</h2>
         <ul className="mt-4 flex flex-wrap gap-3">{others.map((o) => <li key={o.slug}><Link href={`/${o.slug}`} className="inline-block rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:border-blue-400 hover:text-blue-700">{o.name}</Link></li>)}<li><Link href="/services" className="inline-block rounded-full bg-blue-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-blue-400">All services</Link></li></ul></div></section>
 
-      <CtaBand division={p.division} title={`Planning a ${p.name.toLowerCase()} project?`} sub="Tell us what you want to build or automate and what data you have. We will reply with an honest view of what is feasible, what we would need to confirm and how we would test it." />
+      <CtaBand division={p.division} title={`Planning your ${p.name} project?`} sub="Tell us what you want to build or automate and what data you have. We will reply with an honest view of what is feasible, what we would need to confirm and how we would test it." />
     </>
   );
 }
