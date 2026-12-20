@@ -17,12 +17,6 @@ export interface TeamMember {
 const C = "Neo Forge Technology";
 export const TEAM: TeamMember[] = [
   {
-    title: "Technical Development Coordinator", name: "Lukado", department: "Technology & Software Development", level: "Mid-Level Management / Coordination", reportsTo: "Team", company: C,
-    overview: "The Technical Development Coordinator is responsible for coordinating the company's technical activities, managing website operations, handling client communications and supporting collaboration across the various software development departments.",
-    responsibilities: ["Manage and maintain the company website.", "Respond to client inquiries and business messages.", "Coordinate communication between clients and technical teams.", "Maintain a general understanding of CAD/BIM and AI/Computer Vision solutions.", "Monitor project updates and development progress.", "Coordinate website content, service updates and portfolio uploads.", "Assist with technical documentation and administrative activities.", "Forward technical requests to the appropriate department leaders."],
-    designation: "Technical Development Coordinator | Neo Forge Technology", hasProfile: true,
-  },
-  {
     title: "Head of CAD/BIM Software Development", name: "Gamal Saied", department: "CAD/BIM Technology & Software Development", level: "Senior Management / Department Head", reportsTo: "Team", company: C,
     overview: "The Head of CAD/BIM Software Development is responsible for leading and overseeing the company's CAD/BIM software development department. This includes managing development teams, supervising technical projects, driving innovation and developing specialized software solutions for architecture, engineering, construction and design industries.",
     responsibilities: ["Lead and manage the CAD/BIM software development team.", "Oversee the development of custom CAD and BIM software solutions.", "Supervise the development of Revit plugins, AutoCAD plugins and engineering applications.", "Establish technical standards, development workflows and software architecture.", "Coordinate project planning, task allocation and development timelines.", "Research and implement new CAD/BIM technologies and industry innovations.", "Ensure software quality, testing, performance and deployment.", "Collaborate with other departments on integrated software development projects.", "Review technical deliverables and ensure projects meet client requirements.", "Provide regular departmental progress reports to the team."],
@@ -45,5 +39,11 @@ export const TEAM: TeamMember[] = [
     overview: "The Assistant, Computer Vision & AI Development supports the Head of Computer Vision Development and takes part in the company's computer vision, machine learning and AI projects, covering development, testing and delivery tasks.",
     responsibilities: ["Support the Head of Computer Vision Development in coordinating the team.", "Assist with object detection, tracking and recognition projects.", "Help prepare datasets, labelling and training data.", "Assist with deep learning model training, testing and optimization.", "Work with OpenCV, YOLO, TensorFlow and PyTorch on project tasks.", "Support model evaluation, deployment and performance checks.", "Help integrate vision and AI features into web applications, mobile apps and enterprise software.", "Research emerging computer vision and AI techniques and share findings.", "Prepare technical notes and project documentation.", "Report task progress to the Head of Computer Vision Development."],
     designation: "Assistant, Computer Vision & AI Development | Neo Forge Technology",
+  },
+  {
+    title: "Technical Development Coordinator", name: "Lukado", department: "Technology & Software Development", level: "Mid-Level Management / Coordination", reportsTo: "Team", company: C,
+    overview: "The Technical Development Coordinator is responsible for coordinating the company's technical activities, managing website operations, handling client communications and supporting collaboration across the various software development departments.",
+    responsibilities: ["Manage and maintain the company website.", "Respond to client inquiries and business messages.", "Coordinate communication between clients and technical teams.", "Maintain a general understanding of CAD/BIM and AI/Computer Vision solutions.", "Monitor project updates and development progress.", "Coordinate website content, service updates and portfolio uploads.", "Assist with technical documentation and administrative activities.", "Forward technical requests to the appropriate department leaders."],
+    designation: "Technical Development Coordinator | Neo Forge Technology", hasProfile: true,
   },
 ];
