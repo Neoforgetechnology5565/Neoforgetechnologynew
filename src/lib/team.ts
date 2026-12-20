@@ -2,6 +2,8 @@
 export interface TeamMember {
   title: string; name: string; department: string; level: string; reportsTo: string; company: string;
   overview: string; responsibilities: string[]; designation: string;
+  /** true = the designation line opens an inline profile (see src/lib/profile.ts) */
+  hasProfile?: boolean;
 }
 
 /* TEMPLATE
@@ -18,7 +20,7 @@ export const TEAM: TeamMember[] = [
     title: "Technical Development Coordinator", name: "Lukado", department: "Technology & Software Development", level: "Mid-Level Management / Coordination", reportsTo: "Team", company: C,
     overview: "The Technical Development Coordinator is responsible for coordinating the company's technical activities, managing website operations, handling client communications and supporting collaboration across the various software development departments.",
     responsibilities: ["Manage and maintain the company website.", "Respond to client inquiries and business messages.", "Coordinate communication between clients and technical teams.", "Maintain a general understanding of CAD/BIM and AI/Computer Vision solutions.", "Monitor project updates and development progress.", "Coordinate website content, service updates and portfolio uploads.", "Assist with technical documentation and administrative activities.", "Forward technical requests to the appropriate department leaders."],
-    designation: "Technical Development Coordinator | Neo Forge Technology",
+    designation: "Technical Development Coordinator | Neo Forge Technology", hasProfile: true,
   },
   {
     title: "Head of CAD/BIM Software Development", name: "Gamal Saied", department: "CAD/BIM Technology & Software Development", level: "Senior Management / Department Head", reportsTo: "Team", company: C,

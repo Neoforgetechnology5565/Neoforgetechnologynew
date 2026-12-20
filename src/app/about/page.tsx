@@ -2,9 +2,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Chips, CtaBand, FaqList, SectionHead } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
-import { faqLd } from "@/lib/jsonld";
+import { faqLd, personLd } from "@/lib/jsonld";
+import ProfileCard from "@/components/ProfileCard";
+import ProfileBody from "@/components/ProfileBody";
 import { DIVISIONS, WHY_US } from "@/lib/divisions";
-import { getAbout, getFaqs } from "@/lib/db";
+import { getAbout, getFaqs, getProfile } from "@/lib/db";
 import { TEAM } from "@/lib/team";
 
 export const metadata: Metadata = {
@@ -14,10 +16,11 @@ export const metadata: Metadata = {
 };
 
 export default async function About() {
-  const [about, faqs] = await Promise.all([getAbout(), getFaqs()]);
+  const [about, faqs, profile] = await Promise.all([getAbout(), getFaqs(), getProfile()]);
   return (
     <>
       {faqs.length > 0 && <JsonLd data={faqLd(faqs)} />}
+      {profile.schemaEnabled && <JsonLd data={personLd(profile)} />}
       <section className="bg-slate-950 py-20 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">About</p>
@@ -40,24 +43,33 @@ export default async function About() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHead eyebrow="Our team" title="The people leading the work." />
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {TEAM.map((m) => (
-              <article key={m.name} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm" data-testid="team-card">
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">{m.department}</p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-stone-900">{m.name}</h3>
-                <p className="text-sm font-medium text-stone-700">{m.title}</p>
-                <dl className="mt-4 grid grid-cols-[96px_1fr] gap-y-1 text-xs text-stone-600">
-                  <dt className="font-semibold text-stone-500">Level</dt><dd>{m.level}</dd>
-                  <dt className="font-semibold text-stone-500">Reports to</dt><dd>{m.reportsTo}</dd>
-                  <dt className="font-semibold text-stone-500">Company</dt><dd>{m.company}</dd>
-                </dl>
-                <p className="mt-4 text-sm leading-relaxed text-stone-600">{m.overview}</p>
-                <details className="mt-4 text-sm">
-                  <summary className="cursor-pointer font-semibold text-blue-700">Key responsibilities ({m.responsibilities.length})</summary>
-                  <ol className="mt-2 list-decimal space-y-1 pl-5 text-stone-600">{m.responsibilities.map((r) => <li key={r}>{r}</li>)}</ol>
-                </details>
-                <p className="mt-auto border-t border-stone-100 pt-4 text-xs font-semibold text-stone-500">Official designation: <span className="text-stone-800">{m.designation}</span></p>
-              </article>
-            ))}
+            {TEAM.map((m) => {
+              const top = (
+                <>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">{m.department}</p>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-stone-900">{m.name}</h3>
+                  <p className="text-sm font-medium text-stone-700">{m.title}</p>
+                  <dl className="mt-4 grid grid-cols-[96px_1fr] gap-y-1 text-xs text-stone-600">
+                    <dt className="font-semibold text-stone-500">Level</dt><dd>{m.level}</dd>
+                    <dt className="font-semibold text-stone-500">Reports to</dt><dd>{m.reportsTo}</dd>
+                    <dt className="font-semibold text-stone-500">Company</dt><dd>{m.company}</dd>
+                  </dl>
+                  <p className="mt-4 text-sm leading-relaxed text-stone-600">{m.overview}</p>
+                  <details className="mt-4 text-sm">
+                    <summary className="cursor-pointer font-semibold text-blue-700">Key responsibilities ({m.responsibilities.length})</summary>
+                    <ol className="mt-2 list-decimal space-y-1 pl-5 text-stone-600">{m.responsibilities.map((r) => <li key={r}>{r}</li>)}</ol>
+                  </details>
+                </>
+              );
+              // Only Lukado's card has an expandable profile: the designation line is the toggle.
+              if (m.hasProfile) return <ProfileCard key={m.name} designation={m.designation} top={top} profile={<ProfileBody p={profile} />} />;
+              return (
+                <article key={m.name} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm" data-testid="team-card">
+                  {top}
+                  <p className="mt-auto border-t border-stone-100 pt-4 text-xs font-semibold text-stone-500">Official designation: <span className="text-stone-800">{m.designation}</span></p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

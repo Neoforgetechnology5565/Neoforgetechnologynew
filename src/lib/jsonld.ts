@@ -1,5 +1,6 @@
 import { iconUrl, img, logoUrl } from "./cloudinary";
 import type { Division } from "./divisions";
+import type { ProfileContent } from "./profile";
 import type { Branding, ContactSettings, Faq, Post, Project } from "./types";
 import { siteUrl } from "./utils";
 
@@ -106,4 +107,32 @@ export function serviceLandingLd(s: { name: string; slug: string; metaDescriptio
     url: abs(`/services/${s.slug}`),
     provider: { "@id": abs("/#organization") },
   });
+}
+
+/** Person + Book markup for the profile shown in the About-page team card. Mirrors the visible profile only; no education, dates or certificates. */
+export function personLd(p: ProfileContent) {
+  const id = abs("/#olatunde-lukman");
+  const image = p.photos[0]?.src;
+  const person = clean({
+    "@type": "Person",
+    "@id": id,
+    name: p.fullName,
+    alternateName: p.professionalName,
+    jobTitle: p.position,
+    description: p.intro,
+    url: abs("/about"),
+    image: image ? (image.startsWith("/") ? abs(image) : image) : undefined,
+    worksFor: { "@id": abs("/#organization") },
+    knowsAbout: p.schemaKnowsAbout,
+    sameAs: [...new Set(p.links.filter((l) => l.inSchema).map((l) => l.url))],
+  });
+  const books = p.books.map((b) => clean({
+    "@type": "Book",
+    "@id": abs(`/about#book-${b.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`),
+    name: b.title,
+    author: { "@id": id },
+    description: b.description,
+    workExample: b.links.map((l) => ({ "@type": "Book", bookFormat: "https://schema.org/EBook", url: l.url, name: `${b.title} (${l.region})` })),
+  }));
+  return { "@context": "https://schema.org", "@graph": [person, ...books] };
 }

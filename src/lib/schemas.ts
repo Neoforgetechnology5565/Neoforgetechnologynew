@@ -168,7 +168,29 @@ export const brandingSchema = z.object({
 const legalText = z.string().max(40000).transform((s) => s.replace(/<[^>]*>/g, "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ""));
 export const legalSchema = z.object({ privacy: legalText, terms: legalText, updated: z.string().trim().max(60).transform(stripTags) });
 
-export const contentSchemas = { home: homeSchema, about: aboutSchema, contact: contactSettingsSchema, branding: brandingSchema, legal: legalSchema } as const;
+const pText = (max: number) => z.string().trim().max(max).transform(stripTags);
+const pUrl = z.string().trim().max(600).refine((u) => /^https:\/\//i.test(u), "Must be an https:// URL");
+const pPhotoSrc = z.string().trim().max(1000).refine((u) => /^\/team\/[\w.-]+$/.test(u) || /^https:\/\/res\.cloudinary\.com\//.test(u), "Use an uploaded image");
+const pResource = z.object({ name: pText(120), url: pUrl, description: pText(300) });
+const pCategory = z.object({ code: pText(4), title: pText(160), resources: z.array(pResource).max(40) });
+export const profileSchema = z.object({
+  fullName: pText(120), professionalName: pText(80), position: pText(160), company: pText(120),
+  intro: pText(2000), interests: z.array(pText(120)).max(30), divisionRole: pText(1500), businessAssociation: pText(1500),
+  responsibilities: z.array(pText(200)).max(30), coordinationNote: pText(1500),
+  skills: z.array(z.object({ title: pText(120), items: z.array(pText(120)).max(40) })).max(12), skillsNote: pText(400),
+  learningHeading: pText(160), learningIntro: pText(2000), learningDisclaimer: pText(600),
+  learning: z.array(pCategory).max(12), community: pCategory,
+  background: z.array(pText(200)).max(20), backgroundNote: pText(1500),
+  books: z.array(z.object({ title: pText(200), author: pText(120), description: pText(600), links: z.array(z.object({ region: pText(60), url: pUrl })).max(12) })).max(20),
+  publications: z.array(z.object({ title: pText(200), url: pUrl, note: pText(300) })).max(40),
+  projects: z.array(z.object({ title: pText(200), url: pUrl, note: pText(300) })).max(40),
+  links: z.array(z.object({ label: pText(80), url: pUrl, note: pText(200), group: z.enum(["professional", "social", "publication", "media"]), inSchema: z.boolean() })).max(40),
+  linksNote: pText(500),
+  photos: z.array(z.object({ src: pPhotoSrc, alt: pText(250), caption: pText(160) })).max(12),
+  schemaEnabled: z.boolean(), schemaKnowsAbout: z.array(pText(120)).max(30),
+});
+
+export const contentSchemas = { home: homeSchema, about: aboutSchema, contact: contactSettingsSchema, branding: brandingSchema, legal: legalSchema, profile: profileSchema } as const;
 export type ContentKey = keyof typeof contentSchemas;
 
 export const inquirySchema = z.object({

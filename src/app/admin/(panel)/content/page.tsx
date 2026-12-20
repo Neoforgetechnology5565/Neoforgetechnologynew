@@ -2,10 +2,11 @@
 import { useEffect, useState } from "react";
 import { api } from "@/components/admin/api";
 import { Card, Field, PageTitle, lines, useToast } from "@/components/admin/ui";
+import ProfileEditor from "@/components/admin/ProfileEditor";
 import { PRIVACY_TEMPLATE, TERMS_TEMPLATE } from "@/lib/legal-defaults";
 import type { AboutContent, ContactSettings, HomeContent, LegalContent, Project } from "@/lib/types";
 
-type Tab = "home" | "about" | "contact" | "legal";
+type Tab = "home" | "about" | "contact" | "legal" | "profile";
 
 export default function Content() {
   const [tab, setTab] = useState<Tab>("home");
@@ -25,7 +26,7 @@ export default function Content() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const put = (key: Tab, body: object) => api(`/api/admin/content/${key}`, "PUT", body).then(() => toast.ok("Saved — live on the site")).catch(toast.err);
-  const tabs: [Tab, string][] = [["home", "Homepage"], ["about", "About"], ["contact", "Contact & chat"], ["legal", "Legal pages"]];
+  const tabs: [Tab, string][] = [["home", "Homepage"], ["about", "About"], ["contact", "Contact & chat"], ["legal", "Legal pages"], ["profile", "Lukado profile"]];
 
   return (
     <>
@@ -104,6 +105,7 @@ export default function Content() {
           <div className="sm:col-span-2"><button className="btn-primary !py-2" onClick={() => put("contact", contact)}>Save contact settings</button></div>
         </Card>
       )}
+      {tab === "profile" && <ProfileEditor toast={toast} />}
       {toast.el}
     </>
   );

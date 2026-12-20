@@ -1,4 +1,5 @@
 import "server-only";
+import { PROFILE_DEFAULTS, type ProfileContent } from "./profile";
 import { unstable_cache, revalidatePath, revalidateTag } from "next/cache";
 import { adminDb, isFirebaseConfigured } from "./firebase-admin";
 import { ABOUT_DEFAULTS, BRANDING_DEFAULTS, CONTACT_DEFAULTS, HOME_DEFAULTS, LEGAL_DEFAULTS } from "./defaults";
@@ -233,8 +234,10 @@ export const getContactSettings = cached("content-contact", () => readContent<Co
 
 export const getLegal = cached("content-legal", () => readContent<LegalContent>("legal", LEGAL_DEFAULTS));
 
-export async function adminGetContent(key: "home" | "about" | "contact" | "branding" | "legal") {
-  const defaults = { home: HOME_DEFAULTS, about: ABOUT_DEFAULTS, contact: CONTACT_DEFAULTS, branding: BRANDING_DEFAULTS, legal: LEGAL_DEFAULTS }[key];
+export const getProfile = cached("content-profile", () => readContent<ProfileContent>("profile", PROFILE_DEFAULTS));
+
+export async function adminGetContent(key: "home" | "about" | "contact" | "branding" | "legal" | "profile") {
+  const defaults = { home: HOME_DEFAULTS, about: ABOUT_DEFAULTS, contact: CONTACT_DEFAULTS, branding: BRANDING_DEFAULTS, legal: LEGAL_DEFAULTS, profile: PROFILE_DEFAULTS }[key];
   return readContent(key, defaults as object);
 }
 
