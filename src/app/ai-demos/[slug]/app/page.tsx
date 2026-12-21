@@ -32,6 +32,7 @@ import VehicleApp from "@/components/vehicle/VehicleApp";
 import RestaurantApp from "@/components/vi/RestaurantApp";
 import TableTennisApp from "@/components/vi/TableTennisApp";
 import BasketballApp from "@/components/vi/BasketballApp";
+import GestureApp from "@/components/gesture/GestureApp";
 import { CV_MAP } from "@/lib/cv-demos";
 import { getBranding } from "@/lib/db";
 
@@ -73,6 +74,7 @@ export default async function CvDemoApp({ params }: Params) {
   if (slug === "ai-restaurant-employee-monitoring") return <RestaurantApp branding={await getBranding()} serviceUrl={process.env.VI_API_URL?.replace(/\/$/, "") || null} />;
   if (slug === "ai-table-tennis-video-intelligence") return <TableTennisApp branding={await getBranding()} serviceUrl={process.env.VI_API_URL?.replace(/\/$/, "") || null} />;
   if (slug === "ai-basketball-video-intelligence") return <BasketballApp branding={await getBranding()} serviceUrl={process.env.VI_API_URL?.replace(/\/$/, "") || null} />;
+  if (slug === "ai-gesture-recognition-hand-tracking") return <GestureApp branding={await getBranding()} />;
   if (slug !== "ai-cctv-intelligence-security-analytics") notFound();
   return <CctvPlatform branding={await getBranding()} />;
 }

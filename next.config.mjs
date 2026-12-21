@@ -60,6 +60,8 @@ const nextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // The foot scanner needs the camera; every other page keeps camera=() from securityHeaders.
       { source: "/ai-demos/ai-shoe-foot-measurement-fitting/:path*", headers: [{ key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" }] },
+      { source: "/ai-demos/ai-gesture-recognition-hand-tracking/:path*", headers: [{ key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" }] },
+      { source: "/mediapipe/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
       // Large, rarely-changing files (AI models, WebAssembly runtime, sample photos): cache for a week so repeat visits do not re-download or even re-check them
