@@ -43,6 +43,7 @@ want(A({ thumb: "up", index: "curl", middle: "curl", ring: "curl", pinky: "curl"
 want(A({ thumb: "down", index: "curl", middle: "curl", ring: "curl", pinky: "curl" }), "thumbs-down", "thumbs down");
 want(A({ thumb: "tucked", ring: "curl", pinky: "curl", splay: 10 }), "peace", "peace");
 want(A({ thumb: "tucked", middle: "curl", ring: "curl", pinky: "curl" }), "pointing", "pointing");
+want(A({ thumb: "out", middle: "curl", ring: "curl", splay: 10 }), "i-love-you", "I love you sign");
 want(A({ thumb: "touch", index: "bent" }), "ok", "OK sign");
 want(A({ thumb: "touch", index: "bent", middle: "curl", ring: "curl", pinky: "curl" }), "pinch", "pinch");
 want(A({ thumb: "tucked", index: "curl", ring: "curl", pinky: "curl" }), null, "only the middle finger up matches no gesture");
@@ -61,8 +62,8 @@ want({ ...A({ thumb: "up", index: "curl", middle: "curl", ring: "curl", pinky: "
 // deterministic
 { const h = hand(A({ thumb: "out" })); assert.deepEqual(classifyStatic(h), classifyStatic(h)); }
 assert.throws(() => classifyStatic([{ x: 0, y: 0 }]), /21 landmarks/);
-assert.equal(GESTURES.length, 10);
-assert.deepEqual(new Set(GESTURES.map((g) => g.id)).size, 10);
+assert.equal(GESTURES.length, 11);
+assert.deepEqual(new Set(GESTURES.map((g) => g.id)).size, 11);
 
 // waving needs movement over time
 const feed = (fn: (t: number) => number, open = true, ms = 1500, fps = 30) => { const w = new WaveDetector(); let r = false; for (let t = 0; t <= ms; t += 1000 / fps) r = w.push(t, fn(t), 100, open); return r; };

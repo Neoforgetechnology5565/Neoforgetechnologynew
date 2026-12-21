@@ -1,9 +1,24 @@
 "use client";
-/** Browser hand detection with MediaPipe Hand Landmarker, self-hosted under /mediapipe (nothing is fetched from a third party, nothing is uploaded). */
-import type { HandLandmarker } from "@mediapipe/tasks-vision";
+/** Browser hand detection with the MediaPipe Gesture Recognizer (hand landmarks plus Google's 7-gesture classifier), self-hosted under /mediapipe (nothing is fetched from a third party, nothing is uploaded). */
+import type { GestureRecognizer } from "@mediapipe/tasks-vision";
 import { classifyStatic, directionOf, WaveDetector, WRIST, type GestureId, type HandAnalysis, type Pt } from "./classify";
+import { handFeatures, matchHand, matchPair, type SignFile, type SignMatch } from "./signs";
+import SIGN_JSON from "./sign-templates.json";
+
+export const SIGN_FILE = SIGN_JSON as unknown as SignFile;
+
+/** Google's built-in gesture labels, as stored in the model, with readable names */
+export const GOOGLE_GESTURES: { label: string; name: string }[] = [
+  { label: "Closed_Fist", name: "Closed fist" }, { label: "Open_Palm", name: "Open palm" }, { label: "Pointing_Up", name: "Pointing up" }, { label: "Thumb_Up", name: "Thumbs up" },
+  { label: "Thumb_Down", name: "Thumbs down" }, { label: "Victory", name: "Victory / peace" }, { label: "ILoveYou", name: "I love you" },
+];
+export const googleName = (label: string) => GOOGLE_GESTURES.find((g) => g.label === label)?.name ?? label;
 
 export interface HandResult {
+  /** Closest sign-chart shapes for this hand (single-hand signs), best first */
+  signs: SignMatch[];
+  /** Google's trained classifier for the same hand (its own softmax score, 0..1). null when it matched none of its 7 gestures. */
+  google: { label: string; name: string; score: number } | null;
   /** Normalised landmarks (0..1) exactly as returned by the model */
   landmarks: Pt[];
   /** Model's own hand-presence score (0..1) */
@@ -19,19 +34,21 @@ export interface HandResult {
   direction: string;
   box: { x: number; y: number; w: number; h: number };
 }
-export interface FrameResult { hands: HandResult[]; ms: number; width: number; height: number }
+export interface FrameResult { hands: HandResult[]; ms: number; width: number; height: number; /** Closest two-hand sign-chart shapes when two hands are in view */ pair: SignMatch[] }
 
 type Mode = "IMAGE" | "VIDEO";
-let loading: Promise<HandLandmarker> | null = null;
+/** Passed on every mode switch: setOptions({ runningMode }) alone quietly drops numHands back to 1 */
+const HAND_OPTS = { numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 };
+let loading: Promise<GestureRecognizer> | null = null;
 let mode: Mode | null = null;
 let lastTs = 0;
 
-export function loadHandModel(): Promise<HandLandmarker> {
+export function loadHandModel(): Promise<GestureRecognizer> {
   if (!loading) {
     loading = (async () => {
-      const { FilesetResolver, HandLandmarker } = await import("@mediapipe/tasks-vision");
+      const { FilesetResolver, GestureRecognizer } = await import("@mediapipe/tasks-vision");
       const fileset = await FilesetResolver.forVisionTasks("/mediapipe/wasm");
-      const lm = await HandLandmarker.createFromOptions(fileset, { baseOptions: { modelAssetPath: "/mediapipe/hand_landmarker.task", delegate: "CPU" }, runningMode: "IMAGE", numHands: 2, minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
+      const lm = await GestureRecognizer.createFromOptions(fileset, { baseOptions: { modelAssetPath: "/mediapipe/gesture_recognizer.task", delegate: "CPU" }, runningMode: "IMAGE", ...HAND_OPTS });
       mode = "IMAGE";
       return lm;
     })().catch((e) => { loading = null; throw e; });
@@ -39,7 +56,7 @@ export function loadHandModel(): Promise<HandLandmarker> {
   return loading;
 }
 
-async function setMode(lm: HandLandmarker, m: Mode) { if (mode !== m) { await lm.setOptions({ runningMode: m }); mode = m; if (m === "VIDEO") lastTs = 0; } }
+async function setMode(lm: GestureRecognizer, m: Mode) { if (mode !== m) { await lm.setOptions({ runningMode: m, ...HAND_OPTS }); mode = m; if (m === "VIDEO") lastTs = 0; } }
 
 type Slot = { x: number; y: number; t: number; wave: WaveDetector };
 
@@ -47,7 +64,7 @@ type Slot = { x: number; y: number; t: number; wave: WaveDetector };
 export class HandTracker {
   private slots: Slot[] = [];
   reset() { this.slots = []; }
-  process(raw: { landmarks: Pt[]; detection: number }[], w: number, h: number, tMs: number): HandResult[] {
+  process(raw: { landmarks: Pt[]; detection: number; google: HandResult["google"] }[], w: number, h: number, tMs: number): HandResult[] {
     const used = new Set<number>(), out: HandResult[] = [];
     for (const r of raw) {
       const px = r.landmarks.map((p) => ({ x: p.x * w, y: p.y * h, z: p.z }));
@@ -65,28 +82,33 @@ export class HandTracker {
       s.x = wr.x; s.y = wr.y; s.t = tMs;
       const xs = r.landmarks.map((p) => p.x), ys = r.landmarks.map((p) => p.y), pad = 0.02;
       const x0 = Math.max(0, Math.min(...xs) - pad), y0 = Math.max(0, Math.min(...ys) - pad), x1 = Math.min(1, Math.max(...xs) + pad), y1 = Math.min(1, Math.max(...ys) + pad);
-      out.push({ landmarks: r.landmarks, detection: r.detection, gesture: waving ? "wave" : c.gesture, ruleScore: waving ? Math.round(Math.min(1, 0.5 + s.wave.swing() / 4) * 100) / 100 : c.score, reason: waving ? "Open hand swinging left and right" : c.reason, analysis: c.analysis, waving, speed: Math.hypot(vx, vy), direction: directionOf(vx, vy), box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } });
+      out.push({ signs: matchHand(SIGN_FILE, handFeatures(px), 3), google: r.google, landmarks: r.landmarks, detection: r.detection, gesture: waving ? "wave" : c.gesture, ruleScore: waving ? Math.round(Math.min(1, 0.5 + s.wave.swing() / 4) * 100) / 100 : c.score, reason: waving ? "Open hand swinging left and right" : c.reason, analysis: c.analysis, waving, speed: Math.hypot(vx, vy), direction: directionOf(vx, vy), box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } });
     }
     this.slots = this.slots.filter((s, i) => used.has(i) || tMs - s.t < 1500);
     return out;
   }
 }
 
-const toRaw = (res: { landmarks: { x: number; y: number; z: number }[][]; handedness: { score: number }[][] }) => res.landmarks.map((l, i) => ({ landmarks: l.map((p) => ({ x: p.x, y: p.y, z: p.z })), detection: res.handedness[i]?.[0]?.score ?? 0 }));
+type Raw = { landmarks: { x: number; y: number; z: number }[][]; handedness: { score: number }[][]; gestures: { categoryName: string; score: number }[][] };
+/** Two-hand signs: only meaningful when exactly two hands are in view */
+const pairOf = (hands: HandResult[], w: number, h: number): SignMatch[] => hands.length === 2 ? matchPair(SIGN_FILE, handFeatures(hands[0].landmarks.map((p) => ({ x: p.x * w, y: p.y * h }))), handFeatures(hands[1].landmarks.map((p) => ({ x: p.x * w, y: p.y * h }))), 3) : [];
+const toRaw = (res: Raw) => res.landmarks.map((l, i) => { const g = res.gestures[i]?.[0]; return { landmarks: l.map((p) => ({ x: p.x, y: p.y, z: p.z })), detection: res.handedness[i]?.[0]?.score ?? 0, google: g && g.categoryName && g.categoryName !== "None" ? { label: g.categoryName, name: googleName(g.categoryName), score: g.score } : null }; });
 
 export async function detectImage(src: HTMLImageElement | HTMLCanvasElement): Promise<FrameResult> {
   const lm = await loadHandModel(); await setMode(lm, "IMAGE");
   const w = src instanceof HTMLImageElement ? src.naturalWidth : src.width, h = src instanceof HTMLImageElement ? src.naturalHeight : src.height;
-  const t0 = performance.now(); const res = lm.detect(src); const ms = performance.now() - t0;
-  return { hands: new HandTracker().process(toRaw(res), w, h, 0), ms, width: w, height: h };
+  const t0 = performance.now(); const res = lm.recognize(src); const ms = performance.now() - t0;
+  const hands = new HandTracker().process(toRaw(res), w, h, 0);
+  return { hands, ms, width: w, height: h, pair: pairOf(hands, w, h) };
 }
 
 /** tMs must increase from call to call. Pass the same tracker for the whole clip or camera session. */
 export async function detectVideoFrame(video: HTMLVideoElement, tracker: HandTracker, tMs: number): Promise<FrameResult> {
   const lm = await loadHandModel(); await setMode(lm, "VIDEO");
   const ts = Math.max(lastTs + 1, Math.round(tMs)); lastTs = ts;
-  const t0 = performance.now(); const res = lm.detectForVideo(video, ts); const ms = performance.now() - t0;
-  return { hands: tracker.process(toRaw(res), video.videoWidth, video.videoHeight, tMs), ms, width: video.videoWidth, height: video.videoHeight };
+  const t0 = performance.now(); const res = lm.recognizeForVideo(video, ts); const ms = performance.now() - t0;
+  const hands = tracker.process(toRaw(res), video.videoWidth, video.videoHeight, tMs);
+  return { hands, ms, width: video.videoWidth, height: video.videoHeight, pair: pairOf(hands, video.videoWidth, video.videoHeight) };
 }
 /** Call before a new clip or camera session: the model needs timestamps that start over, which a mode switch gives it. */
-export async function startVideoSession() { const lm = await loadHandModel(); await lm.setOptions({ runningMode: "IMAGE" }); await lm.setOptions({ runningMode: "VIDEO" }); mode = "VIDEO"; lastTs = 0; }
+export async function startVideoSession() { const lm = await loadHandModel(); await lm.setOptions({ runningMode: "IMAGE", ...HAND_OPTS }); await lm.setOptions({ runningMode: "VIDEO", ...HAND_OPTS }); mode = "VIDEO"; lastTs = 0; }

@@ -7,7 +7,7 @@
  */
 export interface Pt { x: number; y: number; z?: number }
 
-export type GestureId = "open-palm" | "fist" | "thumbs-up" | "thumbs-down" | "peace" | "pointing" | "ok" | "pinch" | "stop" | "wave";
+export type GestureId = "open-palm" | "fist" | "thumbs-up" | "thumbs-down" | "peace" | "pointing" | "ok" | "pinch" | "stop" | "wave" | "i-love-you";
 export type FingerName = "thumb" | "index" | "middle" | "ring" | "pinky";
 export type FingerState = "extended" | "curled" | "partial";
 
@@ -20,9 +20,12 @@ export const GESTURES: { id: GestureId; name: string; blurb: string; how: string
   { id: "ok", name: "OK sign", blurb: "A ring made by thumb and index finger.", how: "Thumb tip and index tip touch while middle, ring and little fingers stay extended." },
   { id: "pinch", name: "Pinch", blurb: "Thumb and index finger drawn together.", how: "Thumb tip and index tip touch while the other fingers are not all extended; the tip distance is reported." },
   { id: "thumbs-down", name: "Thumbs down", blurb: "Disapproval or rejection.", how: "Four fingers curled, thumb extended and pointing down in the image." },
+  { id: "i-love-you", name: "I love you sign", blurb: "Thumb, index and little finger out; middle and ring fingers down.", how: "Thumb, index finger and little finger extended while the middle and ring fingers are curled. Also one of Google's 7 built-in gestures." },
   { id: "wave", name: "Hand wave", blurb: "Side-to-side movement of an open hand.", how: "An open hand whose wrist moves left and right several times within about a second. Needs video or live camera.", dynamic: true },
   { id: "stop", name: "Stop gesture", blurb: "An upright palm held out, fingers together.", how: "Four fingers extended and close together, with the hand pointing up in the image." },
 ];
+/** The rule gestures that Google's classifier also knows, so the two answers can be compared */
+export const GOOGLE_EQUIVALENT: Partial<Record<GestureId, string>> = { fist: "Closed_Fist", "open-palm": "Open_Palm", pointing: "Pointing_Up", "thumbs-up": "Thumb_Up", "thumbs-down": "Thumb_Down", peace: "Victory", "i-love-you": "ILoveYou" };
 export const GESTURE_NAME: Record<GestureId, string> = Object.fromEntries(GESTURES.map((g) => [g.id, g.name])) as Record<GestureId, string>;
 
 export const WRIST = 0;
@@ -111,6 +114,7 @@ export function classifyStatic(p: Pt[]): StaticResult & { analysis: HandAnalysis
     if (a.thumbDir.dy > 0.6) return done("thumbs-down", score(fingerMargin(["index", "middle", "ring", "pinky"], "curled"), clamp01((a.thumbDir.dy - 0.6) / 0.4)), "Four fingers curled, thumb extended and pointing down");
   }
   if (fourCurled && !ext("thumb")) return done("fist", score(fingerMargin(["index", "middle", "ring", "pinky"], "curled")), "All four fingers curled and the thumb is not raised");
+  if (ext("thumb") && ext("index") && ext("pinky") && cur("middle") && cur("ring")) return done("i-love-you", score(fingerMargin(["thumb", "index", "pinky"], "extended"), fingerMargin(["middle", "ring"], "curled")), "Thumb, index and little finger extended; middle and ring curled");
   if (ext("index") && ext("middle") && cur("ring") && cur("pinky") && !tipsClose) {
     const gap = a.vGap;
     if (gap > 0.4) return done("peace", score(fingerMargin(["index", "middle"], "extended"), fingerMargin(["ring", "pinky"], "curled"), clamp01((gap - 0.4) / 0.3)), "Index and middle extended and apart, ring and little curled");

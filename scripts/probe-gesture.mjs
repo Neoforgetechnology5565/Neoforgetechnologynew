@@ -12,9 +12,9 @@ for (const id of ["fist", "thumb_up", "victory", "pointing_up", "woman_hands", "
   await page.getByTestId("sample-" + id).click();
   await page.waitForFunction(() => document.querySelector('[data-testid="ms"]')?.textContent !== "–", null, { timeout: 30000 }).catch(() => {});
   await page.waitForTimeout(600);
-  const hands = await page.getByTestId("hand").allInnerTexts();
+  const hands = await page.getByTestId("google-row").allInnerTexts();
   console.log("==", id, "hands:", await page.getByTestId("hand-count").innerText());
-  for (const h of hands) console.log("   ", h.replace(/\n+/g, " | ").slice(0, 160));
+  for (const h of hands) console.log("   G:", h.replace(/\n+/g, " | ").slice(0, 160)); console.log("    rule:", (await page.getByTestId("gesture-name").allInnerTexts()).join(", "));
   const rows = await page.locator('[data-testid="measurements"] tbody tr').evaluateAll((trs) => trs.map((t) => t.dataset.finger + " r=" + t.querySelector('[data-k=ratio]').textContent + " a=" + t.querySelector('[data-k=angle]').textContent));
   console.log("    ", rows.join("  "));
   console.log("    ", (await page.locator('[data-testid="hand"] details p').allInnerTexts()).join(" // "));

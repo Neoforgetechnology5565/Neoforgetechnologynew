@@ -29,23 +29,24 @@ const b = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--us
 const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 }, acceptDownloads: true }); const page = await ctx.newPage(); watch(page);
 await page.goto(APP, { waitUntil: "load" });
 await t("model loads from our own site and the status says so", async () => { await page.getByText("Hand model ready").waitFor({ timeout: 90000 }); ok((await page.getByTestId("model-error").count()) === 0, "model error"); });
-await t("honest notice: browser-only, rule-based, not a probability", async () => { const x = await page.getByTestId("notice").innerText(); for (const s of ["MediaPipe", "not uploaded", "rule", "not a trained gesture classifier", "not been benchmarked", "not a probability"]) ok(x.includes(s), "missing " + s); });
+await t("honest notice: browser-only, rule-based, not a probability", async () => { const x = await page.getByTestId("notice").innerText(); for (const s of ["MediaPipe Gesture Recognizer", "7 built-in", "not uploaded", "rule layer", "not a trained classifier", "not been benchmarked", "not a probability"]) ok(x.includes(s), "missing " + s); });
 
 console.log("image tab");
 await page.getByTestId("tab-image").click();
-const samples = [["fist", "Closed fist", 1], ["thumb_up", "Thumbs up", 1], ["victory", "Peace sign", 1], ["pointing_up", "Pointing", 1], ["right_hands", "Open palm", 2], ["woman_hands", "Open palm", 2]];
-for (const [id, name, hands] of samples) await t(`sample ${id}: ${hands} hand(s), ${name}`, async () => {
+const samples = [["fist", "Closed fist", 1, "Closed fist"], ["thumb_up", "Thumbs up", 1, "Thumbs up"], ["victory", "Peace sign", 1, "Victory / peace"], ["pointing_up", "Pointing", 1, "Pointing up"], ["right_hands", "Open palm", 2, null], ["woman_hands", "Open palm", 2, null]];
+for (const [id, name, hands, google] of samples) await t(`sample ${id}: ${hands} hand(s), ${name}`, async () => {
   await page.getByTestId("sample-" + id).click();
   await page.waitForFunction((n) => document.querySelector('[data-testid="hand-count"]')?.textContent === String(n) && document.querySelector('[data-testid="ms"]')?.textContent !== "–", hands, { timeout: 30000 });
   const names = await gestureNames(page); ok(names.length === hands && names.every((x) => x === name), JSON.stringify(names));
   const det = await page.getByTestId("detect-score").first().innerText(); ok(parseInt(det) >= 60, "model confidence " + det);
+  const g = await page.getByTestId("google-name").allInnerTexts(); ok(g.length === hands, "google rows " + g.length); if (google) ok(g[0] === google, `Google said ${g[0]}, expected ${google}`);
 });
 await t("original and processed image shown; processed canvas has drawn pixels", async () => {
   ok(await page.getByTestId("image-original").isVisible(), "original");
   const drawn = await page.getByTestId("image-processed").evaluate((c) => { const x = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < x.length; i += 4) if (x[i + 2] > 200 && x[i] < 140 && x[i + 1] > 120 && x[i + 1] < 200) n++; return n; });
   ok(drawn > 200, "no skeleton pixels: " + drawn);
 });
-await t("image report downloads as JSON with the detected hands", async () => { const [d] = await Promise.all([page.waitForEvent("download"), page.getByTestId("image-report").click()]); const j = JSON.parse(readFileSync(await d.path(), "utf8")); ok(j.mode === "image" && j.hands.length === 2 && j.hands[0].gesture === "open-palm", JSON.stringify(j).slice(0, 200)); });
+await t("image report downloads as JSON with the detected hands", async () => { const [d] = await Promise.all([page.waitForEvent("download"), page.getByTestId("image-report").click()]); const j = JSON.parse(readFileSync(await d.path(), "utf8")); ok(j.mode === "image" && j.hands.length === 2 && j.hands[0].gesture === "open-palm" && "google" in j.hands[0], JSON.stringify(j).slice(0, 200)); });
 await t("an image with no hand says so and invents nothing", async () => { await page.getByTestId("image-input").setInputFiles(path.join(dir, "blank.png")); await page.getByTestId("no-hands").waitFor({ timeout: 20000 }); ok((await page.getByTestId("hand-count").innerText()) === "0", "count"); ok((await page.getByTestId("hand").count()) === 0, "hand card"); });
 await t("a text file is refused with a clear message", async () => { await page.getByTestId("image-input").setInputFiles(path.join(dir, "notes.txt")); ok(/JPG, PNG or WebP/.test(await page.getByTestId("image-error").innerText()), "msg"); });
 await t("an oversized image is refused", async () => { await page.getByTestId("image-input").setInputFiles(path.join(dir, "big.jpg")); ok(/15 MB/.test(await page.getByTestId("image-error").innerText()), "msg"); });
@@ -69,8 +70,9 @@ await t("analysis can be cancelled", async () => { await page.getByTestId("video
 
 console.log("library tab");
 await page.getByTestId("tab-library").click();
-await t("ten gesture cards, numbered, with the rule shown", async () => { const cards = page.getByTestId("gesture-card"); ok((await cards.count()) === 10, "count"); const x = await page.getByTestId("library").innerText(); for (const n of ["Open palm", "Closed fist", "Thumbs up", "Peace sign", "Pointing", "OK sign", "Pinch", "Thumbs down", "Hand wave", "Stop gesture", "How it is recognised"]) ok(x.includes(n), "missing " + n); });
-await t("sample buttons only where a photo is genuinely recognised; wave says it needs movement", async () => { for (const g of ["open-palm", "fist", "thumbs-up", "peace", "pointing"]) ok((await page.getByTestId("run-" + g).count()) === 1, g); for (const g of ["ok", "pinch", "thumbs-down", "wave", "stop"]) ok((await page.getByTestId("run-" + g).count()) === 0, "unexpected sample for " + g); ok(/needs live camera or a video/.test(await page.getByTestId("library").innerText()), "wave note"); });
+await t("ten gesture cards, numbered, with the rule shown", async () => { const cards = page.getByTestId("gesture-card"); ok((await cards.count()) === 11, "count " + (await cards.count())); const x = await page.getByTestId("library").innerText(); for (const n of ["Open palm", "Closed fist", "Thumbs up", "Peace sign", "Pointing", "OK sign", "Pinch", "Thumbs down", "Hand wave", "Stop gesture", "I love you sign", "How it is recognised"]) ok(x.includes(n), "missing " + n); });
+await t("Google's 7 built-in gestures are listed with their model labels", async () => { const items = await page.getByTestId("google-item").allInnerTexts(); ok(items.length === 7, "count " + items.length); const x = items.join(" "); for (const l of ["Closed_Fist", "Open_Palm", "Pointing_Up", "Thumb_Up", "Thumb_Down", "Victory", "ILoveYou"]) ok(x.includes(l), "missing " + l); });
+await t("sample buttons only where a photo is genuinely recognised; wave says it needs movement", async () => { for (const g of ["open-palm", "fist", "thumbs-up", "peace", "pointing"]) ok((await page.getByTestId("run-" + g).count()) === 1, g); for (const g of ["ok", "pinch", "thumbs-down", "wave", "stop", "i-love-you"]) ok((await page.getByTestId("run-" + g).count()) === 0, "unexpected sample for " + g); ok(/needs live camera or a video/.test(await page.getByTestId("library").innerText()), "wave note"); });
 await t("Run on sample photo opens the Image tab with the real result", async () => { await page.getByTestId("run-thumbs-up").click(); await page.waitForFunction(() => document.querySelector('[data-testid="gesture-name"]')?.textContent === "Thumbs up", null, { timeout: 30000 }); ok(await page.getByTestId("tab-image").getAttribute("aria-selected") === "true", "tab"); });
 await t("Try with camera opens Live with the chosen gesture and its rule", async () => { await page.getByTestId("tab-library").click(); await page.getByTestId("try-ok").click(); ok(await page.getByTestId("tab-live").getAttribute("aria-selected") === "true", "tab"); ok(/OK sign/.test(await page.getByTestId("target-hint").innerText()), "hint"); });
 
@@ -89,14 +91,63 @@ await t("pause freezes processing, resume continues, reset clears history, stop 
   await page.getByTestId("cam-pause").click(); await page.getByTestId("cam-reset").click(); ok((await page.getByTestId("history").count()) === 0, "history not cleared"); ok((await page.getByTestId("frames").innerText()) === "0", "frame count not cleared");
   await page.getByTestId("cam-stop").click(); ok(await page.getByTestId("cam-start").isEnabled(), "start not available again"); ok(await page.getByTestId("cam-video").evaluate((v) => v.srcObject === null), "stream still attached");
 });
+await t("the live view shows Google's classifier next to the rule layer, and the phone QR panel", async () => { await page.getByTestId("cam-start").click(); await page.waitForFunction(() => document.querySelector('[data-testid="google-name"]')?.textContent?.includes("Thumbs up"), null, { timeout: 60000 }); ok(await page.getByTestId("phone-qr").isVisible(), "qr"); ok(/\/ai-demos\/ai-gesture-recognition-hand-tracking\/app$/.test(await page.getByTestId("phone-url").innerText()), "url"); await page.getByTestId("cam-stop").click(); });
+await t("switch camera restarts the stream without error", async () => { await page.getByTestId("cam-start").click(); await page.waitForFunction(() => Number(document.querySelector('[data-testid="frames"]')?.textContent) > 3, null, { timeout: 60000 }); await page.getByTestId("cam-switch").click(); await page.waitForFunction(() => /back/.test(document.querySelector('[data-testid="cam-switch"]')?.textContent || ""), null, { timeout: 20000 }); await page.waitForFunction(() => Number(document.querySelector('[data-testid="frames"]')?.textContent) > 3, null, { timeout: 60000 }); ok((await page.getByTestId("cam-error").count()) === 0, "error after switching"); await page.getByTestId("cam-stop").click(); });
 await t("camera report downloads", async () => { await page.getByTestId("cam-start").click(); await page.waitForFunction(() => Number(document.querySelector('[data-testid="frames"]')?.textContent) > 5, null, { timeout: 60000 }); const [d] = await Promise.all([page.waitForEvent("download"), page.getByTestId("cam-report").click()]); const j = JSON.parse(readFileSync(await d.path(), "utf8")); ok(j.mode === "live-camera" && j.frames > 5, "report"); await page.getByTestId("cam-stop").click(); });
 await t("while it ran, nothing was sent to any other host (camera, images and videos stay on the device)", async () => ok(external.size === 0, [...external].join(", ")));
+
+console.log("sign mode");
+import { existsSync, readdirSync } from "node:fs";
+const REFS = process.env.REFS || "/tmp/claude-0/s/431013171316/scratchpad/refs/References";
+await page.goto(APP); await page.getByText("Hand model ready").waitFor({ timeout: 90000 });
+await t("switching to Signs shows the plain-language limits", async () => { await page.getByTestId("mode-signs").click(); const x = await page.getByTestId("sign-notice").innerText(); for (const w of ["reference chart", "hand shapes", "one picture per sign", "does not read movement", "not an official"]) ok(x.includes(w), "missing " + w); ok((await page.getByTestId("mode-signs").getAttribute("aria-checked")) === "true", "aria"); });
+await t("sign chart: 49 signs in three groups, five two-handed, drawn as skeletons (no photographs)", async () => { await page.getByTestId("tab-library").click(); ok((await page.getByTestId("sign-card").count()) === 49, "count " + (await page.getByTestId("sign-card").count())); const x = (await page.getByTestId("sign-chart").innerText()).toLowerCase(); for (const w of ["Letters A to Z", "Numbers 0 to 9", "Word signs", "share almost the same shape", "Letter J", "Number 7", "Help"]) ok(x.includes(w.toLowerCase()), "missing " + w); ok((await page.getByTestId("sign-chart").locator("svg").count()) === 54, "svg count " + (await page.getByTestId("sign-chart").locator("svg").count())); ok((await page.getByTestId("sign-chart").locator("img").count()) === 0, "photographs in the chart"); ok(/movement|traces/.test(await page.getByTestId("sign-card").nth(9).innerText()), "J note"); });
+await t("Practise opens the live view with that sign as the target", async () => { await page.getByTestId("sign-try-letter-v").click(); ok(await page.getByTestId("tab-live").getAttribute("aria-selected") === "true", "tab"); ok(/Letter V/.test(await page.getByTestId("sign-hint").innerText()), "hint"); ok((await page.getByTestId("sign-target-select").inputValue()) === "letter-v", "select"); });
+await t("live camera in sign mode lists the three closest reference signs", async () => { await page.getByTestId("cam-start").click(); await page.waitForFunction(() => document.querySelectorAll('[data-testid="sign-list"] li').length === 3, null, { timeout: 60000 }); const x = await page.getByTestId("sign-row").first().innerText(); ok(/match \d+%/.test(x) && /Closest reference signs/.test(x), x); ok((await page.getByTestId("sign-target-match").count()) >= 1, "practice message"); await page.getByTestId("cam-stop").click(); });
+if (existsSync(REFS)) {
+  const pick = async (file, group) => { const { readdirSync: ls } = await import("node:fs"); const f = ls(path.join(REFS, group)).find((n) => path.parse(n).name === file); return path.join(REFS, group, f); };
+  await page.getByTestId("tab-image").click();
+  const singles = [...["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"].map((l) => [l, "Alphabets", `Letter ${l}`]), ...["0","1","2","3","4","5"].map((n) => [n, "Numbers", `Number ${n}`]), ...["Go","Hello","Love","Name","No","OK","Payment","Please","Sorry","Stop","Wait"].map((w) => [w, "Words", w]), ["Yes", "Words", "Yes"]];
+  await t(`the reference pictures themselves, through the real upload path: right sign in the top 3 every time, first for most (${singles.length} pictures)`, async () => {
+    let first = 0; const miss = [];
+    for (const [file, group, label] of singles) {
+      await page.getByTestId("image-input").setInputFiles(await pick(file, group));
+      await page.waitForFunction((n) => document.querySelector('[data-testid="image-original"]') && document.querySelector('[data-testid="hand-count"]')?.textContent === "1" && document.querySelectorAll('[data-testid="sign-list"] li').length === 3 && document.querySelector('[data-testid="image-original"]').getAttribute("alt").includes(n), file, { timeout: 30000 }).catch(() => { throw new Error("no result for " + file); });
+      const items = (await page.getByTestId("sign-list").first().locator("li").allInnerTexts()).map((x) => x.replace(/^\d\.\s*/, "").split("\n")[0].replace(/\s*match.*/, "").replace(" (two hands)", "").trim());
+      if (items[0] === label) first++; if (!items.includes(label)) miss.push(`${label}→${items.join("/")}`);
+    }
+    ok(miss.length === 0, "not in top 3: " + miss.join("; ")); ok(first / singles.length >= 0.9, `top-1 only ${first}/${singles.length}`);
+  });
+  await t("two-handed signs (6, 7, 8, 9, Help) are recognised as pairs and labelled as two-handed", async () => {
+    for (const [file, group, label] of [["6", "Numbers", "Number 6"], ["7", "Numbers", "Number 7"], ["8", "Numbers", "Number 8"], ["9", "Numbers", "Number 9"], ["Help", "Words", "Help"]]) {
+      await page.getByTestId("image-input").setInputFiles(await pick(file, group));
+      await page.waitForFunction((n) => document.querySelector('[data-testid="hand-count"]')?.textContent === "2" && document.querySelector('[data-testid="image-original"]')?.getAttribute("alt")?.includes(n) && document.querySelector('[data-testid="pair-row"]'), file, { timeout: 30000 }).catch(async () => { throw new Error(`${file}: count=${await page.getByTestId("hand-count").innerText()} alt=${await page.getByTestId("image-original").getAttribute("alt")} pair=${await page.getByTestId("pair-row").count()} tab=${await page.getByTestId("tab-image").getAttribute("aria-selected")}`); });
+      const top = (await page.getByTestId("pair-row").locator("li").first().innerText()).replace(/^1\.\s*/, "").split("\n")[0].replace(/\s*match.*/, "").trim(); ok(top === label, `${file}: pair top is ${top}`);
+      ok((await page.getByTestId("gesture-name").allInnerTexts()).every((x) => x === `${label} (two hands)`), `${file}: hand labels ${await page.getByTestId("gesture-name").allInnerTexts()}`);
+    }
+  });
+  await t("a plain photo that is not on the chart gets no confident sign, and switching back to gestures keeps working", async () => { await page.getByTestId("image-input").setInputFiles(path.join(SAMPLES, "right_hands.jpg")); await page.waitForFunction(() => document.querySelector('[data-testid="hand-count"]')?.textContent === "2" && document.querySelector('[data-testid="image-original"]')?.getAttribute("alt")?.includes("right_hands")); await page.getByTestId("mode-gestures").click(); await page.waitForFunction(() => document.querySelector('[data-testid="gesture-name"]')?.textContent === "Open palm" && document.querySelector('[data-testid="google-row"]')); await page.getByTestId("mode-signs").click(); await page.getByTestId("mode-gestures").click(); });
+} else console.log("  (reference pictures not found at " + REFS + ": picture-level sign checks skipped)");
+await t("the sign chart fits a phone screen", async () => { const m = await (await b.newContext({ viewport: { width: 375, height: 800 } })).newPage(); await m.goto(APP); await m.getByText("Hand model ready").waitFor({ timeout: 90000 }); await m.getByTestId("mode-signs").click(); await m.getByTestId("tab-library").click(); ok(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "overflow"); });
+await page.getByTestId("mode-gestures").click().catch(() => {});
 
 console.log("camera problems");
 for (const [label, deny, re] of [["no camera present", null, /No camera was found/], ["permission denied (browser rejects with NotAllowedError)", "NotAllowedError", /permission was denied/], ["camera busy (NotReadableError)", "NotReadableError", /in use by another application/]]) await t(label + ": a clear message, no crash", async () => {
   const b2 = await chromium.launch(); const p2 = await (await b2.newContext({ viewport: { width: 1200, height: 900 } })).newPage(); p2.on("pageerror", (e) => errors.push(e.message));
   if (deny) await p2.addInitScript((name) => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException("blocked for the test", name)); }, deny);
   await p2.goto(APP); await p2.getByText("Hand model ready").waitFor({ timeout: 90000 }); await p2.getByTestId("cam-start").click(); await p2.getByTestId("cam-error").waitFor({ timeout: 15000 }); const m = await p2.getByTestId("cam-error").innerText(); await b2.close(); ok(re.test(m), m);
+});
+
+console.log("on a phone");
+const { devices } = createRequire(process.env.PW_PATH || "/opt/node-tools/node_modules/")("playwright");
+for (const dev of ["iPhone 13", "Pixel 7"]) await t(`${dev}: real-time camera and the upload tabs work in portrait`, async () => {
+  const mctx = await b.newContext({ ...devices[dev] }); const m = await mctx.newPage(); watch(m); await m.goto(APP); await m.getByText("Hand model ready").waitFor({ timeout: 90000 });
+  ok(await m.getByTestId("cam-start").isVisible() && await m.getByTestId("phone-qr").isVisible(), "controls");
+  await m.getByTestId("cam-start").click(); await m.waitForFunction(() => [...document.querySelectorAll('[data-testid="history"] li')].some((l) => l.textContent.includes("Thumbs up")), null, { timeout: 90000 });
+  ok(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "horizontal scroll while the camera runs");
+  const box = await m.getByTestId("cam-video").boundingBox(); ok(box.width <= 430 && box.width > 250, "video width " + box.width);
+  await m.getByTestId("cam-stop").click(); await m.getByTestId("tab-image").click(); await m.getByTestId("sample-victory").click(); await m.waitForFunction(() => document.querySelector('[data-testid="gesture-name"]')?.textContent === "Peace sign", null, { timeout: 30000 });
+  ok(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "horizontal scroll on the upload tab"); await mctx.close();
 });
 
 console.log("catalogue");
@@ -108,7 +159,7 @@ await t("Computer Vision portfolio lists it as number 04 and moves the others do
 });
 await t("demo page and sitemap entry exist", async () => { const r = await plain.goto(BASE + "/ai-demos/ai-gesture-recognition-hand-tracking"); ok(r.status() === 200, "status " + r.status()); const x = await plain.locator("main, body").first().innerText(); ok(/rules we wrote|not from a trained gesture classifier/.test(x) && /Launch Interactive Demo/.test(x), "page text"); const sm = await (await plain.request.get(BASE + "/sitemap.xml")).text(); ok(sm.includes("/ai-demos/ai-gesture-recognition-hand-tracking"), "sitemap"); });
 await t("camera is allowed only on the demo path (everything else keeps camera=())", async () => { const a = await plain.request.get(APP), h = await plain.request.get(BASE + "/"); ok(/camera=\(self\)/.test(a.headers()["permissions-policy"] || ""), a.headers()["permissions-policy"]); ok(/camera=\(\)/.test(h.headers()["permissions-policy"] || ""), h.headers()["permissions-policy"]); });
-await t("model files are served and cached", async () => { for (const f of ["/mediapipe/hand_landmarker.task", "/mediapipe/wasm/vision_wasm_internal.wasm"]) { const r = await plain.request.get(BASE + f); ok(r.status() === 200 && Number(r.headers()["content-length"] || 1e7) > 1e6, f); ok(/max-age=604800/.test(r.headers()["cache-control"] || ""), "cache " + f); } });
+await t("model files are served and cached", async () => { for (const f of ["/mediapipe/gesture_recognizer.task", "/mediapipe/wasm/vision_wasm_internal.wasm"]) { const r = await plain.request.get(BASE + f); ok(r.status() === 200 && Number(r.headers()["content-length"] || 1e7) > 1e6, f); ok(/max-age=604800/.test(r.headers()["cache-control"] || ""), "cache " + f); } });
 await t("mobile layout has no horizontal scroll on the demo and the library", async () => { const m = await (await b.newContext({ viewport: { width: 375, height: 800 } })).newPage(); await m.goto(APP); await m.getByText("Hand model ready").waitFor({ timeout: 90000 }); for (const tab of ["live", "image", "video", "library"]) { await m.getByTestId("tab-" + tab).click(); ok(await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "overflow on " + tab); } });
 await t("no page errors", async () => ok(errors.length === 0, errors.join(" | ")));
 await b.close(); console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

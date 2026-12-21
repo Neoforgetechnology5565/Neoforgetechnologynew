@@ -18,7 +18,7 @@
     "test:analytics:ui": "node scripts/test-analytics-dashboard.mjs && node scripts/test-analytics-tracker.mjs && node scripts/test-analytics-security.mjs",
     "test:profile": "tsx --require ./scripts/stub-server-only.cjs src/lib/profile.test.ts && node scripts/test-lukado-profile.mjs",
     "test:growth:ui": "node scripts/test-growth-ui.mjs",
-    "test:gesture": "tsx src/lib/gesture/classify.test.ts",
+    "test:gesture": "tsx src/lib/gesture/classify.test.ts && tsx src/lib/gesture/signs.test.ts",
     "test:gesture:ui": "node scripts/test-gesture-ui.mjs",
     "test:inquiry": "tsx src/lib/inquiry.test.ts",
     "test:international:ui": "node scripts/test-international-ui.mjs",

@@ -2,21 +2,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DemoShell from "@/components/demos/DemoShell";
 import type { Branding } from "@/lib/types";
-import { GESTURES, GESTURE_NAME, type GestureId } from "@/lib/gesture/classify";
-import { detectImage, detectVideoFrame, HandTracker, loadHandModel, startVideoSession, type FrameResult, type HandResult } from "@/lib/gesture/engine";
+import { GESTURES, GESTURE_NAME, GOOGLE_EQUIVALENT, type GestureId } from "@/lib/gesture/classify";
+import { detectImage, detectVideoFrame, GOOGLE_GESTURES, HandTracker, loadHandModel, startVideoSession, type FrameResult, type HandResult } from "@/lib/gesture/engine";
 import { GESTURE_SAMPLES, LIBRARY_SAMPLE, SAMPLE_SOURCE } from "@/lib/gesture/samples";
 import { drawHands } from "./draw";
+import { SIGN_FILE } from "@/lib/gesture/engine";
+import { signText, viewOf, type Mode } from "@/lib/gesture/labels";
+import type { SignDef } from "@/lib/gesture/signs";
+import SignChart from "./SignChart";
 import { BTN, CARD, GO, H3, ResultsPanel, type HistoryItem, type Stats } from "./panels";
 
 type Tab = "live" | "image" | "video" | "library";
-const TABS: { id: Tab; label: string }[] = [{ id: "live", label: "Live camera" }, { id: "image", label: "Image" }, { id: "video", label: "Video" }, { id: "library", label: "Gesture library" }];
-const NOTICE = "Hand landmarks come from Google's MediaPipe Hand Landmarker, which runs in your browser: camera frames, images and videos are not uploaded or stored. The gesture names come from our own rule layer over those landmarks (finger extension, fingertip distances, hand direction, and wrist movement over about a second for waving). It is not a trained gesture classifier, it has not been benchmarked, and it is not sign-language recognition. The rule score is not a probability.";
+const TABS: { id: Tab; label: string }[] = [{ id: "live", label: "Real-time camera" }, { id: "image", label: "Upload photo" }, { id: "video", label: "Upload video" }, { id: "library", label: "Gesture library" }];
+const NOTICE = "Two things run in your browser, so camera frames, photos and videos are not uploaded or stored. (1) Google's MediaPipe Gesture Recognizer finds each hand, its 21 landmarks and, with its own trained classifier, names one of 7 built-in gestures. (2) Our rule layer names 11 gestures, including the OK sign, pinch, stop and wave, from those landmarks (finger extension, fingertip distances, hand direction, and wrist movement over about a second for waving). The rule layer is not a trained classifier and has not been benchmarked, and neither one is sign-language recognition. The rule score is not a probability; Google's score is the model's own.";
 const IMG_TYPES = ["image/jpeg", "image/png", "image/webp"], VID_TYPES = ["video/mp4", "video/quicktime", "video/webm"];
 const MAX_IMG = 15 * 1024 * 1024, MAX_VID = 150 * 1024 * 1024;
 const emptyStats = (): Stats => ({ frames: 0, totalMs: 0, started: performance.now() });
 const fmt = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
 const saveBlob = (name: string, type: string, text: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
-const summary = (h: HandResult) => ({ gesture: h.gesture, ruleScore: h.ruleScore, handDetection: Math.round(h.detection * 1000) / 1000, fingers: Object.fromEntries(Object.entries(h.analysis.fingers).map(([k, v]) => [k, v.state])), pinchDistance: Math.round(h.analysis.pinchDistance * 1000) / 1000, direction: h.direction, speed: Math.round(h.speed * 100) / 100 });
+const summary = (h: HandResult) => ({ gesture: h.gesture, google: h.google ? { gesture: h.google.label, score: Math.round(h.google.score * 1000) / 1000 } : null, ruleScore: h.ruleScore, handDetection: Math.round(h.detection * 1000) / 1000, fingers: Object.fromEntries(Object.entries(h.analysis.fingers).map(([k, v]) => [k, v.state])), pinchDistance: Math.round(h.analysis.pinchDistance * 1000) / 1000, direction: h.direction, speed: Math.round(h.speed * 100) / 100 });
 /** Some WebM files (browser recordings, some exports) report an unknown duration. Seeking far past the end makes the browser work it out. */
 async function knownDuration(v: HTMLVideoElement): Promise<number> {
   if (Number.isFinite(v.duration) && v.duration > 0) return v.duration;
@@ -30,36 +34,43 @@ const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 type Model = "loading" | "ready" | "error";
 
 export default function GestureApp({ branding }: { branding: Branding }) {
-  const [tab, setTab] = useState<Tab>("live"), [model, setModel] = useState<Model>("loading"), [modelErr, setModelErr] = useState(""), [target, setTarget] = useState<GestureId | null>(null);
+  const [mode, setMode] = useState<Mode>("gestures"), [signTarget, setSignTarget] = useState<string | null>(null), [tab, setTab] = useState<Tab>("live"), [model, setModel] = useState<Model>("loading"), [modelErr, setModelErr] = useState(""), [target, setTarget] = useState<GestureId | null>(null);
   useEffect(() => { let on = true; loadHandModel().then(() => on && setModel("ready")).catch((e) => { if (on) { setModel("error"); setModelErr(errMsg(e)); } }); return () => { on = false; }; }, []);
-  const tryGesture = (g: GestureId) => { setTarget(g); setTab("live"); };
+  const tryGesture = (g: GestureId) => { setTarget(g); setMode("gestures"); setTab("live"); };
+  const trySign = (id: string) => { setSignTarget(id); setMode("signs"); setTab("live"); };
   const runSample = (id: string) => { setTab("image"); setSampleReq({ id, n: Date.now() }); };
   const [sampleReq, setSampleReq] = useState<{ id: string; n: number } | null>(null);
   return (
     <DemoShell branding={branding} app="AI Gesture Recognition & Hand Movement Detection" project="Neo Forge Technology · Computer Vision" status={model === "ready" ? "Hand model ready" : model === "error" ? "Model failed to load" : "Loading hand model…"}
       back={{ href: "/portfolio/computer-vision", label: "Computer Vision portfolio", all: "← All CV demos" }} contact="/contact?division=computer-vision" badge="Computer Vision · prototype"
-      footer="Prototype demonstration. Detection runs on your device with MediaPipe Hand Landmarker (Apache-2.0); nothing you show the camera or upload leaves your browser. Gesture labels are rule-based and unbenchmarked.">
+      footer="Prototype demonstration. Detection runs on your device with MediaPipe Gesture Recognizer (Apache-2.0); nothing you show the camera or upload leaves your browser. Our rule-based gesture labels are unbenchmarked.">
       <div className="mx-auto max-w-[1500px] space-y-4 p-3 sm:p-4">
         <div role="note" className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] leading-snug text-amber-100" data-testid="notice">{NOTICE}</div>
         {model === "error" && <div role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200" data-testid="model-error">The hand model could not be loaded, so nothing can be detected. {modelErr}</div>}
-        {model === "loading" && <p className="text-sm text-slate-400" role="status" data-testid="model-loading">Loading the hand model (about 8 MB, cached after the first visit)…</p>}
+        {model === "loading" && <p className="text-sm text-slate-400" role="status" data-testid="model-loading">Loading the hand and gesture model (about 8 MB, cached after the first visit)…</p>}
+        <div role="radiogroup" aria-label="What to recognise" className="flex flex-wrap items-center gap-2" data-testid="mode-switch">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Recognise:</span>
+          {([["gestures", "Hand gestures"], ["signs", "Signs (reference chart)"]] as const).map(([m, label]) => <button key={m} role="radio" aria-checked={mode === m} data-testid={`mode-${m}`} onClick={() => setMode(m)} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${mode === m ? "border-blue-500 bg-blue-600 text-white" : "border-slate-600 text-slate-300 hover:border-blue-500"}`}>{label}</button>)}
+        </div>
+        {mode === "signs" && <div role="note" className="rounded-lg border border-sky-500/40 bg-sky-500/10 px-4 py-2.5 text-[13px] leading-snug text-sky-100" data-testid="sign-notice">Sign mode compares each hand with the reference chart you supplied: letters A to Z, numbers 0 to 9 and 13 word signs. It matches <strong>hand shapes</strong> against one picture per sign. It does not read movement (J and Z are drawn in the air in real signing), facial expression or whole sentences, many signs share almost the same shape, and it is not an official or validated sign-language translator. The top three closest signs are always shown.</div>}
         <div role="tablist" aria-label="Demo mode" className="flex flex-wrap gap-2 border-b border-slate-800 pb-2">
           {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} data-testid={`tab-${t.id}`} onClick={() => setTab(t.id)} className={`rounded-md px-4 py-2 text-sm font-medium ${tab === t.id ? "bg-blue-600 text-white" : "text-slate-300 hover:bg-slate-800"}`}>{t.label}</button>)}
         </div>
-        {tab === "live" && <LiveTab ready={model === "ready"} target={target} setTarget={setTarget} />}
-        {tab === "image" && <ImageTab ready={model === "ready"} req={sampleReq} />}
-        {tab === "video" && <VideoTab ready={model === "ready"} />}
-        {tab === "library" && <LibraryTab onTry={tryGesture} onSample={runSample} />}
+        {tab === "live" && <LiveTab ready={model === "ready"} target={target} setTarget={setTarget} mode={mode} signTarget={signTarget} setSignTarget={setSignTarget} />}
+        {tab === "image" && <ImageTab ready={model === "ready"} req={sampleReq} mode={mode} />}
+        {tab === "video" && <VideoTab ready={model === "ready"} mode={mode} />}
+        {tab === "library" && (mode === "signs" ? <SignChart onTry={trySign} /> : <LibraryTab onTry={tryGesture} onSample={runSample} />)}
       </div>
     </DemoShell>
   );
 }
 
 /* ---------------- Live camera ---------------- */
-function LiveTab({ ready, target, setTarget }: { ready: boolean; target: GestureId | null; setTarget: (g: GestureId | null) => void }) {
+function LiveTab({ ready, target, setTarget, mode, signTarget, setSignTarget }: { ready: boolean; target: GestureId | null; setTarget: (g: GestureId | null) => void; mode: Mode; signTarget: string | null; setSignTarget: (id: string | null) => void }) {
+  const modeRef = useRef(mode); modeRef.current = mode;
   const video = useRef<HTMLVideoElement>(null), canvas = useRef<HTMLCanvasElement>(null), stream = useRef<MediaStream | null>(null), tracker = useRef(new HandTracker()), raf = useRef(0), paused = useRef(false), lastTime = useRef(-1), busy = useRef(false), started = useRef(0);
-  const [state, setState] = useState<"off" | "starting" | "on" | "paused">("off"), [err, setErr] = useState(""), [frame, setFrame] = useState<FrameResult | null>(null), [history, setHistory] = useState<HistoryItem[]>([]), [stats, setStats] = useState<Stats>(emptyStats);
-  const acc = useRef<Stats>(emptyStats()), stable = useRef({ label: "", n: 0, shown: "" }), lastUi = useRef(0);
+  const [facing, setFacing] = useState<"user" | "environment">("user"), [ratio, setRatio] = useState("16 / 9"), [state, setState] = useState<"off" | "starting" | "on" | "paused">("off"), [err, setErr] = useState(""), [frame, setFrame] = useState<FrameResult | null>(null), [history, setHistory] = useState<HistoryItem[]>([]), [stats, setStats] = useState<Stats>(emptyStats);
+  const facingRef = useRef<"user" | "environment">("user"), acc = useRef<Stats>(emptyStats()), stable = useRef({ label: "", n: 0, shown: "" }), lastUi = useRef(0);
 
   const stop = useCallback(() => { cancelAnimationFrame(raf.current); stream.current?.getTracks().forEach((t) => t.stop()); stream.current = null; if (video.current) video.current.srcObject = null; canvas.current?.getContext("2d")?.clearRect(0, 0, canvas.current.width, canvas.current.height); setState("off"); }, []);
   useEffect(() => () => { cancelAnimationFrame(raf.current); stream.current?.getTracks().forEach((t) => t.stop()); }, []);
@@ -71,22 +82,22 @@ function LiveTab({ ready, target, setTarget }: { ready: boolean; target: Gesture
     lastTime.current = v.currentTime; busy.current = true;
     if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; }
     detectVideoFrame(v, tracker.current, performance.now() - started.current).then((r) => {
-      drawHands(c.getContext("2d")!, r.hands, c.width, c.height, true);
+      const vw = viewOf(r, modeRef.current); drawHands(c.getContext("2d")!, r.hands, c.width, c.height, facingRef.current === "user", modeRef.current === "signs" ? vw : undefined);
       acc.current.frames++; acc.current.totalMs += r.ms;
-      const label = r.hands[0]?.gesture ? GESTURE_NAME[r.hands[0].gesture] : "", s = stable.current;
+      const label = vw.labels[0] ?? "", s = stable.current;
       if (label === s.label) s.n++; else { s.label = label; s.n = 1; }
-      if (s.n === 3 && label !== s.shown) { s.shown = label; if (label) setHistory((h) => [...h.slice(-30), { t: new Date().toLocaleTimeString(), label, score: r.hands[0].ruleScore }]); }
+      if (s.n === 3 && label !== s.shown) { s.shown = label; if (label) setHistory((h) => [...h.slice(-30), { t: new Date().toLocaleTimeString(), label, score: vw.scores[0] }]); }
       const now = performance.now(); if (now - lastUi.current > 120) { lastUi.current = now; setFrame(r); setStats({ ...acc.current }); }
     }).catch((e) => setErr(errMsg(e))).finally(() => { busy.current = false; });
   }, []);
 
-  const start = async () => {
-    setErr("");
+  const start = async (f: "user" | "environment" = facing) => {
+    setErr(""); facingRef.current = f; setFacing(f);
     if (!navigator.mediaDevices?.getUserMedia) { setErr("This browser cannot open a camera here. Camera access needs a modern browser on a secure (https) page."); return; }
     setState("starting");
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
-      stream.current = s; const v = video.current!; v.srcObject = s; await v.play();
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: f }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      stream.current = s; const v = video.current!; v.srcObject = s; await v.play(); if (v.videoWidth) setRatio(`${v.videoWidth} / ${v.videoHeight}`);
       await startVideoSession(); tracker.current = new HandTracker(); acc.current = emptyStats(); stable.current = { label: "", n: 0, shown: "" }; started.current = performance.now(); lastTime.current = -1; paused.current = false;
       setHistory([]); setFrame(null); setState("on"); raf.current = requestAnimationFrame(loop);
     } catch (e) {
@@ -94,6 +105,7 @@ function LiveTab({ ready, target, setTarget }: { ready: boolean; target: Gesture
       setErr(n === "NotAllowedError" || n === "SecurityError" ? "Camera permission was denied. Allow camera access for this site in your browser, then press Start again." : n === "NotFoundError" || n === "OverconstrainedError" ? "No camera was found on this device." : n === "NotReadableError" ? "The camera is in use by another application." : `The camera could not be started: ${errMsg(e)}`);
     }
   };
+  const switchCamera = async () => { const next = facing === "user" ? "environment" : "user"; stop(); await start(next); };
   const pause = () => { paused.current = !paused.current; if (paused.current) video.current?.pause(); else void video.current?.play(); setState(paused.current ? "paused" : "on"); };
   const reset = () => { tracker.current.reset(); acc.current = emptyStats(); stable.current = { label: "", n: 0, shown: "" }; setHistory([]); setFrame(null); setStats(emptyStats()); };
   const report = () => saveBlob("gesture-live-report.json", "application/json", JSON.stringify({ generator: "Neo Forge gesture demo", mode: "live-camera", generated: new Date().toISOString(), frames: stats.frames, avgMs: stats.frames ? stats.totalMs / stats.frames : null, history, lastFrame: frame?.hands.map(summary) ?? [] }, null, 2));
@@ -103,33 +115,64 @@ function LiveTab({ ready, target, setTarget }: { ready: boolean; target: Gesture
       <div className="space-y-3">
         <section className={CARD}>
           <div className="flex flex-wrap items-center gap-2">
-            <button className={GO} disabled={!ready || state === "starting" || state === "on" || state === "paused"} onClick={start} data-testid="cam-start">{state === "starting" ? "Starting…" : "Start camera"}</button>
+            <button className={GO} disabled={!ready || state === "starting" || state === "on" || state === "paused"} onClick={() => void start()} data-testid="cam-start">{state === "starting" ? "Starting…" : "Start camera"}</button>
             <button className={BTN} disabled={state !== "on" && state !== "paused"} onClick={pause} data-testid="cam-pause">{state === "paused" ? "Resume" : "Pause"}</button>
             <button className={BTN} disabled={state === "off"} onClick={stop} data-testid="cam-stop">Stop</button>
+            <button className={BTN} disabled={state === "off" || state === "starting"} onClick={() => void switchCamera()} data-testid="cam-switch" title="Switch between the front and the back camera on a phone">Switch camera ({facing === "user" ? "front" : "back"})</button>
             <button className={BTN} onClick={reset} data-testid="cam-reset">Reset</button>
             <button className={BTN} disabled={stats.frames === 0} onClick={report} data-testid="cam-report">Download report</button>
-            <label className="ml-auto flex items-center gap-2 text-xs text-slate-300">Try a gesture:
-              <select className="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100" value={target ?? ""} onChange={(e) => setTarget((e.target.value || null) as GestureId | null)} data-testid="target-select">
-                <option value="">Any</option>{GESTURES.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-              </select>
-            </label>
+            {mode === "gestures" ? (
+              <label className="ml-auto flex items-center gap-2 text-xs text-slate-300">Try a gesture:
+                <select className="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100" value={target ?? ""} onChange={(e) => setTarget((e.target.value || null) as GestureId | null)} data-testid="target-select">
+                  <option value="">Any</option>{GESTURES.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+                </select>
+              </label>
+            ) : (
+              <label className="ml-auto flex items-center gap-2 text-xs text-slate-300">Practise a sign:
+                <select className="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-slate-100" value={signTarget ?? ""} onChange={(e) => setSignTarget(e.target.value || null)} data-testid="sign-target-select">
+                  <option value="">Any</option>{(["letter", "number", "word"] as const).map((g) => <optgroup key={g} label={g === "letter" ? "Letters" : g === "number" ? "Numbers" : "Words"}>{SIGN_FILE.signs.filter((x) => x.group === g).map((x) => <option key={x.id} value={x.id}>{signText(x)}</option>)}</optgroup>)}
+                </select>
+              </label>
+            )}
           </div>
           {err && <p role="alert" className="mt-3 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200" data-testid="cam-error">{err}</p>}
-          <div className="relative mt-3 overflow-hidden rounded-lg bg-black" style={{ aspectRatio: "16 / 9" }}>
-            <video ref={video} playsInline muted className="absolute inset-0 h-full w-full -scale-x-100 object-contain" data-testid="cam-video" />
+          <div className="relative mx-auto mt-3 max-h-[75vh] overflow-hidden rounded-lg bg-black" style={{ aspectRatio: ratio }}>
+            <video ref={video} playsInline muted className={`absolute inset-0 h-full w-full object-contain ${facing === "user" ? "-scale-x-100" : ""}`} data-testid="cam-video" />
             <canvas ref={canvas} className="pointer-events-none absolute inset-0 h-full w-full object-contain" data-testid="cam-canvas" />
             {state === "off" && <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-slate-400">{ready ? "Press Start camera, then show one or two hands to the camera. The picture stays on your device." : "Waiting for the hand model…"}</div>}
           </div>
-          {target && <p className="mt-2 text-sm text-slate-200" data-testid="target-hint">Try this: <strong>{GESTURE_NAME[target]}</strong>. {GESTURES.find((g) => g.id === target)?.how}</p>}
+          {mode === "signs" && signTarget && <SignHint def={SIGN_FILE.signs.find((x) => x.id === signTarget)} />}
+          {mode === "gestures" && target && <p className="mt-2 text-sm text-slate-200" data-testid="target-hint">Try this: <strong>{GESTURE_NAME[target]}</strong>. {GESTURES.find((g) => g.id === target)?.how}</p>}
         </section>
       </div>
-      <ResultsPanel hands={frame?.hands ?? []} ms={frame?.ms ?? null} history={history} stats={stats} target={target} />
+      <div className="space-y-3"><ResultsPanel frame={frame} history={history} stats={stats} target={target} mode={mode} signTarget={signTarget} /><PhonePanel /></div>
     </div>
   );
 }
 
+/** QR code that opens this same demo on a phone. Detection runs on the phone itself, so there is no pairing or server relay. */
+function PhonePanel() {
+  const [qr, setQr] = useState(""), [url, setUrl] = useState(""), [local, setLocal] = useState(false);
+  useEffect(() => { const u = `${window.location.origin}${window.location.pathname}`; setUrl(u); setLocal(/^(localhost|127\.|192\.168\.|10\.)/.test(window.location.hostname)); import("qrcode").then((m) => m.default.toDataURL(u, { margin: 1, width: 240, errorCorrectionLevel: "M" })).then(setQr).catch(() => setQr("")); }, []);
+  return (
+    <section className={CARD} data-testid="phone-panel">
+      <h2 className={H3}>Use it on your phone</h2>
+      <div className="mt-3 flex items-start gap-3">
+        {qr ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={qr} alt="QR code that opens this demo on a phone" width={120} height={120} className="shrink-0 rounded border border-slate-700 bg-white p-1" data-testid="phone-qr" />
+        ) : <div className="h-[120px] w-[120px] shrink-0 rounded border border-slate-700" />}
+        <ol className="list-decimal space-y-1 pl-4 text-xs text-slate-300"><li>Scan the code with your phone camera.</li><li>Open the page and tap <strong>Start camera</strong>, allow the camera, and show your hand.</li><li>Use <strong>Switch camera</strong> for the back camera.</li></ol>
+      </div>
+      <p className="mt-2 break-all text-[11px] text-slate-500" data-testid="phone-url">{url}</p>
+      <p className="mt-1 text-[11px] leading-snug text-slate-500">Everything runs on the phone itself: the picture never leaves it, and no pairing is needed. Phones need a secure (https) address to allow the camera{local ? "; this local address only works on the same network and without a camera on most phones, but the live website is https" : ""}.</p>
+    </section>
+  );
+}
+
 /* ---------------- Image ---------------- */
-function ImageTab({ ready, req }: { ready: boolean; req: { id: string; n: number } | null }) {
+function ImageTab({ ready, req, mode }: { ready: boolean; req: { id: string; n: number } | null; mode: Mode }) {
+  const modeRef = useRef(mode); modeRef.current = mode;
   const img = useRef<HTMLImageElement | null>(null), out = useRef<HTMLCanvasElement>(null);
   const [src, setSrc] = useState<{ url: string; name: string } | null>(null), [busy, setBusy] = useState(false), [err, setErr] = useState(""), [frame, setFrame] = useState<FrameResult | null>(null), [stats, setStats] = useState<Stats>(emptyStats()), [history, setHistory] = useState<HistoryItem[]>([]);
   const run = useCallback(async (url: string, name: string) => {
@@ -137,11 +180,17 @@ function ImageTab({ ready, req }: { ready: boolean; req: { id: string; n: number
     try {
       const el = new Image(); el.decoding = "async"; el.src = url; await el.decode(); img.current = el; setSrc({ url, name });
       const r = await detectImage(el);
-      const c = out.current!; c.width = el.naturalWidth; c.height = el.naturalHeight; const ctx = c.getContext("2d")!; ctx.drawImage(el, 0, 0); const layer = document.createElement("canvas"); layer.width = c.width; layer.height = c.height; drawHands(layer.getContext("2d")!, r.hands, c.width, c.height); ctx.drawImage(layer, 0, 0);
       setFrame(r); setStats((s) => ({ frames: s.frames + 1, totalMs: s.totalMs + r.ms, started: s.started }));
-      setHistory((h) => [...h.slice(-30), ...(r.hands.length ? r.hands.map((x) => ({ t: name, label: x.gesture ? GESTURE_NAME[x.gesture] : "No recognised gesture", score: x.ruleScore })) : [{ t: name, label: "No hand found", score: 0 }])]);
+      const vw = viewOf(r, modeRef.current);
+      setHistory((h) => [...h.slice(-30), ...(r.hands.length ? r.hands.map((x, i) => ({ t: name, label: vw.labels[i] ?? (modeRef.current === "signs" ? "No close reference sign" : "No recognised gesture"), score: vw.scores[i] ?? x.ruleScore })) : [{ t: name, label: "No hand found", score: 0 }])]);
     } catch (e) { setErr(`This image could not be processed: ${errMsg(e)}`); } finally { setBusy(false); }
   }, []);
+  /** Draws the photo with the skeleton on top; runs again when the mode changes so the label follows the chosen mode */
+  useEffect(() => {
+    const el = img.current, c = out.current; if (!frame || !el || !c) return;
+    c.width = el.naturalWidth; c.height = el.naturalHeight; const ctx = c.getContext("2d")!; ctx.drawImage(el, 0, 0);
+    const layer = document.createElement("canvas"); layer.width = c.width; layer.height = c.height; drawHands(layer.getContext("2d")!, frame.hands, c.width, c.height, false, mode === "signs" ? viewOf(frame, mode) : undefined); ctx.drawImage(layer, 0, 0);
+  }, [frame, mode]);
   const lastReq = useRef(0);
   useEffect(() => { if (ready && req && req.n !== lastReq.current) { lastReq.current = req.n; const s = GESTURE_SAMPLES.find((x) => x.id === req.id); if (s) void run(`/gesture/samples/${s.file}`, s.title); } }, [ready, req, run]);
   const onFile = (f: File) => {
@@ -176,14 +225,15 @@ function ImageTab({ ready, req }: { ready: boolean; req: { id: string; n: number
           <figure><figcaption className="mb-1 text-xs text-slate-400">Processed: boxes, 21 landmarks, skeleton</figcaption><canvas ref={out} className="w-full rounded-lg bg-black object-contain" data-testid="image-processed" aria-label="Processed image with hand landmarks" /></figure>
         </div>
       </section>
-      <ResultsPanel hands={frame?.hands ?? []} ms={frame?.ms ?? null} history={history} stats={stats} />
+      <ResultsPanel frame={frame} history={history} stats={stats} mode={mode} />
     </div>
   );
 }
 
 /* ---------------- Video ---------------- */
 interface Seg { gesture: string; start: number; end: number; frames: number; score: number }
-function VideoTab({ ready }: { ready: boolean }) {
+function VideoTab({ ready, mode }: { ready: boolean; mode: Mode }) {
+  const modeRef = useRef(mode); modeRef.current = mode;
   const video = useRef<HTMLVideoElement>(null), canvas = useRef<HTMLCanvasElement>(null), tracker = useRef(new HandTracker()), raf = useRef(0), busy = useRef(false), lastT = useRef(-1), cancel = useRef(false), acc = useRef<Stats>(emptyStats());
   const [file, setFile] = useState<{ url: string; name: string } | null>(null), [err, setErr] = useState(""), [frame, setFrame] = useState<FrameResult | null>(null), [stats, setStats] = useState<Stats>(emptyStats()), [history, setHistory] = useState<HistoryItem[]>([]);
   const [progress, setProgress] = useState<number | null>(null), [segs, setSegs] = useState<Seg[] | null>(null), [analysed, setAnalysed] = useState<{ frames: number; duration: number; seconds: number } | null>(null);
@@ -203,9 +253,9 @@ function VideoTab({ ready }: { ready: boolean }) {
       if (!v || !c || busy.current || v.paused || v.readyState < 2 || v.currentTime === lastT.current) return;
       lastT.current = v.currentTime; busy.current = true; if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; }
       detectVideoFrame(v, tracker.current, v.currentTime * 1000).then((r) => {
-        drawHands(c.getContext("2d")!, r.hands, c.width, c.height); acc.current.frames++; acc.current.totalMs += r.ms; setFrame(r); setStats({ ...acc.current });
-        const label = r.hands[0]?.gesture ? GESTURE_NAME[r.hands[0].gesture] : "", s = prev.current; if (label === s.label) s.n++; else { s.label = label; s.n = 1; }
-        if (s.n === 2 && label !== s.shown) { s.shown = label; if (label) setHistory((h) => [...h.slice(-30), { t: fmt(v.currentTime), label, score: r.hands[0].ruleScore }]); }
+        const vw = viewOf(r, modeRef.current); drawHands(c.getContext("2d")!, r.hands, c.width, c.height, false, modeRef.current === "signs" ? vw : undefined); acc.current.frames++; acc.current.totalMs += r.ms; setFrame(r); setStats({ ...acc.current });
+        const label = vw.labels[0] ?? "", s = prev.current; if (label === s.label) s.n++; else { s.label = label; s.n = 1; }
+        if (s.n === 2 && label !== s.shown) { s.shown = label; if (label) setHistory((h) => [...h.slice(-30), { t: fmt(v.currentTime), label, score: vw.scores[0] }]); }
       }).catch((e) => setErr(errMsg(e))).finally(() => { busy.current = false; });
     };
     cancelAnimationFrame(raf.current); raf.current = requestAnimationFrame(step);
@@ -221,9 +271,9 @@ function VideoTab({ ready }: { ready: boolean }) {
       for (let t = 0; t <= dur && !cancel.current; t += stepS) {
         await new Promise<void>((res, rej) => { const to = setTimeout(() => rej(new Error("The video did not seek in time.")), 8000); v.onseeked = () => { clearTimeout(to); res(); }; v.currentTime = t; });
         const r = await detectVideoFrame(v, tr, t * 1000); n++;
-        const h = r.hands[0], label = h?.gesture ? GESTURE_NAME[h.gesture] : null;
-        if (label && open && open.gesture === label && t - open.end <= stepS * 2.5) { open.end = t; open.frames++; open.score = (open.score * (open.frames - 1) + h!.ruleScore) / open.frames; }
-        else { if (open) found.push(open); open = label ? { gesture: label, start: t, end: t, frames: 1, score: h!.ruleScore } : null; }
+        const vw = viewOf(r, modeRef.current), label = vw.labels[0], score = vw.scores[0] ?? 0;
+        if (label && open && open.gesture === label && t - open.end <= stepS * 2.5) { open.end = t; open.frames++; open.score = (open.score * (open.frames - 1) + score) / open.frames; }
+        else { if (open) found.push(open); open = label ? { gesture: label, start: t, end: t, frames: 1, score } : null; }
         setProgress(Math.min(1, t / dur));
       }
       if (open) found.push(open);
@@ -263,16 +313,22 @@ function VideoTab({ ready }: { ready: boolean }) {
           </div>
         )}
       </section>
-      <ResultsPanel hands={frame?.hands ?? []} ms={frame?.ms ?? null} history={history} stats={stats} />
+      <ResultsPanel frame={frame} history={history} stats={stats} mode={mode} />
     </div>
   );
+}
+
+/** Shows the practice target: the sign, its group and any caveat */
+function SignHint({ def }: { def?: SignDef }) {
+  if (!def) return null;
+  return <p className="mt-2 text-sm text-slate-200" data-testid="sign-hint">Practise: <strong>{signText(def)}</strong>. Copy the hand shape from the chart tab{def.hands.length === 2 ? " with both hands in view" : ""}; the panel tells you when it matches.{def.note ? ` ${def.note}` : ""}</p>;
 }
 
 /* ---------------- Gesture library ---------------- */
 function LibraryTab({ onTry, onSample }: { onTry: (g: GestureId) => void; onSample: (id: string) => void }) {
   return (
     <section aria-label="Gesture library" data-testid="library">
-      <p className="max-w-3xl text-sm text-slate-300">Ten gestures this demo can recognise. Each one explains the rule behind it. Choose <strong>Try with camera</strong> to practise it and see when it matches. A sample photo is bundled only where we have a licensed image that the demo genuinely recognises; otherwise use the camera or upload your own photo.</p>
+      <p className="max-w-3xl text-sm text-slate-300">{GESTURES.length} gestures from our rule layer, plus the 7 built-in gestures of Google&apos;s trained classifier (listed below the cards). Each card explains the rule behind it. Choose <strong>Try with camera</strong> to practise it and see when it matches. A sample photo is bundled only where we have a licensed image that the demo genuinely recognises; otherwise use the camera or upload your own photo.</p>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {GESTURES.map((g, i) => {
           const sample = LIBRARY_SAMPLE[g.id], file = GESTURE_SAMPLES.find((s) => s.id === sample)?.file;
@@ -294,6 +350,14 @@ function LibraryTab({ onTry, onSample }: { onTry: (g: GestureId) => void; onSamp
           );
         })}
       </ul>
+      <div className={`${CARD} mt-6`} data-testid="google-seven">
+        <h3 className={H3}>Google&apos;s 7 built-in gestures</h3>
+        <p className="mt-2 max-w-3xl text-sm text-slate-300">The trained classifier inside Google&apos;s Gesture Recognizer knows exactly these seven. In the demo its answer is shown beside ours for every hand, with a tick when the two agree. The other gestures here (OK sign, pinch, stop and wave) are not in Google&apos;s model.</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {GOOGLE_GESTURES.map((g) => { const rule = (Object.entries(GOOGLE_EQUIVALENT).find(([, v]) => v === g.label)?.[0]) as GestureId | undefined; return (
+            <li key={g.label} className="rounded-lg border border-slate-800 p-3 text-sm" data-testid="google-item"><p className="font-semibold text-white">{g.name}</p><p className="mt-0.5 font-mono text-[11px] text-slate-500">{g.label}</p>{rule && <button className={`${BTN} mt-2`} onClick={() => onTry(rule)}>Try with camera</button>}</li>); })}
+        </ul>
+      </div>
     </section>
   );
 }

@@ -1,7 +1,9 @@
 Third-party software used by the AI Gesture Recognition demo (served from this site so no visitor data goes to a third party):
 
 - MediaPipe Tasks Vision JavaScript package (@mediapipe/tasks-vision 0.10.21) and its WebAssembly runtime (wasm/). Licence: Apache License 2.0. https://github.com/google-ai-edge/mediapipe
-- hand_landmarker.task, the MediaPipe Hand Landmarker model (float16), published by Google at storage.googleapis.com/mediapipe-models. Licence: Apache License 2.0.
+- gesture_recognizer.task, the MediaPipe Gesture Recognizer model bundle (hand detector, hand landmarker and a gesture classifier with 7 built-in gestures: Closed_Fist, Open_Palm, Pointing_Up, Thumb_Down, Thumb_Up, Victory, ILoveYou), float16, published by Google at storage.googleapis.com/mediapipe-models. Licence: Apache License 2.0.
 - Sample photos in /gesture/samples are MediaPipe test images from storage.googleapis.com/mediapipe-assets, published with the Apache-2.0 MediaPipe repository. They are unmodified.
 
 The gesture rules (src/lib/gesture/classify.ts) are our own code.
+
+Sign mode (src/lib/gesture/sign-templates.json): landmark numbers (not photographs) read by the hand model from a sign reference chart supplied by the site owner. Confirm you hold the rights to that chart before publishing any picture from it; this site publishes only the numbers and skeleton drawings made from them.
