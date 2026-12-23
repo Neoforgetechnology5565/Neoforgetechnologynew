@@ -71,6 +71,24 @@ export default async function ServicePage({ params }: Params) {
         </div>
       </section>
 
+      {s.slug === "sketchup-dynamic-components-development" && (
+        <section className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 lg:px-8">
+          <div className="rounded-2xl border border-stone-200 p-6">
+            <h2 className="font-display text-xl font-semibold text-stone-900">Kitchen, House Cabinet and Furniture Components</h2>
+            <p className="mt-3 text-stone-700">We also build SketchUp Dynamic Components for kitchens, house cabinets and furniture, so you can resize and configure a piece without redrawing it.</p>
+            <p className="mt-3 text-stone-700">A dynamic component carries its own rules. Change the width, height or depth and the doors, drawers, shelves, panels and gaps follow, so one well-built model replaces dozens of near-identical copies. This suits kitchen designers, cabinet makers, joinery workshops, furniture makers and interior designers who reuse the same pieces in different sizes.</p>
+            <ul className="mt-4 list-disc space-y-1.5 pl-5 text-stone-700">
+              <li>Kitchen base units, wall units, tall units, corner units and drawer stacks that resize and keep their proportions</li>
+              <li>House cabinets and built-ins such as wardrobes, vanities, shelving, TV units and storage</li>
+              <li>Furniture such as tables, beds, chairs, desks and shelving, with options for size, material, handle and finish</li>
+              <li>Options you can switch from the Component Options window, plus part names and sizes that can feed cut lists and material reports</li>
+            </ul>
+            <p className="mt-4 text-stone-700">Tell us the pieces you use most and the sizes you work to, and we will say what can be made adjustable and what is better kept fixed.</p>
+            <div className="mt-5"><Chips items={["SketchUp dynamic components", "kitchen cabinet components", "house cabinet design", "furniture components", "parametric cabinets", "resizable SketchUp models", "cabinet configurator", "component options", "cut list ready parts", "joinery and woodwork"]} /></div>
+          </div>
+        </section>
+      )}
+
       <section className="border-y border-stone-200 bg-stone-50 py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHead eyebrow="How it works" title="A simple process, no surprises" />
