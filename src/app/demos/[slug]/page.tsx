@@ -10,7 +10,10 @@ export const generateStaticParams = () => DEMOS.map((d) => ({ slug: d.slug }));
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const d = DEMO_MAP[(await params).slug];
-  return d ? { title: { absolute: fitTitle(`${d.title} demo`) }, description: d.problem, alternates: { canonical: `/demos/${d.slug}` } } : {};
+  if (!d) return {};
+  const img = { url: `/covers/card/${d.slug}.jpg`, width: 1200, height: 675, alt: `${d.title} cover image` };
+  const title = fitTitle(`${d.title} demo`);
+  return { title: { absolute: title }, description: d.problem, alternates: { canonical: `/demos/${d.slug}` }, openGraph: { title, description: d.problem, url: `/demos/${d.slug}`, images: [img] }, twitter: { card: "summary_large_image", title, description: d.problem, images: [img.url] } };
 }
 
 export default async function DemoPage({ params }: Params) {

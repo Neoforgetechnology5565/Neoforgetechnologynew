@@ -6,6 +6,10 @@ import { projectHref } from "@/lib/paths";
 
 type Params = { params: Promise<{ division: string; slug: string }> };
 
+// First visit builds the page, then it is served from cache and refreshed every 5 minutes (saves server CPU).
+export const revalidate = 300;
+export const generateStaticParams = async () => [];
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { division, slug } = await params;
   const p = await getProject(division, slug);

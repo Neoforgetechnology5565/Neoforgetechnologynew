@@ -18,6 +18,10 @@ import { HUB_FOR_SERVICE } from "@/lib/services-hub";
 
 type Params = { params: Promise<{ slug: string }> };
 
+// Built once and refreshed every 5 minutes instead of rendering on every visit (saves server CPU).
+export const revalidate = 300;
+export const generateStaticParams = () => SERVICES.map((s) => ({ slug: s.slug }));
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const s = SERVICE_MAP[(await params).slug];
   if (!s) return {};

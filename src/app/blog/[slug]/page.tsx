@@ -20,6 +20,10 @@ import { formatDate } from "@/lib/utils";
 
 type Params = { params: Promise<{ slug: string }> };
 
+// First visit builds the page, then it is served from cache and refreshed every 5 minutes (saves server CPU).
+export const revalidate = 300;
+export const generateStaticParams = async () => [];
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = await getPost((await params).slug);
   if (!p) return {};

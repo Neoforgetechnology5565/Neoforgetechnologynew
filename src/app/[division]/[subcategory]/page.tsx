@@ -11,6 +11,10 @@ import { fitTitle } from "@/lib/seo-title";
 
 type Params = { params: Promise<{ division: string; subcategory: string }> };
 
+// First visit builds the page, then it is served from cache and refreshed every 5 minutes (saves server CPU).
+export const revalidate = 300;
+export const generateStaticParams = async () => [];
+
 async function load(division: string, sub: string) {
   if (!isDivisionSlug(division)) return null;
   const cats = await getCategories();

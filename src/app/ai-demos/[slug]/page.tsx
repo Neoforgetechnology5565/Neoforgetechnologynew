@@ -10,7 +10,10 @@ export const generateStaticParams = () => CV_DEMOS.map((d) => ({ slug: d.slug })
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const d = CV_MAP[(await params).slug];
-  return d ? { title: { absolute: fitTitle(`${d.title} demo`) }, description: fitDescription(d.problem), alternates: { canonical: `/ai-demos/${d.slug}` } } : {};
+  if (!d) return {};
+  const img = { url: `/covers/card/${d.slug}.jpg`, width: 1200, height: 675, alt: `${d.title} cover image` };
+  const title = fitTitle(`${d.title} demo`), description = fitDescription(d.problem);
+  return { title: { absolute: title }, description, alternates: { canonical: `/ai-demos/${d.slug}` }, openGraph: { title, description, url: `/ai-demos/${d.slug}`, images: [img] }, twitter: { card: "summary_large_image", title, description, images: [img.url] } };
 }
 
 export default async function CvDemoPage({ params }: Params) {

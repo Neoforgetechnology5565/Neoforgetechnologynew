@@ -20,8 +20,9 @@ export default function CvDemoCenter({ children, kind = "computer-vision" }: { c
       </section>
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {demos.map((d) => (
+          {demos.map((d, i) => (
             <li key={d.slug} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6">
+              <img src={`/covers/card/${d.slug}.jpg`} alt={`${d.title} cover image`} width={1200} height={675} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="-mx-6 -mt-6 mb-5 aspect-[16/9] w-[calc(100%+3rem)] max-w-none rounded-t-2xl bg-slate-900 object-cover" />
               <div className="flex items-center justify-between"><span className="font-display text-2xl font-semibold text-blue-600">{d.no}</span>
                 <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${d.status === "live" ? "bg-blue-50 text-blue-700" : "bg-stone-100 text-stone-500"}`}>{d.status === "live" ? "Interactive demo ready" : "In development"}</span></div>
               <h2 className="mt-3 font-display text-xl font-semibold text-stone-900">{d.title}</h2>

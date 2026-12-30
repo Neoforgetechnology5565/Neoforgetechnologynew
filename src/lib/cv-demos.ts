@@ -132,7 +132,7 @@ const CV_RAW: CvDemo[] = [
 ];
 /** The AI Development portfolio is numbered 01 to 05 in this order (these demos were 10, 15, 17, 20 and 21 while they sat under Computer Vision; the cover files keep their old names). */
 const AI_NO: Record<string, string> = { "ai-grounded-chatbot": "06", "ai-document-qa-sources": "07", "ai-request-triage-agent": "08", "ai-generative-drafting-assistant": "09", "ai-document-intelligence-ocr": "01", "ai-ocr-document-extraction": "02", "ai-time-series-forecasting": "03", "ai-semantic-document-search": "04", "ai-product-recommendation": "05" };
-const withCover = CV_RAW.map((d) => ({ ...d, cover: `/covers/cv-${d.no}.jpg` }));
+const withCover = CV_RAW.map((d) => ({ ...d, cover: `/covers/card/${d.slug}.jpg` }));
 /** Computer Vision demos are numbered 01.. in their original order, without the five that moved to AI Development. */
 /** The gesture demo is shown fourth; everything after it moves down one place. */
 const GESTURE_SLUG = "ai-gesture-recognition-hand-tracking", GESTURE_PLACE = 4;
