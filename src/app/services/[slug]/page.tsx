@@ -1,4 +1,4 @@
-import { fitDescription, fitTitle } from "@/lib/seo-title";
+import { fitTitle } from "@/lib/seo-title";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

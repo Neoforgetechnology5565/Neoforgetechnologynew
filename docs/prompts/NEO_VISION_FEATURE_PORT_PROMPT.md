@@ -6,7 +6,7 @@ Paste everything below the line into the Claude session that works on the Neo Vi
 
 You are working on the **Neo Vision** website (Next.js App Router + TypeScript + Tailwind, Firebase Firestore/Auth via the Admin SDK, Cloudinary, deployed on Vercel from GitHub `main`, with an admin CMS). I want you to add the features below, which were just built and tested on our sister site **Neo Forge Technology**.
 
-**Source of truth:** the Neo Forge repo `Neoforgetechnology5565/Neoforgetechnologynew`, branch `main`. If you can read it (add it read-only), copy the logic from these files and adapt it. If you cannot, build from the spec below. The file `NEO_FORGE_MASTER_PROMPT.md` in that repo (section 12) describes all of it.
+**Source of truth:** the Neo Forge repo `Neoforgetechnology5565/Neoforgetechnologynew`, branch `main`. If you can read it (add it read-only), copy the logic from these files and adapt it. If you cannot, build from the spec below. The file `docs/prompts/NEO_FORGE_MASTER_PROMPT.md` in that repo (section 12) describes all of it.
 
 ## Ground rules
 - Study this site first: its data model, `lib/db`, schemas, admin shell, auth wrapper (`adminRoute`-style helper), Cloudinary upload helper, theme/fonts, existing SEO files. **Match its conventions, brand name, colours, domains and navigation.** Do not copy Neo Forge names, divisions or copy; use this site's own divisions/categories everywhere the Neo Forge code mentions them.

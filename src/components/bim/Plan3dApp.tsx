@@ -116,7 +116,7 @@ function Needs({ model, regenerate, busy }: { model: Plan3dModel; regenerate: (p
 }
 
 /* ───────── extracted ───────── */
-function ExtractedStep({ model, project, regenerate, busy, go }: { model: Plan3dModel | null; project: ProjectRec; regenerate: (p?: Record<string, unknown>) => Promise<void>; busy: string; go: (s: Step) => void }) {
+function ExtractedStep({ model, project: _project, regenerate, busy, go }: { model: Plan3dModel | null; project: ProjectRec; regenerate: (p?: Record<string, unknown>) => Promise<void>; busy: string; go: (s: Step) => void }) {
   const a = model?.planAnalysis ?? null; const [hidden, setHidden] = useState<Set<string>>(new Set()); const [interp, setInterp] = useState(true); const [rooms, setRooms] = useState(true); const [map, setMap] = useState<Record<string, string>>({}); const [hl, setHl] = useState<string | null>(null); const [sel, setSel] = useState<string | null>(null); const [units, setUnits] = useState("");
   useEffect(() => { setMap({}); }, [model?.version]);
   if (!model) return <Empty go={go} text="Nothing extracted yet. Add a plan in Source and generate." />;
@@ -143,7 +143,7 @@ function ExtractedStep({ model, project, regenerate, busy, go }: { model: Plan3d
 }
 
 /* ───────── configure ───────── */
-function ConfigureStep({ model, project, regenerate, busy, go }: { model: Plan3dModel | null; project: ProjectRec; regenerate: (p?: Record<string, unknown>) => Promise<void>; busy: string; go: (s: Step) => void }) {
+function ConfigureStep({ model, project: _project, regenerate, busy, go }: { model: Plan3dModel | null; project: ProjectRec; regenerate: (p?: Record<string, unknown>) => Promise<void>; busy: string; go: (s: Step) => void }) {
   const s0 = (model?.settings ?? {}) as Settings; const [s, setS] = useState<Partial<Settings>>({}); const [mep, setMep] = useState<MepLayerConfig[] | null>(null);
   useEffect(() => { setS({}); setMep(null); }, [model?.version]);
   if (!model) return <Empty go={go} text="Generate a model first, then configure it here." />;

@@ -42,7 +42,7 @@ export default function SportsApp({ branding, serviceUrl }: { branding: Branding
   const player = useRef<PlayerHandle>(null); const poll = useRef<number | null>(null); const jobIdRef = useRef<string | null>(null);
 
   const running = !!job && (job.status === "queued" || job.status === "running");
-  const frames = results?.frames ?? [];
+  const frames = useMemo(() => results?.frames ?? [], [results]);
   const L = results?.pitch.length_m ?? params.pitch_length, W = results?.pitch.width_m ?? params.pitch_width;
   const mapped = results?.pitch_mapping.status === "available" || results?.pitch_mapping.status === "poor";
   const sampleDt = results?.summary ? 1 / results.summary.sampling_fps : 1 / params.sample_fps;

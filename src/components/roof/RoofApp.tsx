@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DemoShell from "@/components/demos/DemoShell";
 import type { Branding } from "@/lib/types";
-import { RoofApiError, roofApi, type Health } from "@/lib/roof/api";
+import { roofApi, type Health } from "@/lib/roof/api";
 import { browserRoof } from "@/lib/roof/browser/engine";
 import { estimate } from "@/lib/roof/estimate";
 import { ScaleError, measurePolygon, pitchFrom, resolveScale, type Scale } from "@/lib/roof/measure";
@@ -53,7 +53,7 @@ export default function RoofApp({ branding, serviceUrl }: { branding: Branding; 
   const removePick = (k: string) => { if (running) return; const p = picks.find((x) => x.key === k); if (p?.file && p.preview) URL.revokeObjectURL(p.preview); reset(); setPicks(picks.filter((x) => x.key !== k)); setActive(0); };
 
   // scale and pitch (client engine, identical to the service's) ------------------------------------------------------------------
-  const georef = entry?.image.georeference ?? (picks[active]?.sample?.georeferenced ? entry?.image.georeference ?? null : null);
+  const _georef = entry?.image.georeference ?? (picks[active]?.sample?.georeferenced ? entry?.image.georeference ?? null : null);
   const scaleSpec: ScaleSpec = useMemo(() => {
     const L = num(quadW), Hh = num(quadH);
     if (quad && quad.length === 4 && L && Hh) return { type: "plane_quad", quad, width_m: toMetres(L, unit), height_m: toMetres(Hh, unit) };

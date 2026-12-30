@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import type { Branding } from "@/lib/types";
 import type { Attendance, Employee, PresenceEvent, RestaurantResult } from "@/lib/vi/api";
 import { ViError } from "@/lib/vi/api";
-import { hms, mmss, saveBlob, saveText, toCsv } from "@/lib/vi/format";
+import { mmss, saveBlob, saveText, toCsv } from "@/lib/vi/format";
 import { Btn, Card, Empty, Field, FeatureList, INPUT, Kpi, Notice, Num, SourcePanel, Stage, StatusPill, Table, ViShell, useSession, type Pt, type Session } from "./common";
 
 const NAV = [{ id: "overview", label: "Overview" }, { id: "analysis", label: "Video Analysis" }, { id: "area", label: "Area Monitoring" }, { id: "attendance", label: "Attendance Comparison" }, { id: "reports", label: "Reports & Evidence" }, { id: "settings", label: "Settings" }];

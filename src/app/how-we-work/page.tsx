@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { CtaBand, SectionHead } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
+import { PROCESS } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: { absolute: "How We Work With International Clients | NeoForge" },
@@ -36,7 +37,7 @@ const BLOCKS: { id: string; eyebrow: string; title: string; items: [string, stri
 export default function HowWeWork() {
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "How we work", path: "/how-we-work" }])} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "How we work", path: "/how-we-work" }]), { "@context": "https://schema.org", "@type": "HowTo", name: "How a software project works with NeoForge Technologies", step: PROCESS.map((p, i) => ({ "@type": "HowToStep", position: i + 1, name: p.title, text: p.text })) }]} />
       <section className="bg-slate-950 py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">Working with us</p>
@@ -45,6 +46,15 @@ export default function HowWeWork() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact?intent=quote#inquiry" className="rounded-full bg-blue-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-blue-400">Send an inquiry</Link>
           </div>
+        </div>
+      </section>
+      <section className="border-b border-stone-200">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <SectionHead eyebrow="A project at a glance" title="Four steps from first message to support" />
+          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((p, i) => <li key={p.title} className="rounded-2xl border border-stone-200 bg-white p-6"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">{i + 1}</span><h3 className="mt-4 font-display text-lg font-semibold text-stone-900">{p.title}</h3><p className="mt-2 text-sm leading-relaxed text-stone-600">{p.text}</p></li>)}
+          </ol>
+          <p className="mt-6 text-sm text-stone-600">Timelines and prices are never assumed: they are written into the quotation after we understand your project. See <Link href="/pricing" className="font-medium text-blue-700 hover:underline">pricing</Link> for indicative ranges.</p>
         </div>
       </section>
           {BLOCKS.map((b, i) => (

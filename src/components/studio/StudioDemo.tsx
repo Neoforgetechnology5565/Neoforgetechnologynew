@@ -4,7 +4,7 @@ import Link from "next/link";
 import * as THREE from "three";
 import type { Branding } from "@/lib/types";
 import { PcViewer } from "@/components/pc/PcViewer";
-import PcShell, { Badge, BTN, CARD, H3, INPUT, TAB } from "@/components/pc/PcShell";
+import PcShell, { Badge, CARD, H3, INPUT, TAB } from "@/components/pc/PcShell";
 
 const STAGES = ["original", "cleaned", "reconstructed", "refined"] as const; type Stage = (typeof STAGES)[number];
 const LABEL: Record<Stage, string> = { original: "Original noisy point cloud", cleaned: "Cleaned point cloud", reconstructed: "Initial reconstructed mesh", refined: "Final refined mesh" };

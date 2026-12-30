@@ -1,6 +1,6 @@
 "use client";
 /** Video detection / pose jobs in the browser: frames are sampled by seeking, analysed, then replayed onto a canvas and recorded (MediaRecorder) as the annotated output. */
-import { cleanName, err, fileOf, INFO, LIMITS, mk, ctx2, numOf, readUpload, sampleBlob, strOf, type Cvs } from "./core";
+import { err, fileOf, INFO, LIMITS, mk, ctx2, numOf, readUpload, sampleBlob, strOf, type Cvs } from "./core";
 import { detectCanvas, drawDet, drawPose, poseFrame, type PosePerson } from "./vision";
 
 export interface Job { id: string; kind: string; status: "running" | "completed" | "failed"; done: number; total: number; error: string | null; result: unknown; output: string | null; cancel: boolean }

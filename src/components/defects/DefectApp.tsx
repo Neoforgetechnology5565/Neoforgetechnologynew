@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DemoShell from "@/components/demos/DemoShell";
 import type { Branding } from "@/lib/types";
-import { InspectApiError, inspectApi } from "@/lib/defects/api";
+import { inspectApi } from "@/lib/defects/api";
 import { browserInspect } from "@/lib/defects/browser";
 import { DECISION_LABEL, DECISION_STYLE, DEFAULT_RULES, type Decision, type Health, type Inspection, type ReferenceInfo, type Region, type Rules, type SampleImage, type Summary } from "@/lib/defects/types";
 import ImageViewer, { type ViewerHandle } from "./ImageViewer";

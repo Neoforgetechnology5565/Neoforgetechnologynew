@@ -1,4 +1,4 @@
-import { fitDescription, fitTitle } from "@/lib/seo-title";
+import { fitDescription } from "@/lib/seo-title";
 import DemoCenter from "@/components/demos/DemoCenter";
 import CvDemoCenter from "@/components/demos/CvDemoCenter";
 import Link from "next/link";

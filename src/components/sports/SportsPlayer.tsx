@@ -22,7 +22,7 @@ const SportsPlayer = forwardRef<PlayerHandle, Props>(function SportsPlayer({ src
   const cur = useRef<Frame | null>(null); const optsRef = useRef(opts); optsRef.current = opts; const selRef = useRef(selected); selRef.current = selected;
   const framesRef = useRef(frames); framesRef.current = frames;
   useEffect(() => setSrcFailed(false), [src]);
-  useImperativeHandle(ref, () => ({ seek: (t) => { if (video.current) { video.current.currentTime = Math.max(0, t); } }, time: () => video.current?.currentTime ?? 0, toggle: () => { const v = video.current; if (v) (v.paused ? v.play() : v.pause()); } }), []);
+  useImperativeHandle(ref, () => ({ seek: (t) => { if (video.current) { video.current.currentTime = Math.max(0, t); } }, time: () => video.current?.currentTime ?? 0, toggle: () => { const v = video.current; if (v) { if (v.paused) void v.play(); else v.pause(); } } }), []);
 
   const useFallback = srcFailed && !!fallbackSrc;
   const url = useFallback ? fallbackSrc! : srcFailed ? null : src;
@@ -92,7 +92,7 @@ const SportsPlayer = forwardRef<PlayerHandle, Props>(function SportsPlayer({ src
         <canvas ref={canvas} className="absolute inset-0 h-full w-full cursor-crosshair" onClick={click} aria-label="Detections drawn on the video. Click a player box to select that track." data-testid="overlay" />
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-        <button type="button" className="rounded-md border border-slate-600 px-3 py-1 hover:border-amber-500" disabled={!url} onClick={() => { const v = video.current; if (v) (v.paused ? v.play() : v.pause()); }} data-testid="play">{playing ? "Pause" : "Play"}</button>
+        <button type="button" className="rounded-md border border-slate-600 px-3 py-1 hover:border-amber-500" disabled={!url} onClick={() => { const v = video.current; if (v) { if (v.paused) void v.play(); else v.pause(); } }} data-testid="play">{playing ? "Pause" : "Play"}</button>
         <button type="button" className="rounded-md border border-slate-600 px-2 py-1 hover:border-amber-500" disabled={!url} onClick={() => { if (video.current) video.current.currentTime = Math.max(0, video.current.currentTime - sampleDt); }} aria-label="Previous analysed frame">◀</button>
         <button type="button" className="rounded-md border border-slate-600 px-2 py-1 hover:border-amber-500" disabled={!url} onClick={() => { if (video.current) video.current.currentTime += sampleDt; }} aria-label="Next analysed frame">▶</button>
         <input type="range" aria-label="Playback position" className="min-w-40 flex-1" min={0} max={dur || 1} step={0.04} value={time} onChange={(e) => { if (video.current) video.current.currentTime = Number(e.target.value); }} />

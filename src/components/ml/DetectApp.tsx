@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Branding } from "@/lib/types";
 import { saveUrl, form, saveData } from "@/lib/ml/api";
-import { BTN, CARD, Dropzone, ErrorBox, GO, H3, MlShell, PreviewFeatures, SamplePicker, StatusChip, useMl } from "./common";
+import { BTN, CARD, Dropzone, ErrorBox, GO, H3, MlShell, PreviewFeatures, StatusChip, useMl } from "./common";
 
 interface Det { label: string; score: number; box: number[] }
 interface ImgRes { filename: string; width: number; height: number; detections: Det[]; counts: Record<string, number>; seconds: number; annotated: string; note: string; model: { name: string; licence: string } }
